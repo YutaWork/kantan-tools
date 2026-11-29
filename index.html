@@ -944,11 +944,11 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <section class="panel" data-panel="percent" hidden aria-label="割合計算">
             <h2>割合計算</h2>
             <p class="sub">割合と増減率（何％増えた・減った）の計算ができます。</p>
-            <p class="note">例：10,000円を10%増やすと11,000円になります。30は120の25%です。</p>
+            <p class="note">例：10,000円を10%増やすと11,000円になります。30は120の25%です。120が90になると、25%減ったことになります。</p>
             <div class="seg" id="pctMode">
               
               <button data-pmode="up" class="active">割増・増減率</button>
-              <button data-pmode="ratio">割合</button>
+              <button data-pmode="ratio">割合</button><button data-pmode="chg">前後を比べる</button>
               
             </div>
 
@@ -989,7 +989,23 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
 
             
           
-<p class="note">計算方法：増えた後の価格は「元の価格 ×（1 ＋ 増加率 ÷ 100）」です。増加率は％の数字で入れます（10%なら10）。割合（％）は「比べる量 ÷ 基準の量 × 100」です。</p>
+<div id="pctChgBlock" hidden>
+              <div class="row2">
+                <div class="field">
+                  <label for="pctChgBefore">変更前</label>
+                  <div class="withunit"><input type="number" id="pctChgBefore" value="120" step="1" inputmode="decimal" /></div>
+                </div>
+                <div class="field">
+                  <label for="pctChgAfter">変更後</label>
+                  <div class="withunit"><input type="number" id="pctChgAfter" value="90" step="1" inputmode="decimal" /></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">増減率</div><div class="svalue mono" id="pctChgRate">—</div></div>
+                <div class="stat"><div class="slabel">増減の差</div><div class="svalue mono" id="pctChgDiff">—</div></div>
+              </div>
+            </div>
+            <p class="note">計算方法：増えた後の価格は「元の価格 ×（1 ＋ 増加率 ÷ 100）」です。増加率は％の数字で入れます（10%なら10）。割合（％）は「比べる量 ÷ 基準の量 × 100」です。増減率は「（変更後 − 変更前）÷ 変更前 × 100」で、増えた場合は＋、減った場合は−で表示します。</p>
 </section>
 
           <!-- 時間の計算 -->
@@ -2525,6 +2541,13 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       var v = a / b * 100;
       $('pctRatioOut').textContent = (Math.round(v * 100) / 100).toLocaleString('ja-JP') + ' %';
     }
+    function updatePctChg() {
+      var a = parseFloat($('pctChgBefore').value), b = parseFloat($('pctChgAfter').value);
+      if (isNaN(a) || isNaN(b) || a === 0) { $('pctChgRate').textContent = '—'; $('pctChgDiff').textContent = '—'; return; }
+      var v = (b - a) / a * 100;
+      $('pctChgRate').textContent = (Math.round(v * 100) / 100).toLocaleString('ja-JP') + ' %';
+      $('pctChgDiff').textContent = num(b - a);
+    }
     function updatePctBack() {
       var p = parseFloat($('pctBackPrice').value), r = parseFloat($('pctBackRate').value);
       var err = $('pctBackErr');
@@ -2539,12 +2562,14 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     segWire('pctMode', 'data-pmode', function(m){
       $('pctUpBlock').hidden = m !== 'up';
       $('pctRatioBlock').hidden = m !== 'ratio';
+      $('pctChgBlock').hidden = m !== 'chg';
     });
     ['pctOffPrice','pctOffRate'].forEach(function(id){ $(id).addEventListener('input', updatePctOff); });
     ['pctUpPrice','pctUpRate'].forEach(function(id){ $(id).addEventListener('input', updatePctUp); });
     ['pctRatioA','pctRatioB'].forEach(function(id){ $(id).addEventListener('input', updatePctRatio); });
+    ['pctChgBefore','pctChgAfter'].forEach(function(id){ $(id).addEventListener('input', updatePctChg); });
     ['pctBackPrice','pctBackRate'].forEach(function(id){ $(id).addEventListener('input', updatePctBack); });
-    updatePctOff(); updatePctUp(); updatePctRatio(); updatePctBack();
+    updatePctOff(); updatePctUp(); updatePctRatio(); updatePctBack(); updatePctChg();
 
     /* ---------- 時間の計算 ---------- */
     function timeToMin(v) {
