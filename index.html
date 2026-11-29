@@ -1469,6 +1469,7 @@ address:
 <section class="panel" data-panel="cssgen" hidden aria-label="CSS生成">
 <h2>CSS生成</h2>
 <p class="desc">背景のグラデーションと、文字の影のCSSを作ります。できたCSSはコピーして使えます。</p>
+<p class="note">例：初期値のまま作ると「background: linear-gradient(90deg, #2f6f5e, #a8d5ba);」ができます。</p>
 <div class="seg" id="cssMode"><button data-mode="grad" class="active">グラデーション</button><button data-mode="shadow">文字の影</button></div><div id="cssOptGrad"><div class="row"><div class="field"><label>色1</label><input type="color" id="grC1" value="#2f6f5e"></div><div class="field"><label>色2</label><input type="color" id="grC2" value="#a8d5ba"></div><div class="field"><label>色3（使わない場合は色2と同じにしてください）</label><input type="color" id="grC3" value="#a8d5ba"></div></div><div class="seg" id="grDir"><button data-mode="90deg" class="active">左 → 右</button><button data-mode="180deg">上 → 下</button><button data-mode="45deg">斜め</button></div><div class="gradprev" id="grPrev"></div></div><div id="cssOptShadow" hidden><div class="field"><label>試す文字</label><input type="text" id="shText" value="サンプル文字"></div><div class="row"><div class="field"><label>横のずれ</label><input type="number" id="shX" value="2"></div><div class="field"><label>縦のずれ</label><input type="number" id="shY" value="2"></div></div><div class="row"><div class="field"><label>ぼかし</label><input type="number" id="shBlur" value="3"></div><div class="field"><label>影の色</label><input type="color" id="shColor" value="#999999"></div></div><div class="shadowprev" id="shPrev">サンプル文字</div></div><div class="cssout" id="cssOut"></div><div class="btnrow"><button class="btn ghost" id="cssCopy">CSSをコピー</button></div><p class="note" id="cssNote"></p>
 </section>
 <section class="panel" data-panel="devtools" hidden aria-label="開発者ツール">
@@ -1518,6 +1519,7 @@ address:
 <section class="panel" data-panel="chores" hidden aria-label="家事分担表">
 <h2>家事分担表</h2>
 <p class="desc">家事の分担表を作ります。</p>
+<p class="note">例：初期値のまま作ると、料理は今週がAさん・来週がBさん、洗濯は今週がBさん・来週がAさんになります。</p>
 <div id="planOptChores"><div class="field"><label>家事の項目（1行に1つ）</label><textarea class="ta" id="choreItems" rows="5">料理
 洗濯
 掃除
