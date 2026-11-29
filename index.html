@@ -335,6 +335,10 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; }
       }
+
+      /* 39番：CSV一括検査の狭い画面での表示の崩れ防止。ファイル選択欄が枠からはみ出さないよう幅を抑え、検査結果の長い名前が折り返すようにする */
+      #ccFile { max-width: 100%; }
+      #ccResult { overflow-wrap: anywhere; }
     </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
