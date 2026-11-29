@@ -393,7 +393,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           </button>
           <button class="navbtn" data-tool="warikan" data-cat="money" data-keys="割り勘 わりかん 飲み会 割り算 お金">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.7c2.2.3 3.7 1.7 4.2 4.3"/></svg>
-            <span><span class="nname">割り勘計算</span><span class="ndesc">合計を人数で割る</span></span>
+            <span><span class="nname">割り勘計算</span><span class="ndesc">飲み会などの合計を人数で割る</span></span>
           </button>
           <button class="navbtn" data-tool="loan" data-cat="money" data-keys="ローン 住宅ローン 借入 返済 金利 元利均等 シミュレーション">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
@@ -502,7 +502,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 文字数カウンター -->
           <section class="panel" data-panel="counter" aria-label="文字数カウンター">
             <h2>文字数カウンター</h2>
-            <p class="sub">文章を貼り付けると、その場で文字数などを数えます。</p>
+            <p class="sub">文章を貼り付けると、文字数・行数・原稿用紙の枚数・読了時間の目安をその場で数えます。上限を入れると「あと何字」も分かります。</p>
 <p class="note">例：「今日は良い天気です。」は10文字です。</p>
             <div class="field">
               <label for="counterText">文章</label>
@@ -677,7 +677,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
 </section>
 <section class="panel" data-panel="warikan" hidden aria-label="割り勘計算">
 <h2>割り勘計算</h2>
-<p class="sub">合計金額を人数で割り、1人あたりの金額を計算します。</p>
+<p class="sub">飲み会などの合計金額を人数で割り、1人あたりの金額を計算します。100円単位の切り上げと、集まる合計・余りも分かります。</p>
             <p class="note">例：10,000円を3人で分ける場合、100円単位で切り上げると1人3,400円、集まる合計は10,200円になります。</p>
 <div id="splitBlock">
               <div class="row2">
@@ -708,7 +708,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- ローン計算 -->
           <section class="panel" data-panel="loan" hidden aria-label="ローン計算">
             <h2>ローン計算</h2>
-            <p class="sub">元利均等返済での毎月の返済額を試算します。</p>
+            <p class="sub">住宅ローンや車のローンの、元利均等返済での毎月の返済額を試算します。</p>
 <p class="note">例：3,000万円を金利1.5%・35年で借りると、毎月の返済は91,855円です。</p>
             <div class="row3">
               <div class="field">
@@ -948,7 +948,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 割引・パーセント -->
           <section class="panel" data-panel="percent" hidden aria-label="割合計算">
             <h2>割合計算</h2>
-            <p class="sub">割合と増減率（何％増えた・減った）の計算ができます。</p>
+            <p class="sub">「○○は△△の何％」「前と比べて何％増えた・減った」「○○を△％増やす」の計算ができます。値引き後の価格は「消費税・割引計算」の道具で計算できます。</p>
             <p class="note">例：10,000円を10%増やすと11,000円になります。30は120の25%です。120が90になると、25%減ったことになります。</p>
             <div class="seg" id="pctMode">
               
