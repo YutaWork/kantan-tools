@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>積立シミュレーション｜毎月の積立で将来いくらになるか試算 - Kantan Lab</title>
+<meta name="description" content="毎月の積立額・想定利回り（年率）・積立期間を入れるだけで、最終金額・積み立てた元本・運用益と、年ごとの推移のグラフを表示します。最初に入れる金額も指定でき、つみたてNISAの試算にも使えます。登録なし・無料。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="積立シミュレーション｜毎月の積立で将来いくらになるか試算 - Kantan Lab" />
+<meta property="og:description" content="毎月の積立額・想定利回り（年率）・積立期間を入れるだけで、最終金額・積み立てた元本・運用益と、年ごとの推移のグラフを表示します。最初に入れる金額も指定でき、つみたてNISAの試算にも使えます。登録なし・無料。" />
+<meta property="og:url" content="https://kantanlab.com/tools/savings/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="積立シミュレーション｜毎月の積立で将来いくらになるか試算 - Kantan Lab" />
+<meta name="twitter:description" content="毎月の積立額・想定利回り（年率）・積立期間を入れるだけで、最終金額・積み立てた元本・運用益と、年ごとの推移のグラフを表示します。最初に入れる金額も指定でき、つみたてNISAの試算にも使えます。登録なし・無料。" />
+<link rel="canonical" href="https://kantanlab.com/tools/savings/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "想定利回りはどのくらいに設定すればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "将来の利回りは分からないため、断定はできません。目安として、保守的に見たい場合は低め（1〜3%）、長期の株式投資の平均的なイメージでは3〜5%などで試算し、複数の条件を比べて幅を見る使い方がおすすめです。"}}, {"@type": "Question", "name": "税金や手数料は含まれていますか？", "acceptedAnswer": {"@type": "Answer", "text": "含まれていません。このページは一定の利回りが続く前提の概算です。実際の商品では運用益に税金がかかる場合や、手数料が差し引かれる場合があります。"}}, {"@type": "Question", "name": "計算の前提を教えてください。", "acceptedAnswer": {"@type": "Answer", "text": "毎月末に積み立て、残高に月の金利（年率 ÷ 12）を掛けて増やす計算を、期間の月数だけ繰り返しています。途中で利回りが変わる場合や、毎月決まった日に引き落とされる場合とは結果が少し異なります。"}}, {"@type": "Question", "name": "元本割れすることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページの計算では、入れた利回りがそのまま続く前提なので元本割れは表示されません。実際の運用では価格が変動し、元本を下回ることもあります。試算は将来の成果を約束するものではありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › お金・家計 › 積立シミュレーション</nav>
+
+  <section class="panel" aria-label="積立シミュレーション">
+            <div class="panelhead">
+              <h1>積立シミュレーション</h1>
+              <button class="btn plain sm" id="savClear" type="button">入力をクリア</button>
+            </div>
+            <p class="sub">毎月積み立てた場合に、元本と運用益がどう伸びるかを試算します。最初に入れる金額も入れられ、つみたてNISAの試算にも使えます。</p>
+<p class="note">例：毎月3万円を年利5%で20年積み立てると、元本720万円に対して合計は約1,233万円になります。</p>
+            <div class="row3">
+              <div class="field">
+                <label for="savMonthly">毎月の積立額</label>
+                <div class="withunit"><input type="number" id="savMonthly" value="30000" min="0" step="1000" inputmode="numeric" /><span class="unit">円</span></div>
+              </div>
+              <div class="field">
+                <label for="savRate">想定利回り（年率）</label>
+                <div class="withunit"><input type="number" id="savRate" value="5" min="0" step="0.1" inputmode="decimal" /><span class="unit">%</span></div>
+              </div>
+              <div class="field">
+                <label for="savYears">積立期間</label>
+                <div class="withunit"><input type="number" id="savYears" value="20" min="1" max="50" step="1" inputmode="numeric" /><span class="unit">年</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="savInitial">最初に入れる金額（任意）</label>
+              <div class="withunit"><input type="number" id="savInitial" value="0" min="0" step="10000" inputmode="numeric" /><span class="unit">円</span></div>
+            </div>
+            <div class="statgrid">
+              <div class="stat"><div class="slabel">最終金額</div><div class="svalue mono" id="savFinal">—</div></div>
+              <div class="stat"><div class="slabel">積み立てた元本</div><div class="svalue mono" id="savPrincipal">—</div></div>
+              <div class="stat"><div class="slabel">運用益</div><div class="svalue mono" id="savGain">—</div></div>
+            </div>
+            <div class="chartbox" id="savChart" aria-label="積立額と評価額の推移グラフ"></div>
+            <div class="legend">
+              <span><i style="background:var(--accent)"></i>評価額（元本＋運用益）</span>
+              <span><i style="background:var(--ink-2)"></i>積立元本</span>
+            </div>
+            <p class="note"><strong>計算方法：</strong>毎月末に積み立て、残高に月の金利（年率 ÷ 12）を掛けて増やす計算を、期間の月数だけ繰り返しています。</p>
+            <p class="note"><strong>ご注意：</strong>一定の利回りが続く前提の概算で、将来の成果を約束するものではありません。税金・手数料は含みません。毎月末に積み立て、月割りで運用益が付く計算です。</p>
+          
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>毎月の積立額、想定利回り（年率）、積立期間を入れます。</li>
+      <li>最初にまとめて入れる金額がある場合は「最初に入れる金額」にも入れます。</li>
+      <li>最終金額・元本・運用益と、年ごとの推移のグラフがその場で表示されます。</li>
+      <li>利回りや期間を変えると結果がすぐに変わるので、条件を比べながら試算できます。</li>
+    </ol>
+    <p class="note"><strong>入力例：</strong>毎月1万円を年利3%で10年積み立てると、元本120万円に対して最終金額は約139.7万円、運用益は約19.7万円になります。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>想定利回りはどのくらいに設定すればいいですか？</dt>
+      <dd>将来の利回りは分からないため、断定はできません。目安として、保守的に見たい場合は低め（1〜3%）、長期の株式投資の平均的なイメージでは3〜5%などで試算し、複数の条件を比べて幅を見る使い方がおすすめです。</dd>
+      <dt>税金や手数料は含まれていますか？</dt>
+      <dd>含まれていません。このページは一定の利回りが続く前提の概算です。実際の商品では運用益に税金がかかる場合や、手数料が差し引かれる場合があります。</dd>
+      <dt>計算の前提を教えてください。</dt>
+      <dd>毎月末に積み立て、残高に月の金利（年率 ÷ 12）を掛けて増やす計算を、期間の月数だけ繰り返しています。途中で利回りが変わる場合や、毎月決まった日に引き落とされる場合とは結果が少し異なります。</dd>
+      <dt>元本割れすることはありますか？</dt>
+      <dd>このページの計算では、入れた利回りがそのまま続く前提なので元本割れは表示されません。実際の運用では価格が変動し、元本を下回ることもあります。試算は将来の成果を約束するものではありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../loan/">ローン計算</a>
+      <a href="../unit/">単位変換</a>
+      <a href="../pricetax/">消費税・割引計算</a>
+      <a href="../counter/">文字数カウンター</a>
+      <a href="../warikan/">割り勘計算</a>
+      <a href="../../#savings">トップページで積立シミュレーションを開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+    function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+    function num(n) { return n.toLocaleString('ja-JP'); }
+    function copyText(text, btn) {
+      function flash(label, ms) {
+        if (!btn) return;
+        if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        btn.textContent = label;
+        btn._copyTimer = setTimeout(function(){ btn.textContent = btn._copyOrig; btn._copyTimer = null; }, ms);
+      }
+      function done() { flash('コピーしました ✓', 1500); }
+      function fail() { flash('コピーできませんでした', 2500); }
+      if (!text) { flash('コピーする内容がありません', 2500); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* ---------- 積立シミュレーション ---------- */
+    function manYen(v) {
+      if (v >= 10000) return (Math.round(v / 1000) / 10).toLocaleString('ja-JP') + ' 万円';
+      return yen(v);
+    }
+    function updateSavings() {
+      var monthly = parseFloat($('savMonthly').value);
+      var annual = parseFloat($('savRate').value);
+      var years = parseInt($('savYears').value, 10);
+      var initial = parseFloat($('savInitial').value);
+      if (isNaN(monthly) || isNaN(annual) || isNaN(years) || years < 1 || monthly < 0) {
+        $('savFinal').textContent = '—'; $('savPrincipal').textContent = '—'; $('savGain').textContent = '—'; $('savChart').innerHTML = ''; return;
+      }
+      if (isNaN(initial) || initial < 0) initial = 0;
+      var rm = annual / 100 / 12;
+      var bal = initial, points = [{ year: 0, bal: initial, prin: initial }];
+      for (var y = 1; y <= years; y++) {
+        for (var m = 0; m < 12; m++) { bal = bal * (1 + rm) + monthly; }
+        points.push({ year: y, bal: bal, prin: initial + monthly * 12 * y });
+      }
+      var principal = initial + monthly * 12 * years;
+      $('savFinal').textContent = manYen(bal);
+      $('savPrincipal').textContent = manYen(principal);
+      $('savGain').textContent = manYen(bal - principal);
+      drawSavChart(points);
+    }
+    function drawSavChart(points) {
+      var W = 640, H = 240, padL = 8, padR = 8, padT = 14, padB = 26;
+      var maxV = 0, maxY = 0;
+      points.forEach(function(p){ if (p.bal > maxV) maxV = p.bal; if (p.year > maxY) maxY = p.year; });
+      if (maxV <= 0 || maxY <= 0) { $('savChart').innerHTML = ''; return; }
+      function X(y) { return padL + (W - padL - padR) * (y / maxY); }
+      function Y(v) { return H - padB - (H - padT - padB) * (v / maxV); }
+      var balPts = points.map(function(p){ return X(p.year).toFixed(1) + ',' + Y(p.bal).toFixed(1); }).join(' ');
+      var prinPts = points.map(function(p){ return X(p.year).toFixed(1) + ',' + Y(p.prin).toFixed(1); }).join(' ');
+      var grid = '';
+      for (var g = 1; g <= 3; g++) {
+        var gy = padT + (H - padT - padB) * g / 4;
+        grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="var(--line)" stroke-width="1"/>';
+      }
+      var area = 'M' + points.map(function(p){ return X(p.year).toFixed(1) + ' ' + Y(p.bal).toFixed(1); }).join(' L') +
+        ' L' + X(maxY).toFixed(1) + ' ' + (H - padB) + ' L' + X(0).toFixed(1) + ' ' + (H - padB) + ' Z';
+      $('savChart').innerHTML =
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="積立の推移グラフ">' +
+        grid +
+        '<path d="' + area + '" fill="var(--accent)" opacity="0.12"/>' +
+        '<polyline points="' + prinPts + '" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="5 4"/>' +
+        '<polyline points="' + balPts + '" fill="none" stroke="var(--accent)" stroke-width="2.5"/>' +
+        '<text x="' + padL + '" y="' + (H - 8) + '" font-size="12" fill="var(--ink-2)">0年</text>' +
+        '<text x="' + (W - padR) + '" y="' + (H - 8) + '" font-size="12" fill="var(--ink-2)" text-anchor="end">' + maxY + '年</text>' +
+        '<text x="' + (W - padR) + '" y="' + (padT - 2) + '" font-size="12" fill="var(--ink-2)" text-anchor="end">最大 ' + manYen(maxV) + '</text>' +
+        '</svg>';
+    }
+    ['savMonthly', 'savRate', 'savYears', 'savInitial'].forEach(function(id){ $(id).addEventListener('input', updateSavings); });
+    $('savClear').addEventListener('click', function(){
+      $('savMonthly').value = '30000';
+      $('savRate').value = '5';
+      $('savYears').value = '20';
+      $('savInitial').value = '0';
+      updateSavings();
+    });
+    updateSavings();
+</script>
+</body>
+</html>

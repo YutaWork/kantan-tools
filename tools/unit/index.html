@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>単位変換｜長さ・重さ・温度・面積・速さ・データ量をまとめて変換 - Kantan Lab</title>
+<meta name="description" content="インチ・フィート・ポンド・坪・畳にも対応し、長さ・重さ・温度・面積・速さ・データ量の単位を相互に変換します。数値を入れるだけで、その種類の全単位への換算表も表示されます。登録なし・無料。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="単位変換｜長さ・重さ・温度・面積・速さ・データ量をまとめて変換 - Kantan Lab" />
+<meta property="og:description" content="インチ・フィート・ポンド・坪・畳にも対応し、長さ・重さ・温度・面積・速さ・データ量の単位を相互に変換します。数値を入れるだけで、その種類の全単位への換算表も表示されます。登録なし・無料。" />
+<meta property="og:url" content="https://kantanlab.com/tools/unit/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="単位変換｜長さ・重さ・温度・面積・速さ・データ量をまとめて変換 - Kantan Lab" />
+<meta name="twitter:description" content="インチ・フィート・ポンド・坪・畳にも対応し、長さ・重さ・温度・面積・速さ・データ量の単位を相互に変換します。数値を入れるだけで、その種類の全単位への換算表も表示されます。登録なし・無料。" />
+<link rel="canonical" href="https://kantanlab.com/tools/unit/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "坪と畳はどう変換しますか？", "acceptedAnswer": {"@type": "Answer", "text": "1坪は約3.306平方メートルです。このページの面積では、平方メートルから坪への変換がすぐにできます。畳は1枚を1.62平方メートルとして計算する目安で、地域や物件によって実際の広さが異なる場合があります。"}}, {"@type": "Question", "name": "華氏から摂氏への計算方法は？", "acceptedAnswer": {"@type": "Answer", "text": "摂氏 ＝（華氏 − 32）× 5 ÷ 9 です。たとえば華氏86度は（86 − 32）× 5 ÷ 9 ＝ 30度になります。逆に摂氏から華氏は、摂氏 × 9 ÷ 5 ＋ 32 で計算します。"}}, {"@type": "Question", "name": "データ量の換算は1000倍ですか、1024倍ですか？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは、1KB＝1024バイトの基準で計算しています。通信速度やストレージの表記では1000倍で計算する場面もあるため、用途によって結果が異なる場合があります。"}}, {"@type": "Question", "name": "温度だけ計算方法が違うのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "長さや重さは「何倍か」で換算できますが、温度は基準点がずれているため、倍率に加えて足し引きが必要です。そのため温度だけ専用の計算式で変換しています。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 計算・変換 › 単位変換</nav>
+
+  <section class="panel" aria-label="単位変換">
+            <h1>単位変換</h1>
+            <p class="sub">インチ・フィート・ポンド・坪・畳にも対応し、長さ・重さ・温度・面積・速さ・データ量を相互に変換します。数値を入れるだけで即座に計算します。</p>
+<p class="note">例：1km＝1,000m、30℃＝86°Fに変換できます。</p>
+            <div class="seg" id="unitCats" role="tablist" aria-label="単位の種類">
+              <button data-cat="length" class="active">長さ</button>
+              <button data-cat="weight">重さ</button>
+              <button data-cat="temp">温度</button>
+              <button data-cat="area">面積</button>
+              <button data-cat="speed">速さ</button>
+              <button data-cat="data">データ量</button>
+            </div>
+            <div class="field">
+              <label for="unitVal">変換したい数値</label>
+              <input type="number" id="unitVal" value="1" step="any" inputmode="decimal" />
+            </div>
+            <div class="swaprow">
+              <div class="field grow">
+                <label for="unitFrom">変換元</label>
+                <select id="unitFrom"></select>
+              </div>
+              <button class="btn plain swapbtn" id="unitSwap" aria-label="変換元と変換先を入れ替える">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m13 4 4 4-4 4"/><path d="M20 16H7"/><path d="m11 12-4 4 4 4"/></svg>
+              </button>
+              <div class="field grow">
+                <label for="unitTo">変換先</label>
+                <select id="unitTo"></select>
+              </div>
+            </div>
+            <div class="resultbox">
+              <div class="result-label">変換結果</div>
+              <div class="result-big mono" id="unitOut">—</div>
+              <p class="note" id="unitFormula" style="margin-top:6px"></p>
+            </div>
+            <h3>この種類の主な単位</h3>
+            <div class="tablescroll" style="max-height:240px">
+              <table class="data" id="unitTable" aria-label="単位の一覧換算表"></table>
+            </div>
+          
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>上のボタンで、変換したい単位の種類（長さ・重さ・温度・面積・速さ・データ量）を選びます。</li>
+      <li>変換したい数値を入れます。</li>
+      <li>変換元と変換先の単位を選ぶと、変換結果と計算式がその場で表示されます。</li>
+      <li>下の表では、入れた数値をその種類の全単位に換算した結果をまとめて確認できます。真ん中の矢印ボタンで変換元と変換先を入れ替えることもできます。</li>
+    </ol>
+    <p class="note"><strong>入力例：</strong>温度で30（℃）を華氏に変換すると86（°F）になります。長さでは、身長180cmは約5.91フィート、1マイルは約1.609kmです。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>坪と畳はどう変換しますか？</dt>
+      <dd>1坪は約3.306平方メートルです。このページの面積では、平方メートルから坪への変換がすぐにできます。畳は1枚を1.62平方メートルとして計算する目安で、地域や物件によって実際の広さが異なる場合があります。</dd>
+      <dt>華氏から摂氏への計算方法は？</dt>
+      <dd>摂氏 ＝（華氏 − 32）× 5 ÷ 9 です。たとえば華氏86度は（86 − 32）× 5 ÷ 9 ＝ 30度になります。逆に摂氏から華氏は、摂氏 × 9 ÷ 5 ＋ 32 で計算します。</dd>
+      <dt>データ量の換算は1000倍ですか、1024倍ですか？</dt>
+      <dd>このページでは、1KB＝1024バイトの基準で計算しています。通信速度やストレージの表記では1000倍で計算する場面もあるため、用途によって結果が異なる場合があります。</dd>
+      <dt>温度だけ計算方法が違うのはなぜですか？</dt>
+      <dd>長さや重さは「何倍か」で換算できますが、温度は基準点がずれているため、倍率に加えて足し引きが必要です。そのため温度だけ専用の計算式で変換しています。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../loan/">ローン計算</a>
+      <a href="../pricetax/">消費税・割引計算</a>
+      <a href="../counter/">文字数カウンター</a>
+      <a href="../warikan/">割り勘計算</a>
+      <a href="../savings/">積立シミュレーション</a>
+      <a href="../../#unit">トップページで単位変換を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+    function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+    function num(n) { return n.toLocaleString('ja-JP'); }
+    function copyText(text, btn) {
+      function flash(label, ms) {
+        if (!btn) return;
+        if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        btn.textContent = label;
+        btn._copyTimer = setTimeout(function(){ btn.textContent = btn._copyOrig; btn._copyTimer = null; }, ms);
+      }
+      function done() { flash('コピーしました ✓', 1500); }
+      function fail() { flash('コピーできませんでした', 2500); }
+      if (!text) { flash('コピーする内容がありません', 2500); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* ---------- 単位変換 ---------- */
+    var UNITS = {
+      length: { base: 'メートル', units: {
+        mm: ['ミリメートル (mm)', 0.001], cm: ['センチメートル (cm)', 0.01], m: ['メートル (m)', 1],
+        km: ['キロメートル (km)', 1000], inch: ['インチ (in)', 0.0254], ft: ['フィート (ft)', 0.3048],
+        yd: ['ヤード (yd)', 0.9144], mile: ['マイル (mi)', 1609.344] } },
+      weight: { base: 'グラム', units: {
+        mg: ['ミリグラム (mg)', 0.001], g: ['グラム (g)', 1], kg: ['キログラム (kg)', 1000],
+        t: ['トン (t)', 1000000], oz: ['オンス (oz)', 28.349523125], lb: ['ポンド (lb)', 453.59237] } },
+      area: { base: '平方メートル', units: {
+        m2: ['平方メートル (m²)', 1], tsubo: ['坪', 3.305785123966942], jo: ['畳（目安）', 1.62], a: ['アール (a)', 100],
+        ha: ['ヘクタール (ha)', 10000], km2: ['平方キロメートル (km²)', 1000000], acre: ['エーカー (ac)', 4046.8564224] } },
+      speed: { base: 'メートル毎秒', units: {
+        ms: ['メートル毎秒 (m/s)', 1], kmh: ['キロメートル毎時 (km/h)', 1 / 3.6],
+        mph: ['マイル毎時 (mph)', 0.44704], knot: ['ノット (kn)', 0.514444444] } },
+      data: { base: 'バイト', units: {
+        bit: ['ビット (bit)', 0.125], byte: ['バイト (B)', 1], kb: ['キロバイト (KB)', 1024],
+        mb: ['メガバイト (MB)', 1048576], gb: ['ギガバイト (GB)', 1073741824],
+        tb: ['テラバイト (TB)', 1099511627776] } },
+      temp: { base: '摂氏', units: {
+        c: ['摂氏 (°C)', 1], f: ['華氏 (°F)', 1], k: ['ケルビン (K)', 1] } }
+    };
+    var unitCat = 'length';
+    function fmtNum(x) {
+      if (!isFinite(x)) return '—';
+      if (x === 0) return '0';
+      var ax = Math.abs(x);
+      var s;
+      if (ax >= 1e12 || ax < 1e-6) s = x.toExponential(5);
+      else s = String(Math.round(x * 1e8) / 1e8);
+      var parts = s.split('.');
+      parts[0] = Number(parts[0]).toLocaleString('ja-JP');
+      return parts.join('.');
+    }
+    function tempConvert(v, from, to) {
+      var c;
+      if (from === 'c') c = v; else if (from === 'f') c = (v - 32) * 5 / 9; else c = v - 273.15;
+      if (to === 'c') return c; if (to === 'f') return c * 9 / 5 + 32; return c + 273.15;
+    }
+    function fillUnitSelects() {
+      var def = UNITS[unitCat];
+      var keys = Object.keys(def.units);
+      [$('unitFrom'), $('unitTo')].forEach(function(sel){
+        sel.innerHTML = '';
+        keys.forEach(function(k){
+          var o = document.createElement('option');
+          o.value = k; o.textContent = def.units[k][0];
+          sel.appendChild(o);
+        });
+      });
+      if (unitCat === 'length') { $('unitFrom').value = 'm'; $('unitTo').value = 'ft'; }
+      else if (unitCat === 'weight') { $('unitFrom').value = 'kg'; $('unitTo').value = 'lb'; }
+      else if (unitCat === 'temp') { $('unitFrom').value = 'c'; $('unitTo').value = 'f'; }
+      else if (unitCat === 'area') { $('unitFrom').value = 'm2'; $('unitTo').value = 'tsubo'; }
+      else if (unitCat === 'speed') { $('unitFrom').value = 'kmh'; $('unitTo').value = 'ms'; }
+    }
+    function updateUnit() {
+      var def = UNITS[unitCat];
+      var v = parseFloat($('unitVal').value);
+      var from = $('unitFrom').value, to = $('unitTo').value;
+      if (isNaN(v)) { $('unitOut').textContent = '—'; $('unitFormula').textContent = ''; buildUnitTable(NaN); return; }
+      var res;
+      if (unitCat === 'temp') res = tempConvert(v, from, to);
+      else res = v * def.units[from][1] / def.units[to][1];
+      $('unitOut').textContent = fmtNum(res);
+      $('unitFormula').textContent = fmtNum(v) + ' ' + def.units[from][0] + ' ＝ ' + fmtNum(res) + ' ' + def.units[to][0];
+      buildUnitTable(v);
+    }
+    function buildUnitTable(v) {
+      var def = UNITS[unitCat];
+      var from = $('unitFrom').value;
+      var html = '<thead><tr><th>単位</th><th>' + (isNaN(v) ? '換算値' : fmtNum(v) + ' ' + def.units[from][0] + ' を換算') + '</th></tr></thead><tbody>';
+      Object.keys(def.units).forEach(function(k){
+        var val;
+        if (isNaN(v)) val = '—';
+        else if (unitCat === 'temp') val = fmtNum(tempConvert(v, from, k));
+        else val = fmtNum(v * def.units[from][1] / def.units[k][1]);
+        html += '<tr><td>' + def.units[k][0] + '</td><td class="mono">' + val + '</td></tr>';
+      });
+      html += '</tbody>';
+      $('unitTable').innerHTML = html;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#unitCats button'), function(b){
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(document.querySelectorAll('#unitCats button'), function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        unitCat = b.getAttribute('data-cat');
+        fillUnitSelects(); updateUnit();
+      });
+    });
+    $('unitVal').addEventListener('input', updateUnit);
+    $('unitFrom').addEventListener('change', updateUnit);
+    $('unitTo').addEventListener('change', updateUnit);
+    $('unitSwap').addEventListener('click', function(){
+      var f = $('unitFrom').value; $('unitFrom').value = $('unitTo').value; $('unitTo').value = f; updateUnit();
+    });
+    fillUnitSelects(); updateUnit();
+</script>
+</body>
+</html>

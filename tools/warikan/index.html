@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>割り勘計算｜1人あたりの金額と集まる合計・余りをその場で計算 - Kantan Lab</title>
+<meta name="description" content="合計金額と人数を入れるだけで、1人あたりの金額を計算します。100円単位・10円単位の切り上げにも対応し、集まる合計と余り（不足）も分かります。飲み会や食事会の精算に。登録なし・無料。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="割り勘計算｜1人あたりの金額と集まる合計・余りをその場で計算 - Kantan Lab" />
+<meta property="og:description" content="合計金額と人数を入れるだけで、1人あたりの金額を計算します。100円単位・10円単位の切り上げにも対応し、集まる合計と余り（不足）も分かります。飲み会や食事会の精算に。登録なし・無料。" />
+<meta property="og:url" content="https://kantanlab.com/tools/warikan/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="割り勘計算｜1人あたりの金額と集まる合計・余りをその場で計算 - Kantan Lab" />
+<meta name="twitter:description" content="合計金額と人数を入れるだけで、1人あたりの金額を計算します。100円単位・10円単位の切り上げにも対応し、集まる合計と余り（不足）も分かります。飲み会や食事会の精算に。登録なし・無料。" />
+<link rel="canonical" href="https://kantanlab.com/tools/warikan/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "切り上げると出る「余り」はどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "余りは集まった金額が請求額を上回った分です。幹事が預かって次回に回す、最後の支払いに充てるなど、グループで決めておくとスムーズです。このページでは余りの金額も表示されるので、その場で確認できます。"}}, {"@type": "Question", "name": "1円単位（四捨五入）だと不足が出ることがあるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "1人あたりを四捨五入すると、切り捨て側に寄った場合に集まる合計が請求額に届かないことがあります。不足を出したくないときは、100円単位か10円単位の切り上げがおすすめです。不足が出た場合は「不足」と表示されます。"}}, {"@type": "Question", "name": "人によって金額を変える計算はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページは全員が同じ金額を払う均等割り専用です。多く払う人と少なく払う人を分けたい場合は、まず均等割りで1人あたりを出し、その差額を別途調整してください。"}}, {"@type": "Question", "name": "端数の処理はどれを選べばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "現金で集めるなら、硬貨のやり取りが少ない100円単位の切り上げが便利です。金額をきっちり合わせたい場合は1円単位を選んでください。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › お金・家計 › 割り勘計算</nav>
+
+  <section class="panel" aria-label="割り勘計算">
+<h1>割り勘計算</h1>
+<p class="sub">飲み会などの合計金額を人数で割り、1人あたりの金額を計算します。100円単位の切り上げと、集まる合計・余りも分かります。</p>
+            <p class="note">例：10,000円を3人で分ける場合、100円単位で切り上げると1人3,400円、集まる合計は10,200円になります。</p>
+<div id="splitBlock">
+              <div class="row2">
+                <div class="field">
+                  <label for="splitTotal">合計金額</label>
+                  <div class="withunit"><input type="number" id="splitTotal" value="10000" min="0" step="1" inputmode="numeric" /><span class="unit">円</span></div>
+                </div>
+                <div class="field">
+                  <label for="splitPeople">人数</label>
+                  <div class="withunit"><input type="number" id="splitPeople" value="4" min="1" step="1" inputmode="numeric" /><span class="unit">人</span></div>
+                </div>
+              </div>
+              <span class="flabel">1人あたりの端数処理</span>
+              <div class="seg wrap-fit" id="splitRound">
+                <button data-round="ceil100" class="active">100円単位で切り上げ</button>
+                <button data-round="ceil10">10円単位で切り上げ</button>
+                <button data-round="exact">1円単位（四捨五入）</button>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">1人あたり</div><div class="svalue mono" id="splitPer">—</div></div>
+                <div class="stat"><div class="slabel">集まる合計</div><div class="svalue mono" id="splitCollected">—</div></div>
+                <div class="stat"><div class="slabel">集金額の余り</div><div class="svalue mono" id="splitDiff">—</div></div>
+              </div>
+              <p class="note">切り上げ方式では、集まる合計が請求額を上回る分が「余り」になります。</p>
+            </div>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>合計金額（お店への支払額）を入れます。</li>
+      <li>人数を入れます。</li>
+      <li>1人あたりの端数処理（100円単位で切り上げ／10円単位で切り上げ／1円単位で四捨五入）を選びます。</li>
+      <li>1人あたりの金額、集まる合計、余り（または不足）がその場で表示されます。</li>
+    </ol>
+    <p class="note"><strong>入力例：</strong>12,800円を5人で割り、100円単位で切り上げると1人2,600円、集まる合計は13,000円、余りは200円になります。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>切り上げると出る「余り」はどうすればいいですか？</dt>
+      <dd>余りは集まった金額が請求額を上回った分です。幹事が預かって次回に回す、最後の支払いに充てるなど、グループで決めておくとスムーズです。このページでは余りの金額も表示されるので、その場で確認できます。</dd>
+      <dt>1円単位（四捨五入）だと不足が出ることがあるのはなぜですか？</dt>
+      <dd>1人あたりを四捨五入すると、切り捨て側に寄った場合に集まる合計が請求額に届かないことがあります。不足を出したくないときは、100円単位か10円単位の切り上げがおすすめです。不足が出た場合は「不足」と表示されます。</dd>
+      <dt>人によって金額を変える計算はできますか？</dt>
+      <dd>このページは全員が同じ金額を払う均等割り専用です。多く払う人と少なく払う人を分けたい場合は、まず均等割りで1人あたりを出し、その差額を別途調整してください。</dd>
+      <dt>端数の処理はどれを選べばいいですか？</dt>
+      <dd>現金で集めるなら、硬貨のやり取りが少ない100円単位の切り上げが便利です。金額をきっちり合わせたい場合は1円単位を選んでください。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../loan/">ローン計算</a>
+      <a href="../unit/">単位変換</a>
+      <a href="../pricetax/">消費税・割引計算</a>
+      <a href="../counter/">文字数カウンター</a>
+      <a href="../savings/">積立シミュレーション</a>
+      <a href="../../#warikan">トップページで割り勘計算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+    function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+    function num(n) { return n.toLocaleString('ja-JP'); }
+    function copyText(text, btn) {
+      function flash(label, ms) {
+        if (!btn) return;
+        if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        btn.textContent = label;
+        btn._copyTimer = setTimeout(function(){ btn.textContent = btn._copyOrig; btn._copyTimer = null; }, ms);
+      }
+      function done() { flash('コピーしました ✓', 1500); }
+      function fail() { flash('コピーできませんでした', 2500); }
+      if (!text) { flash('コピーする内容がありません', 2500); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function segWire(id, attr, cb) {
+      var box = $(id);
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          cb(b.getAttribute(attr));
+        });
+      });
+    }
+    var splitRoundMode = 'ceil100';
+    segWire('splitRound', 'data-round', function(m){ splitRoundMode = m; updateSplit(); });
+    function updateSplit() {
+      var total = parseFloat($('splitTotal').value);
+      var people = parseInt($('splitPeople').value, 10);
+      if (isNaN(total) || isNaN(people) || people < 1 || total < 0) {
+        $('splitPer').textContent = '—'; $('splitCollected').textContent = '—'; $('splitDiff').textContent = '—'; return;
+      }
+      var per;
+      if (splitRoundMode === 'ceil100') per = Math.ceil(total / people / 100) * 100;
+      else if (splitRoundMode === 'ceil10') per = Math.ceil(total / people / 10) * 10;
+      else per = Math.round(total / people);
+      var collected = per * people;
+      $('splitPer').textContent = yen(per);
+      $('splitCollected').textContent = yen(collected);
+      var diff = collected - total;
+      $('splitDiff').textContent = diff < 0 ? '不足 ' + yen(-diff) : yen(diff);
+    }
+    $('splitTotal').addEventListener('input', updateSplit);
+    $('splitPeople').addEventListener('input', updateSplit);
+    updateSplit();
+</script>
+</body>
+</html>

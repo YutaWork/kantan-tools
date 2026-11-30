@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>消費税・割引計算｜税込・税抜と割引後の価格をその場で計算 - Kantan Lab</title>
+<meta name="description" content="税抜から税込、税込から税抜への換算（10%・8%の軽減税率に対応）と、消費税額だけの計算ができます。割引後の価格と、割引前の元の価格の逆算にも対応。登録なし・無料。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="消費税・割引計算｜税込・税抜と割引後の価格をその場で計算 - Kantan Lab" />
+<meta property="og:description" content="税抜から税込、税込から税抜への換算（10%・8%の軽減税率に対応）と、消費税額だけの計算ができます。割引後の価格と、割引前の元の価格の逆算にも対応。登録なし・無料。" />
+<meta property="og:url" content="https://kantanlab.com/tools/pricetax/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="消費税・割引計算｜税込・税抜と割引後の価格をその場で計算 - Kantan Lab" />
+<meta name="twitter:description" content="税抜から税込、税込から税抜への換算（10%・8%の軽減税率に対応）と、消費税額だけの計算ができます。割引後の価格と、割引前の元の価格の逆算にも対応。登録なし・無料。" />
+<link rel="canonical" href="https://kantanlab.com/tools/pricetax/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "軽減税率8%が適用されるのはどんなものですか？", "acceptedAnswer": {"@type": "Answer", "text": "酒類と外食を除く飲食料品と、定期購読の新聞などが対象です。同じ食べ物でも、店内で食べる場合は10%、持ち帰りは8%になるなど、場面によって変わります。判断に迷う場合は税務署や国税庁の案内で確認してください。"}}, {"@type": "Question", "name": "消費税の端数はどう処理していますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは消費税額は円未満を切り捨てて計算しています。お店や事業者によっては四捨五入など別の処理をするため、実際の金額と1円前後異なる場合があります。"}}, {"@type": "Question", "name": "税込価格から消費税額だけを知りたいときは？", "acceptedAnswer": {"@type": "Answer", "text": "「税込から税抜へ」を選び、税込価格を入れてください。消費税額の欄に税額だけが表示されます。たとえば税込11,000円（10%）なら、消費税額は1,000円です。"}}, {"@type": "Question", "name": "割引と消費税はどちらを先に計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "一般的には、値引き後の金額に対して消費税を計算します。まず「割引」で割引後の価格を出し、その金額を「消費税」で税込に換算すると、レジでの金額に近くなります。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › お金・家計 › 消費税・割引計算</nav>
+
+  <section class="panel" aria-label="消費税・割引計算">
+            <h1>消費税・割引計算</h1>
+            <p class="sub">税込・税抜の換算（10%・8%の軽減税率にも対応）と、割引後の価格、元の価格の逆算ができます。税込価格から消費税額だけを出すこともできます。</p>
+<p class="note">例：税抜1,000円に消費税10%を加えると、税込1,100円になります。</p>
+            <div class="seg" id="taxMode">
+              <button data-mode="tax" class="active">消費税</button>
+              <button data-mode="off">割引</button>
+              <button data-mode="back">元の価格を逆算</button>
+            </div>
+
+            <div id="taxBlock">
+              <div class="seg wrap-fit" id="taxDir">
+                <button data-dir="ex" class="active">税抜から税込へ</button>
+                <button data-dir="in">税込から税抜へ</button>
+              </div>
+              <div class="seg wrap-fit" id="taxRate">
+                <button data-rate="10" class="active">10%（標準）</button>
+                <button data-rate="8">8%（軽減税率）</button>
+              </div>
+              <div class="field">
+                <label for="taxAmt" id="taxAmtLabel">税抜価格</label>
+                <div class="withunit"><input type="number" id="taxAmt" value="1000" min="0" step="1" inputmode="numeric" /><span class="unit">円</span></div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel" id="taxMainLabel">税込価格</div><div class="svalue mono" id="taxMain">—</div></div>
+                <div class="stat"><div class="slabel">消費税額</div><div class="svalue mono" id="taxOnly">—</div></div>
+                <div class="stat"><div class="slabel" id="taxSubLabel">税抜価格</div><div class="svalue mono" id="taxSub">—</div></div>
+              </div>
+              <p class="note"><strong>計算方法：</strong>税込価格 ＝ 税抜価格 ×（1 ＋ 税率）。税抜価格 ＝ 税込価格 ÷（1 ＋ 税率）です。</p>
+              <p class="note">消費税額は円未満を切り捨てて計算しています。お店や事業者の端数処理によって1円前後異なる場合があります。</p>
+            </div>
+
+            
+          <div id="pctOffBlock" hidden>
+              <div class="row2">
+                <div class="field">
+                  <label for="pctOffPrice">元の価格</label>
+                  <div class="withunit"><input type="number" id="pctOffPrice" value="10000" min="0" step="1" inputmode="numeric" /><span class="unit">円</span></div>
+                </div>
+                <div class="field">
+                  <label for="pctOffRate">割引率</label>
+                  <div class="withunit"><input type="number" id="pctOffRate" value="20" min="0" max="100" step="1" inputmode="decimal" /><span class="unit">%</span></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">支払う金額</div><div class="svalue mono" id="pctOffPay">—</div></div>
+                <div class="stat"><div class="slabel">割引される額</div><div class="svalue mono" id="pctOffAmt">—</div></div>
+              </div>
+              <p class="note" id="pctOffErr" hidden></p>
+              <p class="note">支払う金額 ＝ 元の価格 ×（1 − 割引率 ÷ 100）、割引される額 ＝ 元の価格 × 割引率 ÷ 100 で計算します。</p>
+            </div>
+<div id="pctBackBlock" hidden>
+              <div class="row2">
+                <div class="field">
+                  <label for="pctBackPrice">割引後の価格</label>
+                  <div class="withunit"><input type="number" id="pctBackPrice" value="8000" min="0" step="1" inputmode="numeric" /><span class="unit">円</span></div>
+                </div>
+                <div class="field">
+                  <label for="pctBackRate">割引率</label>
+                  <div class="withunit"><input type="number" id="pctBackRate" value="20" min="0" max="99" step="1" inputmode="decimal" /><span class="unit">%</span></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">元の価格</div><div class="svalue mono" id="pctBackOut">—</div></div>
+                <div class="stat"><div class="slabel">割引されていた額</div><div class="svalue mono" id="pctBackAmt">—</div></div>
+              </div>
+              <p class="note" id="pctBackErr" hidden></p>
+              <p class="note">元の価格 ＝ 割引後の価格 ÷（1 − 割引率 ÷ 100）で計算します。</p>
+            </div>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>上のボタンで「消費税」「割引」「元の価格を逆算」のどれかを選びます。</li>
+      <li>消費税では、税抜から税込へ／税込から税抜への向きと、税率（10%・8%）を選びます。</li>
+      <li>金額を入れると、変換後の価格と消費税額がその場で表示されます。</li>
+      <li>割引では元の価格と割引率を入れると支払う金額が、逆算では割引後の価格と割引率を入れると元の価格が分かります。</li>
+    </ol>
+    <p class="note"><strong>入力例：</strong>税抜1,000円に消費税10%を加えると税込1,100円（消費税額100円）です。税込5,400円を8%で税抜に戻すと5,000円（消費税額400円）になります。割引では、10,000円の20%引きは8,000円です。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>軽減税率8%が適用されるのはどんなものですか？</dt>
+      <dd>酒類と外食を除く飲食料品と、定期購読の新聞などが対象です。同じ食べ物でも、店内で食べる場合は10%、持ち帰りは8%になるなど、場面によって変わります。判断に迷う場合は税務署や国税庁の案内で確認してください。</dd>
+      <dt>消費税の端数はどう処理していますか？</dt>
+      <dd>このページでは消費税額は円未満を切り捨てて計算しています。お店や事業者によっては四捨五入など別の処理をするため、実際の金額と1円前後異なる場合があります。</dd>
+      <dt>税込価格から消費税額だけを知りたいときは？</dt>
+      <dd>「税込から税抜へ」を選び、税込価格を入れてください。消費税額の欄に税額だけが表示されます。たとえば税込11,000円（10%）なら、消費税額は1,000円です。</dd>
+      <dt>割引と消費税はどちらを先に計算しますか？</dt>
+      <dd>一般的には、値引き後の金額に対して消費税を計算します。まず「割引」で割引後の価格を出し、その金額を「消費税」で税込に換算すると、レジでの金額に近くなります。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../loan/">ローン計算</a>
+      <a href="../unit/">単位変換</a>
+      <a href="../counter/">文字数カウンター</a>
+      <a href="../warikan/">割り勘計算</a>
+      <a href="../savings/">積立シミュレーション</a>
+      <a href="../../#pricetax">トップページで消費税・割引計算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+    function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+    function num(n) { return n.toLocaleString('ja-JP'); }
+    function copyText(text, btn) {
+      function flash(label, ms) {
+        if (!btn) return;
+        if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        btn.textContent = label;
+        btn._copyTimer = setTimeout(function(){ btn.textContent = btn._copyOrig; btn._copyTimer = null; }, ms);
+      }
+      function done() { flash('コピーしました ✓', 1500); }
+      function fail() { flash('コピーできませんでした', 2500); }
+      if (!text) { flash('コピーする内容がありません', 2500); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function segWire(id, attr, cb) {
+      var box = $(id);
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          cb(b.getAttribute(attr));
+        });
+      });
+    }
+    var taxDir = 'ex', taxRateVal = 10;
+    function segWire(id, attr, cb) {
+      var box = $(id);
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          cb(b.getAttribute(attr));
+        });
+      });
+    }
+    segWire('taxMode', 'data-mode', function(m){
+      $('taxBlock').hidden = m !== 'tax';
+      $('pctOffBlock').hidden = m !== 'off';
+      $('pctBackBlock').hidden = m !== 'back';
+    });
+    segWire('taxDir', 'data-dir', function(d){
+      taxDir = d;
+      $('taxAmtLabel').textContent = d === 'ex' ? '税抜価格' : '税込価格';
+      $('taxMainLabel').textContent = d === 'ex' ? '税込価格' : '税抜価格';
+      $('taxSubLabel').textContent = d === 'ex' ? '税抜価格' : '税込価格';
+      updateTax();
+    });
+    segWire('taxRate', 'data-rate', function(r){ taxRateVal = parseInt(r, 10); updateTax(); });
+    function updateTax() {
+      var amt = parseFloat($('taxAmt').value);
+      if (isNaN(amt) || amt < 0) { $('taxMain').textContent = '—'; $('taxOnly').textContent = '—'; $('taxSub').textContent = '—'; return; }
+      var r = taxRateVal / 100, ex, incl, tax;
+      if (taxDir === 'ex') { ex = amt; tax = Math.floor(ex * r); incl = ex + tax; }
+      else { incl = amt; ex = Math.floor(incl / (1 + r)); tax = incl - ex; }
+      $('taxMain').textContent = yen(taxDir === 'ex' ? incl : ex);
+      $('taxOnly').textContent = yen(tax);
+      $('taxSub').textContent = yen(taxDir === 'ex' ? ex : incl);
+    }
+    $('taxAmt').addEventListener('input', updateTax);
+    updateTax();
+    function updatePctOff() {
+      var p = parseFloat($('pctOffPrice').value), r = parseFloat($('pctOffRate').value);
+      var err = $('pctOffErr');
+      if (isNaN(p) || isNaN(r)) { $('pctOffPay').textContent = '—'; $('pctOffAmt').textContent = '—'; err.textContent = ''; err.hidden = true; return; }
+      if (r > 100) { $('pctOffPay').textContent = '—'; $('pctOffAmt').textContent = '—'; err.textContent = '割引率は100%以下で入力してください'; err.hidden = false; return; }
+      if (r < 0) { $('pctOffPay').textContent = '—'; $('pctOffAmt').textContent = '—'; err.textContent = '割引率は0%以上で入力してください'; err.hidden = false; return; }
+      err.textContent = ''; err.hidden = true;
+      var amt = Math.round(p * r / 100);
+      $('pctOffPay').textContent = yen(p - amt);
+      $('pctOffAmt').textContent = yen(amt);
+    }
+    function updatePctBack() {
+      var p = parseFloat($('pctBackPrice').value), r = parseFloat($('pctBackRate').value);
+      var err = $('pctBackErr');
+      if (isNaN(p) || isNaN(r)) { $('pctBackOut').textContent = '—'; $('pctBackAmt').textContent = '—'; err.textContent = ''; err.hidden = true; return; }
+      if (r >= 100) { $('pctBackOut').textContent = '—'; $('pctBackAmt').textContent = '—'; err.textContent = '割引率は100%未満で入力してください'; err.hidden = false; return; }
+      if (r < 0) { $('pctBackOut').textContent = '—'; $('pctBackAmt').textContent = '—'; err.textContent = '割引率は0%以上で入力してください'; err.hidden = false; return; }
+      err.textContent = ''; err.hidden = true;
+      var orig = Math.round(p / (1 - r / 100));
+      $('pctBackOut').textContent = yen(orig);
+      $('pctBackAmt').textContent = yen(orig - p);
+    }
+    ['pctOffPrice','pctOffRate'].forEach(function(id){ $(id).addEventListener('input', updatePctOff); });
+    ['pctBackPrice','pctBackRate'].forEach(function(id){ $(id).addEventListener('input', updatePctBack); });
+    updatePctOff(); updatePctBack();
+</script>
+</body>
+</html>
