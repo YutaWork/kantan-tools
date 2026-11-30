@@ -941,7 +941,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
 </section>
 <section class="panel" data-panel="worldclock" hidden aria-label="世界時計">
 <h2>世界時計</h2>
-<p class="desc">世界の都市の現在時刻を表示します。</p>
+<p class="desc">東京・ロンドン・ニューヨークなど6つの都市の今の時刻と日付を並べて表示します。並べて比べることで、都市の間の時差も読み取れます。</p>
 <div id="dtWorld"><div id="worldOut"></div><p class="note">あなたの端末の時刻をもとに、各都市の時刻を表示しています。</p></div>
 </section>
 
@@ -1016,7 +1016,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 時間の計算 -->
           <section class="panel" data-panel="timecalc" hidden aria-label="時間の計算">
             <h2>時間の計算</h2>
-            <p class="sub">2つの時刻の差と、時刻への足し算・引き算ができます。</p>
+            <p class="sub">2つの時刻の差と、時刻への足し算・引き算、休憩を引いた勤務時間の計算ができます。日をまたぐ夜勤にも対応しています。</p>
 <p class="note">例：9時30分から17時45分までは、8時間15分です。</p>
             <div class="seg" id="tcMode">
               <button data-tmode="diff" class="active">時刻の差</button>
@@ -1120,7 +1120,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 電卓 -->
           <section class="panel" data-panel="calc" hidden aria-label="電卓">
             <h2>電卓</h2>
-            <p class="sub">ふつうの四則演算ができる電卓です。分数の計算もできます。</p>
+            <p class="sub">ふつうの四則演算ができる電卓です。分数の計算もでき、答えは約分して帯分数で表示し、小数も一緒に出ます。</p>
 <p class="note">例：1/3＋1/6＝1/2（分数の計算もできます）。</p>
             <div class="calcdisp">
               <div class="expr mono" id="calcExpr"></div>
@@ -1223,7 +1223,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 燃費・ガソリン代 -->
           <section class="panel" data-panel="fuel" hidden aria-label="燃費・ガソリン代計算">
             <h2>燃費・ガソリン代</h2>
-            <p class="sub">走った距離と使った燃料から燃費を出し、ガソリン代も計算します。</p>
+            <p class="sub">走った距離と使った燃料から燃費を出し、ガソリン代と1kmあたりの費用も計算します。</p>
             <p class="note">例：300km走行して20L使い、ガソリン単価が170円/Lなら、燃費は15km/L、ガソリン代は3,400円です。</p>
             <div class="row3">
               <div class="field">
