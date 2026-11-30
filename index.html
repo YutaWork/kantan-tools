@@ -534,7 +534,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- パスワード生成 -->
           <section class="panel" data-panel="password" hidden aria-label="パスワード生成">
             <h2>パスワード生成</h2>
-            <p class="sub">推測されにくいランダムなパスワードを作ります。生成はこの端末の中だけで行われ、外部に送信されることはありません。</p>
+            <p class="sub">長さ（8〜64文字）と使う文字の種類（英小文字・英大文字・数字・記号）を選んで、推測されにくいランダムなパスワードを作ります。似た文字（0とOなど）の除外や、強さの目安（ビット数）の表示、コピーもできます。生成はこの端末の中だけで行われ、外部に送信されることはありません。</p>
             <div class="resultbox">
               <div class="result-label">生成されたパスワード</div>
               <div class="result-big mono" id="pwOut">—</div>
@@ -785,7 +785,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- タイマー -->
           <section class="panel" data-panel="timer" hidden aria-label="タイマーとストップウォッチ">
             <h2>タイマー</h2>
-            <p class="sub">1分・3分・5分などの時間をワンタップで設定できるカウントダウンタイマーと、ラップ付きのストップウォッチ、作業と休憩を繰り返すポモドーロタイマーです。終了すると音でお知らせします。</p>
+            <p class="sub">1分・3分・5分などの時間をワンタップで設定できるカウントダウンタイマーと、ラップ付きのストップウォッチ、作業25分・休憩5分を繰り返すポモドーロタイマーです。作業と休憩の長さは自由に変えられ、終わった回数も表示します。終了すると音でお知らせします。</p>
             <p class="note">例：5分にすると、05:00から1秒ずつ減っていきます。</p>
             <div class="seg" id="timerMode">
               <button data-tmode="count" class="active">タイマー</button>
@@ -1574,14 +1574,14 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
 
 <section class="panel" data-panel="health" hidden aria-label="健康計算">
 <h2>健康計算</h2>
-<p class="desc">BMIと適正体重、基礎代謝と1日の消費カロリー、睡眠サイクルの目安を計算します。医療の判断には使えません。</p>
+<p class="desc">BMIと適正体重（低体重・普通体重・肥満の判定つき）、基礎代謝とふだんの活動量から1日の消費カロリー、起きる時刻から90分周期で寝る時刻の目安（睡眠サイクル）を計算します。医療の判断には使えません。</p>
 <p class="note">例：身長170cm・体重65kgなら、BMIは22.5で「普通体重」です。</p>
 <div class="seg" id="heMode"><button data-mode="bmi" class="active">BMI・適正体重</button><button data-mode="bmr">基礎代謝・消費カロリー</button><button data-mode="sleep">睡眠サイクル</button></div><div id="heCalc"><div class="row"><div class="field"><label>身長（cm）</label><input type="number" id="heHeight" value="170" step="0.1"></div><div class="field"><label>体重（kg）</label><input type="number" id="heWeight" value="65" step="0.1"></div></div><div id="heBmrFields" hidden><div class="row"><div class="field"><label>年齢</label><input type="number" id="heAge" value="35"></div><div class="field"><label>性別</label><select id="heSex"><option value="m">男性</option><option value="f">女性</option></select></div></div><div class="field"><label>ふだんの活動量</label><select id="heAct"><option value="1.2">ほぼ運動しない</option><option value="1.375">軽い運動（週1〜3日）</option><option value="1.55" selected>中くらいの運動（週3〜5日）</option><option value="1.725">激しい運動（週6〜7日）</option></select></div></div><div class="btnrow"><button class="btn" id="heRun">計算する</button></div><div class="statgrid"><div class="stat"><span class="k" id="heK1">BMI</span><span class="v" id="heV1">-</span></div><div class="stat"><span class="k" id="heK2">判定・適正体重</span><span class="v" id="heV2" style="font-size:1rem">-</span></div></div><p class="note" id="heNote"></p></div>
 <div id="heSleep" hidden><div class="row"><div class="field"><label>起きる時刻</label><input type="time" id="slWake" value="07:00"></div></div><div class="btnrow"><button class="btn" id="slRun">寝る時刻の目安を出す</button></div><div class="tblwrap" id="slOut"></div><p class="note">眠りは約90分の周期で浅くなると言われます。寝つくまでの15分を見込んで計算しています。あくまで目安です。</p></div>
 </section>
 <section class="panel" data-panel="denki" hidden aria-label="電気料金の試算">
 <h2>電気料金の試算</h2>
-<p class="desc">月の電気料金の目安と、家電ごとの電気代を計算します。金額は契約内容によって変わるため目安です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は計算に含まれません。</p>
+<p class="desc">月の電気料金の目安と、エアコンや冷蔵庫など家電ごとの電気代を計算します。自分の基本料金・1kWhあたりの単価・再エネ賦課金を入れて試算できます。金額は契約内容によって変わるため目安です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は計算に含まれません。</p>
 <p class="note">例：1,000Wの家電を1日3時間・30日使うと、使用量は90kWh、単価27円なら電気代は2,430円です。</p>
 <div class="seg" id="dkMode"><button data-mode="bill" class="active">月の電気料金</button><button data-mode="appliance">家電の電気代</button></div><div id="dkBill"><div class="row"><div class="field"><label>使用量（kWh）</label><input type="number" id="dkKwh" value="300" step="1"></div><div class="field"><label>基本料金（円）</label><input type="number" id="dkBase" value="950"></div></div><div class="row"><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="dkUnit" value="27" step="0.01"></div><div class="field"><label>再生可能エネルギーの賦課金（円/kWh）</label><input type="number" id="dkLevy" value="3.98" step="0.01"></div></div><div class="btnrow"><button class="btn" id="dkRun">計算する</button></div></div><div id="dkAppliance" hidden><div class="row"><div class="field"><label>消費電力（W）</label><input type="number" id="daW" value="1000"></div><div class="field"><label>1日の使用時間</label><input type="number" id="daH" value="3" step="0.1"></div></div><div class="row"><div class="field"><label>1か月の使用日数</label><input type="number" id="daDays" value="30"></div><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="daUnit" value="27" step="0.01"></div></div><div class="btnrow"><button class="btn" id="daRun">計算する</button></div></div><div class="statgrid"><div class="stat"><span class="k">電気代の目安</span><span class="v" id="dkCost">-</span></div><div class="stat"><span class="k">使用量</span><span class="v" id="dkUse">-</span></div></div><p class="note" id="dkNote"></p>
 </section>
