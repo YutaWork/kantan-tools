@@ -1758,11 +1758,16 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         var key = b.getAttribute('data-tool');
         activateTool(key);
         if (window.innerWidth <= 840) { var nv3 = document.getElementById('toolNav'); if (nv3) nv3.classList.remove('open'); var lay3 = document.querySelector('.layout'); if (lay3) lay3.classList.remove('nav-open'); var nt3 = document.getElementById('navToggle'); if (nt3) { nt3.setAttribute('aria-expanded','false'); nt3.textContent = 'ツールを選ぶ ▾'; } }
-        if (window.innerWidth <= 840 && panels[key]) {
+        /* 56番：パソコン幅で一覧の下の方の道具を選んだとき、本体の上が画面の上に外れて右側が空白に見える問題の修正。道具を選んだあと、本体の上が見えていないときは先頭へ動かす。狭い画面では従来どおり必ず動かす */
+        if (panels[key]) {
           setTimeout(function(){
             var tb = document.querySelector('.toolbar');
-            var y = panels[key].getBoundingClientRect().top + window.pageYOffset - (tb ? tb.offsetHeight : 0) - 12;
-            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+            var tbH = tb ? tb.offsetHeight : 0;
+            var top = panels[key].getBoundingClientRect().top;
+            if (window.innerWidth <= 840 || top < tbH + 12) {
+              var y = top + window.pageYOffset - tbH - 12;
+              window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+            }
           }, 30);
         }
       });
