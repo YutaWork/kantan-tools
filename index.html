@@ -222,6 +222,8 @@
       .tablescroll { max-height: 320px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; padding: 0 6px; }
 
       .note { font-size: 13px; color: var(--ink-2); margin-top: 16px; }
+      .rel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+      .rel a { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 8px 14px; text-decoration: none; font-size: 14px; font-weight: 700; }
       .note strong { color: var(--ink); }
       .over { color: var(--danger); font-weight: 700; }
 
@@ -677,18 +679,47 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <p class="note">元の価格 ＝ 割引後の価格 ÷（1 − 割引率 ÷ 100）で計算します。</p>
             </div>
             <p class="note"><a href="tools/pricetax/">消費税・割引計算だけのページ</a>もあります（使い方・よくある質問つき）。</p>
+            <h3>関連ツール</h3>
+            <div class="rel">
+              <a href="#warikan">割り勘計算</a>
+              <a href="#paytax">給与・税金計算</a>
+              <a href="#percent">割合計算</a>
+            </div>
           </section>
 <section class="panel" data-panel="warikan" hidden aria-label="割り勘計算">
 <h2>割り勘計算</h2>
-<p class="sub">飲み会などの合計金額を人数で割り、1人あたりの金額を計算します。100円単位の切り上げと、集まる合計・余りも分かります。</p>
+<p class="sub">飲み会などの合計金額を人数で割り、1人あたりの金額を計算します。100円単位の切り上げと、集まる合計・余りも分かります。傾斜割り（比率で分ける）と、結果をLINEに貼れる案内文のコピーにも対応しています。</p>
             <p class="note">例：10,000円を3人で分ける場合、100円単位で切り上げると1人3,400円、集まる合計は10,200円になります。</p>
 <div id="splitBlock">
+              <span class="flabel">分け方</span>
+              <div class="seg wrap-fit" id="splitMode">
+                <button data-mode="equal" class="active">均等割り</button>
+                <button data-mode="tilt">傾斜割り（比率で分ける）</button>
+              </div>
+              <div id="splitTilt" hidden>
+                <div class="row2">
+                  <div class="field">
+                    <label for="splitHighCount">多めに払う人の人数</label>
+                    <div class="withunit"><input type="number" id="splitHighCount" value="1" min="0" step="1" inputmode="numeric" /><span class="unit">人</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="splitNormalCount">普通に払う人の人数</label>
+                    <div class="withunit"><input type="number" id="splitNormalCount" value="3" min="0" step="1" inputmode="numeric" /><span class="unit">人</span></div>
+                  </div>
+                </div>
+                <span class="flabel">多めの人の倍率</span>
+                <div class="seg wrap-fit" id="splitRatio">
+                  <button data-ratio="1.5" class="active">1.5倍</button>
+                  <button data-ratio="2">2倍</button>
+                  <button data-ratio="3">3倍</button>
+                </div>
+              </div>
               <div class="row2">
                 <div class="field">
                   <label for="splitTotal">合計金額</label>
                   <div class="withunit"><input type="number" id="splitTotal" value="10000" min="0" step="1" inputmode="numeric" /><span class="unit">円</span></div>
                 </div>
-                <div class="field">
+                <div class="field" id="splitPeopleField">
                   <label for="splitPeople">人数</label>
                   <div class="withunit"><input type="number" id="splitPeople" value="4" min="1" step="1" inputmode="numeric" /><span class="unit">人</span></div>
                 </div>
@@ -700,13 +731,24 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                 <button data-round="exact">1円単位（四捨五入）</button>
               </div>
               <div class="statgrid">
-                <div class="stat"><div class="slabel">1人あたり</div><div class="svalue mono" id="splitPer">—</div></div>
+                <div class="stat" id="splitHighStat" hidden><div class="slabel">多めの人 1人あたり</div><div class="svalue mono" id="splitPerHigh">—</div></div>
+                <div class="stat"><div class="slabel" id="splitPerLabel">1人あたり</div><div class="svalue mono" id="splitPer">—</div></div>
                 <div class="stat"><div class="slabel">集まる合計</div><div class="svalue mono" id="splitCollected">—</div></div>
                 <div class="stat"><div class="slabel">集金額の余り</div><div class="svalue mono" id="splitDiff">—</div></div>
               </div>
               <p class="note">切り上げ方式では、集まる合計が請求額を上回る分が「余り」になります。</p>
+              <div class="btnrow">
+                <button class="btn ghost sm" id="splitCopyBtn" type="button">案内文をコピー</button>
+              </div>
+              <p class="note">案内文はLINEなどにそのまま貼れます。</p>
             </div>
             <p class="note"><a href="tools/warikan/">割り勘計算だけのページ</a>もあります（使い方・よくある質問つき）。</p>
+            <h3>関連ツール</h3>
+            <div class="rel">
+              <a href="#pricetax">消費税・割引計算</a>
+              <a href="#fuel">燃費・ガソリン代</a>
+              <a href="#percent">割合計算</a>
+            </div>
           </section>
 
           <!-- ローン計算 -->
@@ -744,6 +786,13 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <p class="note"><strong>計算方法：</strong>毎月の返済額 ＝ 借入額 × 月の金利 ×（1＋月の金利）^返済回数 ÷（（1＋月の金利）^返済回数 − 1）。月の金利は年率 ÷ 12 です。</p>
             <p class="note"><strong>ご注意：</strong>これは元利均等返済・固定金利で計算した概算です。ボーナス払い、保証料・手数料、団体信用生命保険料などは含みません。実際の返済額は金融機関の条件で確認してください。</p>
             <p class="note"><a href="tools/loan/">ローン計算だけのページ</a>もあります（使い方・よくある質問つき）。</p>
+            <h3>関連ツール</h3>
+            <div class="rel">
+              <a href="#savings">積立シミュレーション</a>
+              <a href="#paytax">給与・税金計算</a>
+              <a href="#salary">年収・時給換算</a>
+              <a href="#pricetax">消費税・割引計算</a>
+            </div>
           </section>
 
           <!-- 積立シミュレーション -->
@@ -785,6 +834,12 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <p class="note"><strong>計算方法：</strong>毎月末に積み立て、残高に月の金利（年率 ÷ 12）を掛けて増やす計算を、期間の月数だけ繰り返しています。</p>
             <p class="note"><strong>ご注意：</strong>一定の利回りが続く前提の概算で、将来の成果を約束するものではありません。税金・手数料は含みません。毎月末に積み立て、月割りで運用益が付く計算です。</p>
                       <p class="note"><a href="tools/savings/">積立シミュレーションだけのページ</a>もあります（使い方・よくある質問つき）。</p>
+            <h3>関連ツール</h3>
+            <div class="rel">
+              <a href="#loan">ローン計算</a>
+              <a href="#salary">年収・時給換算</a>
+              <a href="#percent">割合計算</a>
+            </div>
           </section>
 
           <!-- タイマー -->
@@ -1223,6 +1278,12 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <p class="note"><strong>ご注意：</strong>単純な掛け算・割り算による概算です。残業代、ボーナス、税金、社会保険料などは含みません。</p>
           
 <p class="note">計算方法：時給から年収は「時給 × 1日の勤務時間 × 年間の勤務日数」、年収から時給はその逆の割り算です。月収は年収 ÷ 12 の目安で、賞与は分けずに計算しています。</p>
+            <h3>関連ツール</h3>
+            <div class="rel">
+              <a href="#paytax">給与・税金計算</a>
+              <a href="#loan">ローン計算</a>
+              <a href="#percent">割合計算</a>
+            </div>
 </section>
 
           <!-- 燃費・ガソリン代 -->
@@ -1252,6 +1313,12 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <p class="note">満タン法（給油量＝使った燃料量とみなす方法）を前提にした概算です。</p>
           
 <p class="note">計算方法：燃費は「走行距離 ÷ 使ったガソリン量」です。ガソリン代は「走行距離 ÷ 燃費 × ガソリン単価」で計算します。</p>
+            <h3>関連ツール</h3>
+            <div class="rel">
+              <a href="#warikan">割り勘計算</a>
+              <a href="#unit">単位変換</a>
+              <a href="#percent">割合計算</a>
+            </div>
 </section>
 
           <!-- ルーレット・抽選 -->
@@ -1589,6 +1656,12 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
 <p class="desc">月の電気料金の目安と、エアコンや冷蔵庫など家電ごとの電気代を計算します。自分の基本料金・1kWhあたりの単価・再エネ賦課金を入れて試算できます。金額は契約内容によって変わるため目安です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は計算に含まれません。</p>
 <p class="note">例：1,000Wの家電を1日3時間・30日使うと、使用量は90kWh、単価27円なら電気代は2,430円です。</p>
 <div class="seg" id="dkMode"><button data-mode="bill" class="active">月の電気料金</button><button data-mode="appliance">家電の電気代</button></div><div id="dkBill"><div class="row"><div class="field"><label>使用量（kWh）</label><input type="number" id="dkKwh" value="300" step="1"></div><div class="field"><label>基本料金（円）</label><input type="number" id="dkBase" value="950"></div></div><div class="row"><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="dkUnit" value="27" step="0.01"></div><div class="field"><label>再生可能エネルギーの賦課金（円/kWh）</label><input type="number" id="dkLevy" value="3.98" step="0.01"></div></div><div class="btnrow"><button class="btn" id="dkRun">計算する</button></div></div><div id="dkAppliance" hidden><div class="row"><div class="field"><label>消費電力（W）</label><input type="number" id="daW" value="1000"></div><div class="field"><label>1日の使用時間</label><input type="number" id="daH" value="3" step="0.1"></div></div><div class="row"><div class="field"><label>1か月の使用日数</label><input type="number" id="daDays" value="30"></div><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="daUnit" value="27" step="0.01"></div></div><div class="btnrow"><button class="btn" id="daRun">計算する</button></div></div><div class="statgrid"><div class="stat"><span class="k">電気代の目安</span><span class="v" id="dkCost">-</span></div><div class="stat"><span class="k">使用量</span><span class="v" id="dkUse">-</span></div></div><p class="note" id="dkNote"></p>
+            <h3>関連ツール</h3>
+            <div class="rel">
+              <a href="#fuel">燃費・ガソリン代</a>
+              <a href="#savings">積立シミュレーション</a>
+              <a href="#percent">割合計算</a>
+            </div>
 </section>
 <section class="panel" data-panel="ziptool" hidden aria-label="ZIP作成・解凍">
 <h2>ZIP作成・解凍</h2>
@@ -1661,6 +1734,12 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
 <p class="note">計算方法：賞与の所得税は、国税庁の「賞与に対する源泉徴収税率の算出率の表」を使い、前月の給料（社会保険料を引いた後）の金額から率を決めて計算しています。この表は扶養人数0人の場合の率です。扶養人数が多い場合は、実際の税額はこれより低くなります。</p>
 </div>
 <p class="note">この計算は2025年（令和7年）分の料率と控除を使った目安です。健康保険料は協会けんぽの全国平均（本人負担5.00%）、厚生年金は本人負担9.15%、雇用保険は0.55%、介護保険は40〜64歳で本人負担0.795%として計算しています。住民税は標準の税率（所得割10%、均等割と森林環境税で5,000円）です。扶養控除は1人あたり所得税38万円・住民税33万円として計算しています。実際の金額は、勤務先の健康保険組合、住んでいる自治体、住宅ローン控除・生命保険料控除・iDeCoなどの控除で変わります。正確な金額は勤務先や税務署でご確認ください。</p>
+            <h3>関連ツール</h3>
+            <div class="rel">
+              <a href="#salary">年収・時給換算</a>
+              <a href="#pricetax">消費税・割引計算</a>
+              <a href="#loan">ローン計算</a>
+            </div>
 </section>
 
 
@@ -1798,6 +1877,26 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     window.addEventListener('hashchange', function(){
       var k = (location.hash || '').replace('#', '');
       if (!openAliased(k) && panels[k]) activateTool(k);
+    });
+    /* E02: 関連ツール欄の札を押したときの記録（related_open）と、本体の上への移動 */
+    Array.prototype.forEach.call(document.querySelectorAll('.rel a'), function(a){
+      a.addEventListener('click', function(){
+        var to = (a.getAttribute('href') || '').replace('#', '');
+        var fromPanel = a.closest('[data-panel]');
+        var from = fromPanel ? fromPanel.getAttribute('data-panel') : '';
+        if (typeof gtag === 'function') { try { gtag('event', 'related_open', { from_tool: from, to_tool: to }); } catch(e) {} }
+        if (panels[to]) {
+          setTimeout(function(){
+            var tb = document.querySelector('.toolbar');
+            var tbH = tb ? tb.offsetHeight : 0;
+            var top = panels[to].getBoundingClientRect().top;
+            if (window.innerWidth <= 840 || top < tbH + 12) {
+              var y = top + window.pageYOffset - tbH - 12;
+              window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+            }
+          }, 30);
+        }
+      });
     });
     var RECENT_KEY = 'kantan-tools:v1:recent';
     try {
@@ -2238,25 +2337,101 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     updateTax();
 
     var splitRoundMode = 'ceil100';
+    var splitMode = 'equal';
+    var splitRatio = 1.5;
     segWire('splitRound', 'data-round', function(m){ splitRoundMode = m; updateSplit(); });
+    segWire('splitMode', 'data-mode', function(m){
+      splitMode = m;
+      $('splitTilt').hidden = (m !== 'tilt');
+      $('splitPeopleField').hidden = (m === 'tilt');
+      $('splitHighStat').hidden = (m !== 'tilt');
+      $('splitPerLabel').textContent = (m === 'tilt') ? '普通の人 1人あたり' : '1人あたり';
+      updateSplit();
+    });
+    segWire('splitRatio', 'data-ratio', function(m){ splitRatio = parseFloat(m); updateSplit(); });
+    function splitRoundAmount(amount) {
+      if (splitRoundMode === 'ceil100') return Math.ceil(amount / 100) * 100;
+      if (splitRoundMode === 'ceil10') return Math.ceil(amount / 10) * 10;
+      return Math.round(amount);
+    }
+    // 割り勘の計算（表示に頼らない純粋な計算。Nodeでの照合用にこの形を保つ）
+    // mode: 'equal' | 'tilt'。tiltでは high=多めの人数、normal=普通の人数、ratio=多めの倍率。
+    // 戻り値: {ok, per, perHigh, perNormal, people, collected, diff}（ok=falseのとき各値は0）
+    function computeSplit(total, people, high, normal, ratio, roundMode) {
+      function roundAmount(amount) {
+        if (roundMode === 'ceil100') return Math.ceil(amount / 100) * 100;
+        if (roundMode === 'ceil10') return Math.ceil(amount / 10) * 10;
+        return Math.round(amount);
+      }
+      if (isNaN(total) || total < 0) return { ok: false, per: 0, perHigh: 0, perNormal: 0, people: 0, collected: 0, diff: 0 };
+      if (roundMode === undefined) roundMode = 'ceil100';
+      if (high === undefined || normal === undefined) {
+        if (isNaN(people) || people < 1) return { ok: false, per: 0, perHigh: 0, perNormal: 0, people: 0, collected: 0, diff: 0 };
+        var per = roundAmount(total / people);
+        return { ok: true, per: per, perHigh: per, perNormal: per, people: people, collected: per * people, diff: per * people - total };
+      }
+      if (isNaN(high) || isNaN(normal) || high < 0 || normal < 0 || (high + normal) < 1 || !(ratio > 0)) return { ok: false, per: 0, perHigh: 0, perNormal: 0, people: 0, collected: 0, diff: 0 };
+      var unit = total / (ratio * high + normal);
+      var perNormal = roundAmount(unit);
+      var perHigh = roundAmount(unit * ratio);
+      var collected = perHigh * high + perNormal * normal;
+      return { ok: true, per: perNormal, perHigh: perHigh, perNormal: perNormal, people: high + normal, collected: collected, diff: collected - total };
+    }
+    // 案内文の組み立て（表示に頼らない純粋な処理。Nodeでの照合用にこの形を保つ）
+    function buildSplitMessage(total, mode, r) {
+      function y(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+      var lines = ['【割り勘のご案内】', '合計：' + y(total) + '（' + r.people + '人）'];
+      if (mode === 'tilt') {
+        if (r.high > 0) lines.push('多めに払う人：' + r.high + '人 × ' + y(r.perHigh));
+        if (r.normal > 0) lines.push('普通の人：' + r.normal + '人 × ' + y(r.perNormal));
+      } else {
+        lines.push('1人あたり：' + y(r.per));
+      }
+      var tail = '集まる合計：' + y(r.collected);
+      if (r.diff > 0) tail += '（余り' + y(r.diff) + '）';
+      else if (r.diff < 0) tail += '（不足' + y(-r.diff) + '）';
+      lines.push(tail);
+      return lines.join('\n');
+    }
     function updateSplit() {
       var total = parseFloat($('splitTotal').value);
-      var people = parseInt($('splitPeople').value, 10);
-      if (isNaN(total) || isNaN(people) || people < 1 || total < 0) {
-        $('splitPer').textContent = '—'; $('splitCollected').textContent = '—'; $('splitDiff').textContent = '—'; return;
+      var r;
+      if (splitMode === 'tilt') {
+        var high = parseInt($('splitHighCount').value, 10);
+        var normal = parseInt($('splitNormalCount').value, 10);
+        r = computeSplit(total, 0, high, normal, splitRatio, splitRoundMode);
+        r.high = high; r.normal = normal;
+      } else {
+        var people = parseInt($('splitPeople').value, 10);
+        r = computeSplit(total, people, undefined, undefined, 1, splitRoundMode);
       }
-      var per;
-      if (splitRoundMode === 'ceil100') per = Math.ceil(total / people / 100) * 100;
-      else if (splitRoundMode === 'ceil10') per = Math.ceil(total / people / 10) * 10;
-      else per = Math.round(total / people);
-      var collected = per * people;
-      $('splitPer').textContent = yen(per);
-      $('splitCollected').textContent = yen(collected);
-      var diff = collected - total;
-      $('splitDiff').textContent = diff < 0 ? '不足 ' + yen(-diff) : yen(diff);
+      if (!r.ok) {
+        $('splitPer').textContent = '—'; $('splitPerHigh').textContent = '—'; $('splitCollected').textContent = '—'; $('splitDiff').textContent = '—'; return;
+      }
+      $('splitPer').textContent = yen(r.per);
+      $('splitPerHigh').textContent = yen(r.perHigh);
+      $('splitCollected').textContent = yen(r.collected);
+      $('splitDiff').textContent = r.diff < 0 ? '不足 ' + yen(-r.diff) : yen(r.diff);
     }
     $('splitTotal').addEventListener('input', updateSplit);
     $('splitPeople').addEventListener('input', updateSplit);
+    $('splitHighCount').addEventListener('input', updateSplit);
+    $('splitNormalCount').addEventListener('input', updateSplit);
+    $('splitCopyBtn').addEventListener('click', function(){
+      var total = parseFloat($('splitTotal').value);
+      var r;
+      if (splitMode === 'tilt') {
+        var high = parseInt($('splitHighCount').value, 10);
+        var normal = parseInt($('splitNormalCount').value, 10);
+        r = computeSplit(total, 0, high, normal, splitRatio, splitRoundMode);
+        r.high = high; r.normal = normal;
+      } else {
+        var people = parseInt($('splitPeople').value, 10);
+        r = computeSplit(total, people, undefined, undefined, 1, splitRoundMode);
+      }
+      if (!r.ok) { copyText('', this); return; }
+      copyText(buildSplitMessage(total, splitMode, r), this);
+    });
     updateSplit();
 
     /* ---------- ローン計算 ---------- */
