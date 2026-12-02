@@ -278,7 +278,7 @@ function $(id) { return document.getElementById(id); }
       if (isNaN(amt) || amt < 0) { $('taxMain').textContent = '—'; $('taxOnly').textContent = '—'; $('taxSub').textContent = '—'; return; }
       var r = taxRateVal / 100, ex, incl, tax;
       if (taxDir === 'ex') { ex = amt; tax = Math.floor(ex * r); incl = ex + tax; }
-      else { incl = amt; ex = Math.floor(incl / (1 + r)); tax = incl - ex; }
+      else { incl = amt; ex = Math.floor(incl / (1 + r) + 1e-9); tax = incl - ex; }
       $('taxMain').textContent = yen(taxDir === 'ex' ? incl : ex);
       $('taxOnly').textContent = yen(tax);
       $('taxSub').textContent = yen(taxDir === 'ex' ? ex : incl);
