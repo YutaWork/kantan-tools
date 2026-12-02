@@ -1790,6 +1790,8 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     function $(id) { return document.getElementById(id); }
     function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
     function num(n) { return n.toLocaleString('ja-JP'); }
+    /* E03: 計測の出来事を送る共通の仕組み（tool_complete・go_individual） */
+    function sendEvent(name, params) { if (typeof gtag === 'function') { try { gtag('event', name, params); } catch(e) {} } }
     function copyText(text, btn) {
       function flash(label, ms) {
         if (!btn) return;
@@ -1798,7 +1800,16 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         btn.textContent = label;
         btn._copyTimer = setTimeout(function(){ btn.textContent = btn._copyOrig; btn._copyTimer = null; }, ms);
       }
-      function done() { flash('コピーしました ✓', 1500); }
+      function done() {
+        flash('コピーしました ✓', 1500);
+        /* E03: 結果のコピー＝計算までした合図（tool_complete）。開くごとに1回まで */
+        if (!toolCompleted && currentToolKey) {
+          toolCompleted = true;
+          var cb = document.querySelector('.navbtn[data-tool="' + currentToolKey + '"]');
+          var cn = cb ? cb.querySelector('.nname') : null;
+          sendEvent('tool_complete', { tool_key: currentToolKey, tool_name: cn ? cn.textContent.trim() : currentToolKey, complete_type: 'copy' });
+        }
+      }
       function fail() { flash('コピーできませんでした', 2500); }
       if (!text) { flash('コピーする内容がありません', 2500); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1816,8 +1827,13 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     /* ---------- ツール切り替えと検索 ---------- */
     var navBtns = Array.prototype.slice.call(document.querySelectorAll('.navbtn'));
     var panels = {};
+    /* E03: 今開いている道具の鍵と、コピーの記録を送ったかどうか */
+    var currentToolKey = '';
+    var toolCompleted = false;
     Array.prototype.forEach.call(document.querySelectorAll('[data-panel]'), function(p){ panels[p.getAttribute('data-panel')] = p; });
     function activateTool(key) {
+      currentToolKey = key;
+      toolCompleted = false;
       navBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tool') === key); });
       Object.keys(panels).forEach(function(k){ panels[k].hidden = k !== key; });
       if (location.hash !== '#' + key) { history.replaceState(null, '', '#' + key); }
@@ -1874,6 +1890,8 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     }
     var initialTool = (location.hash || '').replace('#', '');
     if (!openAliased(initialTool) && panels[initialTool]) activateTool(initialTool);
+    /* E03: 読み込み時に道具を選ばずに開いている場合（住所に # がないときは文字数カウンター）も、今の道具として記録する */
+    if (!currentToolKey) { var firstPanel = document.querySelector('[data-panel]:not([hidden])'); if (firstPanel) currentToolKey = firstPanel.getAttribute('data-panel'); }
     window.addEventListener('hashchange', function(){
       var k = (location.hash || '').replace('#', '');
       if (!openAliased(k) && panels[k]) activateTool(k);
@@ -1896,6 +1914,14 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
             }
           }, 30);
         }
+      });
+    });
+    /* E03: 単独ページへの案内リンクの記録（go_individual）。6本の「だけのページ」へのリンクが対象 */
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="tools/"]'), function(a){
+      a.addEventListener('click', function(){
+        var href = a.getAttribute('href') || '';
+        var slug = href.replace(/^tools\//, '').replace(/\/$/, '');
+        sendEvent('go_individual', { tool_key: slug, to_page: href });
       });
     });
     var RECENT_KEY = 'kantan-tools:v1:recent';

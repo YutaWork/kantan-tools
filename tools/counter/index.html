@@ -261,6 +261,19 @@ function $(id) { return document.getElementById(id); }
     $('counterClear').addEventListener('click', function(){ counterText.value = ''; updateCounter(); counterText.focus(); });
     $('counterCopy').addEventListener('click', function(){ copyText(counterText.value, this); });
     updateCounter();
+    /* E03: 計測の整備（go_top・related_open）。トップへの戻りと、関連の欄からの行き来を記録する */
+    (function(){
+      var FROM = 'counter';
+      function send(name, params) { if (typeof gtag === 'function') { try { gtag('event', name, params); } catch(e) {} } }
+      Array.prototype.forEach.call(document.querySelectorAll('nav.crumb a, .rel a'), function(a){
+        a.addEventListener('click', function(){
+          var href = a.getAttribute('href') || '';
+          if (href.indexOf('../../#') === 0) { send('go_top', { from_page: FROM, to_tool: href.slice(7) }); }
+          else if (href === '../../') { send('go_top', { from_page: FROM }); }
+          else if (href.indexOf('../') === 0) { send('related_open', { from_tool: FROM, to_tool: href.replace(/^\.\.\//, '').replace(/\/$/, '') }); }
+        });
+      });
+    })();
 </script>
 </body>
 </html>
