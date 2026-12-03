@@ -397,7 +397,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.7c2.2.3 3.7 1.7 4.2 4.3"/></svg>
             <span><span class="nname">割り勘計算</span><span class="ndesc">飲み会などの合計を人数で割る</span></span>
           </button>
-          <button class="navbtn" data-tool="loan" data-cat="money" data-keys="ローン 住宅ローン 借入 返済 金利 元利均等 シミュレーション">
+          <button class="navbtn" data-tool="loan" data-cat="money" data-keys="ローン 住宅ローン 借入 返済 金利 元利均等 元金均等 シミュレーション">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
             <span><span class="nname">ローン計算</span><span class="ndesc">毎月の返済額と利息の試算</span></span>
           </button>
@@ -754,7 +754,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- ローン計算 -->
           <section class="panel" data-panel="loan" hidden aria-label="ローン計算">
             <h2>ローン計算</h2>
-            <p class="sub">住宅ローンや車のローンの、元利均等返済での毎月の返済額を試算します。</p>
+            <p class="sub">住宅ローンや車のローンの、元利均等返済と元金均等返済の毎月の返済額を試算します。</p>
 <p class="note">例：3,000万円を金利1.5%・35年で借りると、毎月の返済は91,855円です。</p>
             <div class="row3">
               <div class="field">
@@ -770,11 +770,29 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                 <div class="withunit"><input type="number" id="loanYears" value="35" min="1" max="50" step="1" inputmode="numeric" /><span class="unit">年</span></div>
               </div>
             </div>
+            <div class="seg" id="loanMode">
+              <button data-mode="annuity" class="active">元利均等返済</button>
+              <button data-mode="principal">元金均等返済</button>
+            </div>
+            <div id="loanRiseBlock">
+              <p class="note"><strong>金利が上がる場合：</strong>途中で金利が上がったときの返済額の変化を比べられます。上がる時期と上がったあとの金利を入れてください。</p>
+              <div class="row2">
+                <div class="field">
+                  <label for="loanRiseYears">金利が上がる時期</label>
+                  <div class="withunit"><input type="number" id="loanRiseYears" min="1" max="49" step="1" inputmode="numeric" placeholder="例：10" /><span class="unit">年後</span></div>
+                </div>
+                <div class="field">
+                  <label for="loanRiseRate">上がったあとの金利（年率）</label>
+                  <div class="withunit"><input type="number" id="loanRiseRate" min="0" step="0.05" inputmode="decimal" placeholder="例：2.5" /><span class="unit">%</span></div>
+                </div>
+              </div>
+              <p class="note" id="loanRiseNote" hidden></p>
+            </div>
             <div class="statgrid">
-              <div class="stat"><div class="slabel">毎月の返済額</div><div class="svalue mono" id="loanMonthly">—</div></div>
+              <div class="stat"><div class="slabel" id="loanMonthlyLabel">毎月の返済額</div><div class="svalue mono" id="loanMonthly">—</div></div>
               <div class="stat"><div class="slabel">総返済額</div><div class="svalue mono" id="loanTotal">—</div></div>
               <div class="stat"><div class="slabel">利息の合計</div><div class="svalue mono" id="loanInterest">—</div></div>
-              <div class="stat"><div class="slabel">返済回数</div><div class="svalue mono" id="loanCount">—</div></div>
+              <div class="stat"><div class="slabel" id="loanCountLabel">返済回数</div><div class="svalue mono" id="loanCount">—</div></div>
             </div>
             <h3>年ごとの残高の推移</h3>
             <div class="tablescroll">
@@ -783,8 +801,8 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                 <tbody></tbody>
               </table>
             </div>
-            <p class="note"><strong>計算方法：</strong>毎月の返済額 ＝ 借入額 × 月の金利 ×（1＋月の金利）^返済回数 ÷（（1＋月の金利）^返済回数 − 1）。月の金利は年率 ÷ 12 です。</p>
-            <p class="note"><strong>ご注意：</strong>これは元利均等返済・固定金利で計算した概算です。ボーナス払い、保証料・手数料、団体信用生命保険料などは含みません。実際の返済額は金融機関の条件で確認してください。</p>
+            <p class="note"><strong>計算方法：</strong>毎月の返済額 ＝ 借入額 × 月の金利 ×（1＋月の金利）^返済回数 ÷（（1＋月の金利）^返済回数 − 1）。月の金利は年率 ÷ 12 です。元金均等返済では、毎月返す元金は借入額÷返済回数で一定になり、利息は残高に比例して毎月少しずつ減ります。金利が上がる場合は、上がるまでの期間を今の金利で計算し、残りの期間を上がったあとの金利で計算し直します。</p>
+            <p class="note"><strong>ご注意：</strong>これは固定金利で計算した概算です。ボーナス払い、保証料・手数料、団体信用生命保険料などは含みません。実際の返済額は金融機関の条件で確認してください。元金均等返済の表示は四捨五入による概算で、金融機関の端数処理で1円前後違う場合があります。金利が上がる場合の比べは、上がったあとの金利がそのまま続く場合の目安で、変動金利の実際の見直しの決まりは含みません。</p>
             <p class="note"><a href="tools/loan/">ローン計算だけのページ</a>もあります（使い方・よくある質問つき）。</p>
             <h3>関連ツール</h3>
             <div class="rel">
@@ -2482,36 +2500,110 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     updateSplit();
 
     /* ---------- ローン計算 ---------- */
+    var loanMode = 'annuity';
+    function loanAnnuityPay(P, annual, n) {
+      var r = annual / 100 / 12;
+      return r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+    }
+    function loanDiffText(v) {
+      var r = Math.round(v);
+      return num(Math.abs(r)) + ' 円' + (r >= 0 ? '多い' : '少ない');
+    }
+    function updateLoanRise(P, annual, years, basePay, baseTotalInt) {
+      var note = $('loanRiseNote');
+      var riseYears = parseInt($('loanRiseYears').value, 10);
+      var riseRate = parseFloat($('loanRiseRate').value);
+      if (isNaN(riseYears) || isNaN(riseRate) || riseYears < 1 || riseYears >= years || riseRate < 0) {
+        note.hidden = true; note.textContent = ''; return;
+      }
+      var n = years * 12, k = riseYears * 12, r1 = annual / 100 / 12, r2 = riseRate / 100 / 12;
+      var pay1 = basePay, bal = P, int1 = 0;
+      for (var m = 0; m < k; m++) {
+        var interest = bal * r1, principal = pay1 - interest;
+        if (principal > bal) principal = bal;
+        bal -= principal; int1 += interest;
+        if (bal <= 0.005) bal = 0;
+      }
+      var balAtRise = bal, rem = n - k;
+      var pay2 = r2 === 0 ? bal / rem : bal * r2 / (1 - Math.pow(1 + r2, -rem));
+      var int2 = 0;
+      for (var m = 0; m < rem; m++) {
+        var interest = bal * r2, principal = pay2 - interest;
+        if (principal > bal) principal = bal;
+        bal -= principal; int2 += interest;
+        if (bal <= 0.005) bal = 0;
+      }
+      var totalInt = int1 + int2;
+      note.textContent = riseYears + ' 年後に金利が ' + riseRate + '% になると、' + riseYears + ' 年後の残高は ' + yen(balAtRise) + ' で、そのあとの毎月の返済額は ' + yen(pay2) + '（今より ' + loanDiffText(pay2 - pay1) + '）、利息の合計は ' + yen(totalInt) + '（' + loanDiffText(totalInt - baseTotalInt) + '）になります。';
+      note.hidden = false;
+    }
     function updateLoan() {
       var P = parseFloat($('loanAmt').value) * 10000;
       var annual = parseFloat($('loanRate').value);
       var years = parseInt($('loanYears').value, 10);
       if (isNaN(P) || isNaN(annual) || isNaN(years) || P < 0 || years < 1) {
         $('loanMonthly').textContent = '—'; $('loanTotal').textContent = '—'; $('loanInterest').textContent = '—'; $('loanCount').textContent = '—';
-        document.querySelector('#loanTable tbody').innerHTML = ''; return;
+        document.querySelector('#loanTable tbody').innerHTML = '';
+        $('loanRiseNote').hidden = true; $('loanRiseNote').textContent = '';
+        return;
       }
       var n = years * 12, r = annual / 100 / 12;
-      var pay = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
-      var bal = P, totalInterest = 0, rows = '';
-      for (var y = 1; y <= years; y++) {
-        var yPay = 0, yInt = 0;
-        for (var m = 0; m < 12; m++) {
-          var interest = bal * r;
-          var principal = pay - interest;
-          if (principal > bal) { principal = bal; }
-          bal -= principal; yInt += interest; yPay += principal + interest;
-          if (bal <= 0.005) bal = 0;
+      var bal = P, totalInterest = 0, rows = '', firstPay = null, lastPay = null;
+      if (loanMode === 'principal') {
+        var prin = P / n;
+        for (var y = 1; y <= years; y++) {
+          var yPay = 0, yInt = 0;
+          for (var m = 0; m < 12; m++) {
+            var interest = bal * r;
+            var principal = prin;
+            if (principal > bal) { principal = bal; }
+            var p = principal + interest;
+            if (firstPay === null) { firstPay = p; }
+            lastPay = p;
+            bal -= principal; yInt += interest; yPay += p;
+            if (bal <= 0.005) bal = 0;
+          }
+          totalInterest += yInt;
+          rows += '<tr><td>' + y + ' 年目</td><td class="mono">' + num(Math.round(yPay)) + ' 円</td><td class="mono">' + num(Math.round(yInt)) + ' 円</td><td class="mono">' + num(Math.round(bal)) + ' 円</td></tr>';
         }
-        totalInterest += yInt;
-        rows += '<tr><td>' + y + ' 年目</td><td class="mono">' + num(Math.round(yPay)) + ' 円</td><td class="mono">' + num(Math.round(yInt)) + ' 円</td><td class="mono">' + num(Math.round(bal)) + ' 円</td></tr>';
+        $('loanMonthlyLabel').textContent = '初回の返済額';
+        $('loanCountLabel').textContent = '最終回の返済額';
+        $('loanMonthly').textContent = yen(firstPay);
+        $('loanTotal').textContent = yen(P + totalInterest);
+        $('loanInterest').textContent = yen(totalInterest);
+        $('loanCount').textContent = yen(lastPay);
+      } else {
+        var pay = loanAnnuityPay(P, annual, n);
+        for (var y = 1; y <= years; y++) {
+          var yPay = 0, yInt = 0;
+          for (var m = 0; m < 12; m++) {
+            var interest = bal * r;
+            var principal = pay - interest;
+            if (principal > bal) { principal = bal; }
+            bal -= principal; yInt += interest; yPay += principal + interest;
+            if (bal <= 0.005) bal = 0;
+          }
+          totalInterest += yInt;
+          rows += '<tr><td>' + y + ' 年目</td><td class="mono">' + num(Math.round(yPay)) + ' 円</td><td class="mono">' + num(Math.round(yInt)) + ' 円</td><td class="mono">' + num(Math.round(bal)) + ' 円</td></tr>';
+        }
+        $('loanMonthlyLabel').textContent = '毎月の返済額';
+        $('loanCountLabel').textContent = '返済回数';
+        $('loanMonthly').textContent = yen(pay);
+        $('loanTotal').textContent = yen(P + totalInterest);
+        $('loanInterest').textContent = yen(totalInterest);
+        $('loanCount').textContent = num(n) + ' 回';
+        updateLoanRise(P, annual, years, pay, totalInterest);
       }
-      $('loanMonthly').textContent = yen(pay);
-      $('loanTotal').textContent = yen(P + totalInterest);
-      $('loanInterest').textContent = yen(totalInterest);
-      $('loanCount').textContent = num(n) + ' 回';
       document.querySelector('#loanTable tbody').innerHTML = rows;
     }
-    ['loanAmt', 'loanRate', 'loanYears'].forEach(function(id){ $(id).addEventListener('input', updateLoan); });
+    function setLoanMode(m) {
+      loanMode = m;
+      $('loanRiseBlock').hidden = m !== 'annuity';
+      if (m !== 'annuity') { $('loanRiseNote').hidden = true; $('loanRiseNote').textContent = ''; }
+      updateLoan();
+    }
+    segWire('loanMode', 'data-mode', function(m){ setLoanMode(m); });
+    ['loanAmt', 'loanRate', 'loanYears', 'loanRiseYears', 'loanRiseRate'].forEach(function(id){ $(id).addEventListener('input', updateLoan); });
     updateLoan();
 
     /* ---------- 積立シミュレーション ---------- */
