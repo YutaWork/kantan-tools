@@ -1489,7 +1489,7 @@ address:
 </section>
 <section class="panel" data-panel="csvcheck" hidden aria-label="CSV一括検査">
 <h2>CSV一括検査</h2>
-<p class="desc">CSVファイルを選ぶだけで、列のずれ・重複・空欄・文字化けの疑い・日付の書き方の混在・見出しの重複・引用符の閉じ忘れ・先頭の0が消えた疑い・文字コードとBOMなどをまとめて検査し、行番号つきで知らせます。直した内容を新しいCSVとして書き出すこともできます。ファイルは外部に送られず、ブラウザの中だけで処理されます。元のファイルは変更しません。</p>
+<p class="desc">CSVファイルを選ぶだけで、列のずれ・重複・空欄・文字化けの疑い・日付の書き方の混在・見出しの重複・引用符の閉じ忘れ・先頭の0が消えた疑い・文字コードとBOMなどをまとめて検査し、行番号つきで知らせます。直した内容を新しいCSVとして書き出すことも、Excelのファイルとして書き出すこともできます。ファイルは外部に送られず、ブラウザの中だけで処理されます。元のファイルは変更しません。</p>
 <p class="note">たとえば、3列の表で金額が「1,000」のようにカンマ入りだと、数値として読めない形として知らせます。</p>
 <div class="field" id="ccDrop" style="border:2px dashed var(--border,#ccc);border-radius:10px;padding:14px;"><label>CSVファイルを選ぶ（この枠にドラッグ＆ドロップもできます）</label><input type="file" id="ccFile" accept=".csv,.tsv,.txt"></div>
 <div class="field"><label>または、CSVの内容を貼り付ける</label><textarea class="ta" id="ccIn" rows="5" placeholder="名前,金額,日付&#10;山田,1000,2026/01/01"></textarea></div>
@@ -1498,11 +1498,11 @@ address:
 <div id="ccResult"></div>
 <div id="ccFixArea" hidden>
 <h3>直し方（必要なものだけ選んでください）</h3>
-<p class="note">最初はすべて無効です。選んだ場合だけ、件数を確認してから、解析したデータから新しいCSVを作って書き出します。元のファイルは変更しません。注意：空白を取り除くと、空白の有無で区別していた値が同じになることがあります。重複行は正しい明細のこともあるため、ここでは取り除きません（検査でのお知らせのみです）。</p>
+<p class="note">最初はすべて無効です。選んだ場合だけ、件数を確認してから、解析したデータから新しいCSVを作って書き出します。元のファイルは変更しません。注意：空白を取り除くと、空白の有無で区別していた値が同じになることがあります。重複行は正しい明細のこともあるため、ここでは取り除きません（検査でのお知らせのみです）。Excelへの書き出しは、直し方を選ばなくても元のままの表を書き出せます。すべての文字は文字のまま残ります（数字や日付に変わりません）。上限は10,000行・合計200,000セル・1つのセル32,767文字で、超えたら理由を知らせて止めます。</p>
 <div class="field"><label><input type="checkbox" id="ccFixTrim"> 値の前後の空白を取り除く</label></div>
 <div class="field"><label><input type="checkbox" id="ccFixEmpty"> 空行を取り除く</label></div>
 <div class="field"><label><input type="checkbox" id="ccBom" checked> 書き出しにBOMを付ける（Excelで文字化けしにくくなります。取り込み先のシステムによっては付けない方がよい場合があります）</label></div>
-<div class="btnrow"><button class="btn" id="ccDownload">直したCSVをダウンロード</button></div>
+<div class="btnrow"><button class="btn" id="ccDownload">直したCSVをダウンロード</button><button class="btn" id="ccDownloadXlsx">Excelで書き出す（文字のまま）</button></div>
 </div>
 <p class="note">行番号は、見出しを1行目として数えたデータの行です（セル内改行は1行として数えます）。上限は5MB・20,000行・200列です。先頭の0が消えた・日付が数値に変わった、といった問題は今のデータだけでは確定できないため、「可能性」として知らせます。元データとの照合をしてください。</p>
 </section>
@@ -3565,6 +3565,139 @@ function csvcheckToCsv(rows) {
     }).join(',');
   }).join('\r\n');
 }
+
+/* ZIPの組み立て。XLSX書き出しとZIP作成の道具で共通して使う。圧縮せず、そのまま入れる方式。 */
+const CRC_TABLE = (() => {
+  const t = new Int32Array(256);
+  for(let n = 0; n < 256; n++){
+    let c = n;
+    for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c;
+  }
+  return t;
+})();
+function crc32(u8){
+  let c = -1;
+  for(let i = 0; i < u8.length; i++) c = (c >>> 8) ^ CRC_TABLE[(c ^ u8[i]) & 0xFF];
+  return (c ^ -1) >>> 0;
+}
+function buildZipFile(parts){
+  var enc = new TextEncoder();
+  var chunks = []; var len = 0;
+  function push(b){ chunks.push(b); len += b.length; }
+  function u16(n){ return new Uint8Array([n & 255, (n >>> 8) & 255]); }
+  function u32(n){ return new Uint8Array([n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]); }
+  var central = [];
+  parts.forEach(function(p){
+    var data = p.data;
+    var nameB = enc.encode(p.name);
+    var crc = crc32(data);
+    var offset = len;
+    push(u32(0x04034b50)); push(u16(20)); push(u16(0x0800)); push(u16(0));
+    push(u16(0)); push(u16(0x21));
+    push(u32(crc)); push(u32(data.length)); push(u32(data.length));
+    push(u16(nameB.length)); push(u16(0));
+    push(nameB); push(data);
+    central.push({ nameB: nameB, crc: crc, size: data.length, offset: offset });
+  });
+  var cdStart = len;
+  central.forEach(function(c){
+    push(u32(0x02014b50)); push(u16(20)); push(u16(20)); push(u16(0x0800)); push(u16(0));
+    push(u16(0)); push(u16(0x21));
+    push(u32(c.crc)); push(u32(c.size)); push(u32(c.size));
+    push(u16(c.nameB.length)); push(u16(0)); push(u16(0)); push(u16(0)); push(u16(0));
+    push(u32(0)); push(u32(c.offset));
+    push(c.nameB);
+  });
+  var cdSize = len - cdStart;
+  push(u32(0x06054b50)); push(u16(0)); push(u16(0));
+  push(u16(central.length)); push(u16(central.length));
+  push(u32(cdSize)); push(u32(cdStart)); push(u16(0));
+  var out = new Uint8Array(len); var pos = 0;
+  chunks.forEach(function(ch){ out.set(ch, pos); pos += ch.length; });
+  return out;
+}
+
+/* CSV一括検査のExcel書き出し（案A）。直した内容を1枚の表「Data」として、すべてのセルを文字のまま書き出す。 */
+var CSVCHECK_XLSX_LIMITS = { maxRows: 10000, maxCells: 200000, maxCellChars: 32767 };
+function csvcheckXlsxColName(n){
+  var s = '';
+  n = n + 1;
+  while(n > 0){ var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+function csvcheckXlsxEscapeXml(s){
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function csvcheckXlsxInvalidChar(v){
+  for(var i = 0; i < v.length; i++){
+    var c = v.charCodeAt(i);
+    if(c === 0x09 || c === 0x0A || c === 0x0D) continue;
+    if(c < 0x20 || c === 0xFFFE || c === 0xFFFF) return v[i];
+    if(c >= 0xD800 && c <= 0xDBFF){
+      if(i + 1 < v.length){ var c2 = v.charCodeAt(i + 1); if(c2 >= 0xDC00 && c2 <= 0xDFFF){ i++; continue; } }
+      return v[i];
+    }
+    if(c >= 0xDC00 && c <= 0xDFFF) return v[i];
+  }
+  return '';
+}
+function csvcheckXlsxDisplayWidth(s){
+  var w = 0;
+  for(var i = 0; i < s.length; i++){ w += s.charCodeAt(i) > 0xFF ? 2 : 1; }
+  return w;
+}
+function csvcheckToXlsx(rows){
+  if(!rows || !rows.length) return { ok: false, error: '書き出す表がありません。先に検査してください。' };
+  if(rows.length > CSVCHECK_XLSX_LIMITS.maxRows) return { ok: false, error: '行数が上限（10,000行）を超えているため、Excelへの書き出しを止めました。ファイルを分割してお試しください。' };
+  var totalCells = 0; var maxCols = 0; var r, c;
+  for(r = 0; r < rows.length; r++){ totalCells += rows[r].length; if(rows[r].length > maxCols) maxCols = rows[r].length; }
+  if(maxCols === 0) return { ok: false, error: '書き出す表がありません。先に検査してください。' };
+  if(totalCells > CSVCHECK_XLSX_LIMITS.maxCells) return { ok: false, error: 'セルの合計が上限（200,000セル）を超えているため、Excelへの書き出しを止めました。ファイルを分割してお試しください。' };
+  for(r = 0; r < rows.length; r++){
+    for(c = 0; c < rows[r].length; c++){
+      var v = String(rows[r][c] == null ? '' : rows[r][c]);
+      if(v.length > CSVCHECK_XLSX_LIMITS.maxCellChars) return { ok: false, error: (r + 1) + '行目・' + (c + 1) + '列目の文字数が上限（32,767文字）を超えているため、Excelへの書き出しを止めました。' };
+      if(csvcheckXlsxInvalidChar(v)) return { ok: false, error: (r + 1) + '行目・' + (c + 1) + '列目にExcelへ入れられない文字があるため、書き出しを止めました（文字は変えずに止めます）。' };
+    }
+  }
+  var widths = [];
+  for(c = 0; c < maxCols; c++){
+    var w = 8;
+    for(r = 0; r < rows.length; r++){
+      var cell = rows[r][c];
+      if(cell == null) continue;
+      var cw = csvcheckXlsxDisplayWidth(String(cell)) + 2;
+      if(cw > w) w = cw;
+    }
+    if(w > 30) w = 30;
+    widths.push(w);
+  }
+  var lastCol = csvcheckXlsxColName(maxCols - 1);
+  var xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:' + lastCol + rows.length + '"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>';
+  widths.forEach(function(wd, i){ xml += '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + wd + '" customWidth="1"/>'; });
+  xml += '</cols><sheetData>';
+  for(r = 0; r < rows.length; r++){
+    xml += '<row r="' + (r + 1) + '">';
+    for(c = 0; c < rows[r].length; c++){
+      var val = String(rows[r][c] == null ? '' : rows[r][c]);
+      if(val === '') continue;
+      xml += '<c r="' + csvcheckXlsxColName(c) + (r + 1) + '" t="inlineStr"><is><t xml:space="preserve">' + csvcheckXlsxEscapeXml(val) + '</t></is></c>';
+    }
+    xml += '</row>';
+  }
+  xml += '</sheetData></worksheet>';
+  var enc = new TextEncoder();
+  var parts = [
+    { name: '[Content_Types].xml', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>') },
+    { name: '_rels/.rels', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>') },
+    { name: 'xl/workbook.xml', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Data" sheetId="1" r:id="rId1"/></sheets></workbook>') },
+    { name: 'xl/_rels/workbook.xml.rels', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>') },
+    { name: 'xl/worksheets/sheet1.xml', data: enc.encode(xml) },
+    { name: 'xl/styles.xml', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>') }
+  ];
+  return { ok: true, bytes: buildZipFile(parts), rows: rows.length, cells: totalCells };
+}
 /* CSVCHECK-CORE-END */
 
 /* --- CSV一括検査 --- */
@@ -3678,6 +3811,22 @@ function csvcheckToCsv(rows) {
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
     el('ccNote').textContent = '直したCSVを書き出しました（UTF-8・BOM付き）。元のファイルは変更していません。';
+  });
+  el('ccDownloadXlsx').addEventListener('click', function(){
+    if(!state.rows){ el('ccNote').textContent = '先に検査してください。'; return; }
+    var opts = { trim: el('ccFixTrim').checked, dropEmpty: el('ccFixEmpty').checked, dropDup: false };
+    var fixed = csvcheckApplyFixes(state.rows, opts);
+    var res = csvcheckToXlsx(fixed.rows);
+    if(!res.ok){ el('ccNote').textContent = res.error; return; }
+    var msg = '直した内容（' + fixed.rows.length.toLocaleString() + '行・' + res.cells.toLocaleString() + 'セル）をExcelのファイルとして書き出します。すべての文字は文字のまま残ります（数字や日付に変わりません）。よろしいですか？';
+    if(!window.confirm(msg)) return;
+    var blob = new Blob([res.bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (state.fileName ? state.fileName.replace(/\.(csv|tsv|txt)$/i, '') : 'csv') + '-text-safe.xlsx';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    el('ccNote').textContent = '直した内容をExcelのファイルとして書き出しました（' + fixed.rows.length.toLocaleString() + '行）。すべての文字は文字のままです。元のファイルは変更していません。';
   });
 })();
 /* --- エンコード・デコード --- */
@@ -4425,20 +4574,7 @@ $('diceGo').addEventListener('click', () => {
 
 
 /* ===== batch H: zip tool ===== */
-const CRC_TABLE = (() => {
-  const t = new Int32Array(256);
-  for(let n = 0; n < 256; n++){
-    let c = n;
-    for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-    t[n] = c;
-  }
-  return t;
-})();
-function crc32(u8){
-  let c = -1;
-  for(let i = 0; i < u8.length; i++) c = (c >>> 8) ^ CRC_TABLE[(c ^ u8[i]) & 0xFF];
-  return (c ^ -1) >>> 0;
-}
+/* CRC32とZIPの組み立て（crc32・buildZipFile）はCSV一括検査の中核の区画に置き、ここからも使う */
 segWire('zipMode', 'data-mode', v => {
   $('zipMake').hidden = v !== 'make';
   $('zipOpen').hidden = v !== 'open';
@@ -4447,41 +4583,15 @@ $('zmRun').addEventListener('click', async () => {
   const files = Array.prototype.slice.call($('zmFiles').files);
   if(!files.length){ $('zmNote').textContent = 'ファイルを選んでください'; return; }
   $('zmNote').textContent = '作成中です…';
-  const enc = new TextEncoder();
-  const chunks = []; let len = 0;
-  const push = b => { chunks.push(b); len += b.length; };
-  const u16 = n => new Uint8Array([n & 255, (n >>> 8) & 255]);
-  const u32 = n => new Uint8Array([n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]);
-  const central = [];
+  const parts = [];
   for(const f of files){
-    const data = new Uint8Array(await f.arrayBuffer());
-    const nameB = enc.encode(f.name);
-    const crc = crc32(data);
-    const offset = len;
-    push(u32(0x04034b50)); push(u16(20)); push(u16(0x0800)); push(u16(0));
-    push(u16(0)); push(u16(0x21));
-    push(u32(crc)); push(u32(data.length)); push(u32(data.length));
-    push(u16(nameB.length)); push(u16(0));
-    push(nameB); push(data);
-    central.push({nameB, crc, size: data.length, offset});
+    parts.push({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) });
   }
-  const cdStart = len;
-  for(const c of central){
-    push(u32(0x02014b50)); push(u16(20)); push(u16(20)); push(u16(0x0800)); push(u16(0));
-    push(u16(0)); push(u16(0x21));
-    push(u32(c.crc)); push(u32(c.size)); push(u32(c.size));
-    push(u16(c.nameB.length)); push(u16(0)); push(u16(0)); push(u16(0)); push(u16(0));
-    push(u32(0)); push(u32(c.offset));
-    push(c.nameB);
-  }
-  const cdSize = len - cdStart;
-  push(u32(0x06054b50)); push(u16(0)); push(u16(0));
-  push(u16(central.length)); push(u16(central.length));
-  push(u32(cdSize)); push(u32(cdStart)); push(u16(0));
-  const blob = new Blob(chunks, {type: 'application/zip'});
+  const bytes = buildZipFile(parts);
+  const blob = new Blob([bytes], {type: 'application/zip'});
   const url = URL.createObjectURL(blob);
-  $('zmDl').innerHTML = '<a class="btn" href="' + url + '" download="files.zip">ZIPをダウンロード（' + central.length + '件）</a>';
-  $('zmNote').textContent = central.length + '件のファイルをまとめました（容量 ' + (Math.round(blob.size / 102.4) / 10) + ' KB）';
+  $('zmDl').innerHTML = '<a class="btn" href="' + url + '" download="files.zip">ZIPをダウンロード（' + parts.length + '件）</a>';
+  $('zmNote').textContent = parts.length + '件のファイルをまとめました（容量 ' + (Math.round(blob.size / 102.4) / 10) + ' KB）';
 });
 $('zoRun').addEventListener('click', async () => {
   const f = $('zoFile').files[0];
