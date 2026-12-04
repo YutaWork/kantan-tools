@@ -391,7 +391,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <div class="favhead"><span class="qlabel">お気に入り</span></div>
             <span id="favChips"></span>
           </div>
-          <button class="navbtn" data-tool="pricetax" data-cat="money" data-keys="消費税 税金 税込 税抜 割引 お金 軽減税率 逆算 8%">
+          <button class="navbtn" data-tool="pricetax" data-cat="money" data-keys="消費税 税金 税込 税抜 割引 お金 軽減税率 逆算 8% 早見表 税率ごと">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>
             <span><span class="nname">消費税・割引計算</span><span class="ndesc">税込・税抜（10%・8%）と割引後の価格</span></span>
           </button>
@@ -618,12 +618,13 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 消費税・割り勘 -->
           <section class="panel" data-panel="pricetax" hidden aria-label="消費税・割引計算">
             <h2>消費税・割引計算</h2>
-            <p class="sub">税込・税抜の換算（10%・8%の軽減税率にも対応）と、割引後の価格、元の価格の逆算ができます。税込価格から消費税額だけを出すこともできます。</p>
-<p class="note">例：税抜1,000円に消費税10%を加えると、税込1,100円になります。税抜1,000円・8%なら税込1,080円、10,000円の20%引きは8,000円、割引後8,000円・20%引きの元の価格は10,000円です。</p>
+            <p class="sub">税込・税抜の換算（10%・8%の軽減税率にも対応）と、割引後の価格、元の価格の逆算、10%と8%が混ざった合計ができます。税込価格から消費税額だけを出すこともでき、よく使う金額の早見表もあります。</p>
+<p class="note">例：税抜1,000円に消費税10%を加えると、税込1,100円になります。税抜1,000円・8%なら税込1,080円、10,000円の20%引きは8,000円、割引後8,000円・20%引きの元の価格は10,000円です。10%分 税抜10,000円と8%分 税抜5,000円を合わせると、税抜15,000円・税1,400円・税込16,400円です。</p>
             <div class="seg" id="taxMode">
               <button data-mode="tax" class="active">消費税</button>
               <button data-mode="off">割引</button>
               <button data-mode="back">元の価格を逆算</button>
+              <button data-mode="mixed">税率ごとの合計</button>
             </div>
 
             <div id="taxBlock">
@@ -648,8 +649,44 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <p class="note">消費税額は円未満を切り捨てて計算しています。お店や事業者の端数処理によって1円前後異なる場合があります。</p>
             </div>
 
-            
-          <div id="pctOffBlock" hidden>
+            <div id="taxMixedBlock" hidden>
+              <div class="seg wrap-fit" id="taxMixedDir">
+                <button data-dir="ex" class="active">税抜から税込へ</button>
+                <button data-dir="in">税込から税抜へ</button>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="taxMixed10" id="taxMixed10Label">10%の金額（税抜）</label>
+                  <div class="withunit"><input type="number" id="taxMixed10" value="10000" min="0" step="1" inputmode="numeric" /><span class="unit">円</span></div>
+                </div>
+                <div class="field">
+                  <label for="taxMixed8" id="taxMixed8Label">8%の金額（税抜）</label>
+                  <div class="withunit"><input type="number" id="taxMixed8" value="5000" min="0" step="1" inputmode="numeric" /><span class="unit">円</span></div>
+                </div>
+              </div>
+              <p class="note"><strong>10%の分</strong></p>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel" id="taxMixed10MainLabel">税込価格</div><div class="svalue mono" id="taxMixed10Main">—</div></div>
+                <div class="stat"><div class="slabel">消費税額</div><div class="svalue mono" id="taxMixed10Tax">—</div></div>
+                <div class="stat"><div class="slabel" id="taxMixed10SubLabel">税抜価格</div><div class="svalue mono" id="taxMixed10Sub">—</div></div>
+              </div>
+              <p class="note"><strong>8%の分</strong></p>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel" id="taxMixed8MainLabel">税込価格</div><div class="svalue mono" id="taxMixed8Main">—</div></div>
+                <div class="stat"><div class="slabel">消費税額</div><div class="svalue mono" id="taxMixed8Tax">—</div></div>
+                <div class="stat"><div class="slabel" id="taxMixed8SubLabel">税抜価格</div><div class="svalue mono" id="taxMixed8Sub">—</div></div>
+              </div>
+              <p class="note"><strong>合計</strong></p>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel" id="taxMixedTotalMainLabel">税込価格の合計</div><div class="svalue mono" id="taxMixedTotalMain">—</div></div>
+                <div class="stat"><div class="slabel">消費税額の合計</div><div class="svalue mono" id="taxMixedTotalTax">—</div></div>
+                <div class="stat"><div class="slabel" id="taxMixedTotalSubLabel">税抜価格の合計</div><div class="svalue mono" id="taxMixedTotalSub">—</div></div>
+              </div>
+              <p class="note"><strong>計算方法：</strong>税率ごとに、税込価格 ＝ 税抜価格 ×（1 ＋ 税率）、税抜価格 ＝ 税込価格 ÷（1 ＋ 税率）で計算し、合計は税率ごとの値を足し合わせています。</p>
+              <p class="note">消費税額は円未満を切り捨てて計算しています。お店や事業者の端数処理によって1円前後異なる場合があります。</p>
+            </div>
+
+            <div id="pctOffBlock" hidden>
               <div class="row2">
                 <div class="field">
                   <label for="pctOffPrice">元の価格</label>
@@ -685,6 +722,9 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <p class="note" id="pctBackErr" hidden></p>
               <p class="note">元の価格 ＝ 割引後の価格 ÷（1 − 割引率 ÷ 100）で計算します。</p>
             </div>
+            <h3>早見表</h3>
+            <p class="note">よく使う金額の税込価格と消費税額の一覧です。税抜価格をもとにしています。</p>
+            <div class="tblwrap"><table class="datatbl"><thead><tr><th>税抜価格</th><th>10%の税込価格</th><th>10%の消費税額</th><th>8%の税込価格</th><th>8%の消費税額</th></tr></thead><tbody><tr><td>100円</td><td>110円</td><td>10円</td><td>108円</td><td>8円</td></tr><tr><td>500円</td><td>550円</td><td>50円</td><td>540円</td><td>40円</td></tr><tr><td>1,000円</td><td>1,100円</td><td>100円</td><td>1,080円</td><td>80円</td></tr><tr><td>2,000円</td><td>2,200円</td><td>200円</td><td>2,160円</td><td>160円</td></tr><tr><td>3,000円</td><td>3,300円</td><td>300円</td><td>3,240円</td><td>240円</td></tr><tr><td>5,000円</td><td>5,500円</td><td>500円</td><td>5,400円</td><td>400円</td></tr><tr><td>10,000円</td><td>11,000円</td><td>1,000円</td><td>10,800円</td><td>800円</td></tr></tbody></table></div>
             <p class="note"><a href="tools/pricetax/">消費税・割引計算だけのページ</a>もあります（使い方・よくある質問つき）。</p>
             <h3>関連ツール</h3>
             <div class="rel">
@@ -2478,6 +2518,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       $('taxBlock').hidden = m !== 'tax';
       $('pctOffBlock').hidden = m !== 'off';
       $('pctBackBlock').hidden = m !== 'back';
+      $('taxMixedBlock').hidden = m !== 'mixed';
     });
     segWire('taxDir', 'data-dir', function(d){
       taxDir = d;
@@ -2499,6 +2540,51 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     }
     $('taxAmt').addEventListener('input', updateTax);
     updateTax();
+    /* ---------- 税率ごとの合計 ---------- */
+    var taxMixedDir = 'ex';
+    // 税率ごとの合計の計算（表示に頼らない純粋な計算。Nodeでの照合用にこの形を保つ）
+    // dir: 'ex' | 'in'。戻り値: {ok, ten:{ex,tax,incl}, eight:{ex,tax,incl}, total:{ex,tax,incl}}（ok=falseのとき各値は0）
+    function computeTaxMixed(a10, a8, dir) {
+      function one(amt, rate) {
+        var r = rate / 100, ex, incl, tax;
+        if (dir === 'ex') { ex = amt; tax = Math.floor(ex * r); incl = ex + tax; }
+        else { incl = amt; ex = Math.floor(incl / (1 + r) + 1e-9); tax = incl - ex; }
+        return { ex: ex, tax: tax, incl: incl };
+      }
+      if (isNaN(a10) || isNaN(a8) || a10 < 0 || a8 < 0) return { ok: false, ten: { ex: 0, tax: 0, incl: 0 }, eight: { ex: 0, tax: 0, incl: 0 }, total: { ex: 0, tax: 0, incl: 0 } };
+      var ten = one(a10, 10), eight = one(a8, 8);
+      return { ok: true, ten: ten, eight: eight, total: { ex: ten.ex + eight.ex, tax: ten.tax + eight.tax, incl: ten.incl + eight.incl } };
+    }
+    segWire('taxMixedDir', 'data-dir', function(d){
+      taxMixedDir = d;
+      $('taxMixed10Label').textContent = d === 'ex' ? '10%の金額（税抜）' : '10%の金額（税込）';
+      $('taxMixed8Label').textContent = d === 'ex' ? '8%の金額（税抜）' : '8%の金額（税込）';
+      $('taxMixed10MainLabel').textContent = d === 'ex' ? '税込価格' : '税抜価格';
+      $('taxMixed10SubLabel').textContent = d === 'ex' ? '税抜価格' : '税込価格';
+      $('taxMixed8MainLabel').textContent = d === 'ex' ? '税込価格' : '税抜価格';
+      $('taxMixed8SubLabel').textContent = d === 'ex' ? '税抜価格' : '税込価格';
+      $('taxMixedTotalMainLabel').textContent = d === 'ex' ? '税込価格の合計' : '税抜価格の合計';
+      $('taxMixedTotalSubLabel').textContent = d === 'ex' ? '税抜価格の合計' : '税込価格の合計';
+      updateTaxMixed();
+    });
+    function updateTaxMixed() {
+      var a10 = parseFloat($('taxMixed10').value), a8 = parseFloat($('taxMixed8').value);
+      var r = computeTaxMixed(a10, a8, taxMixedDir);
+      var ids = ['taxMixed10Main','taxMixed10Tax','taxMixed10Sub','taxMixed8Main','taxMixed8Tax','taxMixed8Sub','taxMixedTotalMain','taxMixedTotalTax','taxMixedTotalSub'];
+      if (!r.ok) { ids.forEach(function(id){ $(id).textContent = '—'; }); return; }
+      $('taxMixed10Main').textContent = yen(taxMixedDir === 'ex' ? r.ten.incl : r.ten.ex);
+      $('taxMixed10Tax').textContent = yen(r.ten.tax);
+      $('taxMixed10Sub').textContent = yen(taxMixedDir === 'ex' ? r.ten.ex : r.ten.incl);
+      $('taxMixed8Main').textContent = yen(taxMixedDir === 'ex' ? r.eight.incl : r.eight.ex);
+      $('taxMixed8Tax').textContent = yen(r.eight.tax);
+      $('taxMixed8Sub').textContent = yen(taxMixedDir === 'ex' ? r.eight.ex : r.eight.incl);
+      $('taxMixedTotalMain').textContent = yen(taxMixedDir === 'ex' ? r.total.incl : r.total.ex);
+      $('taxMixedTotalTax').textContent = yen(r.total.tax);
+      $('taxMixedTotalSub').textContent = yen(taxMixedDir === 'ex' ? r.total.ex : r.total.incl);
+    }
+    ['taxMixed10','taxMixed8'].forEach(function(id){ $(id).addEventListener('input', updateTaxMixed); });
+    updateTaxMixed();
+
 
     var splitRoundMode = 'ceil100';
     var splitMode = 'equal';
