@@ -421,9 +421,9 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m13 4 4 4-4 4"/><path d="M20 16H7"/><path d="m11 12-4 4 4 4"/></svg>
             <span><span class="nname">単位変換</span><span class="ndesc">長さ・重さ・温度・面積・速さ・データ量</span></span>
           </button>
-          <button class="navbtn" data-tool="date" data-cat="calc" data-keys="日付 日数 営業日 カレンダー 何日後 和暦 元号 何日 日数 2つの日付の間 曜日 祝日">
+          <button class="navbtn" data-tool="date" data-cat="calc" data-keys="日付 日数 営業日 カレンダー 何日後 何週間後 何か月後 何ヶ月後 何年後 和暦 元号 何日 日数 2つの日付の間 曜日 祝日">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></svg>
-            <span><span class="nname">日付計算</span><span class="ndesc">日数の差と◯日後の日付・曜日と営業日</span></span>
+            <span><span class="nname">日付計算</span><span class="ndesc">日数の差と◯日後・◯週間後・◯か月後・◯年後の日付・曜日と営業日</span></span>
           </button>
           <button class="navbtn" data-tool="timecalc" data-cat="calc" data-keys="時間 時刻 計算 足し算 引き算 差 勤務時間 何時間">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
@@ -1019,7 +1019,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 日付計算 -->
           <section class="panel" data-panel="date" hidden aria-label="日付計算">
             <h2>日付計算</h2>
-            <p class="sub">2つの日付の間の日数や、◯日後の日付、営業日、和暦への変換を調べます。◯日後の日付には曜日も表示し、営業日は祝日も休みに含められます。</p>
+            <p class="sub">2つの日付の間の日数や、◯日後の日付、営業日、和暦への変換を調べます。◯週間後・◯か月後・◯年後も選べます。◯日後の日付には曜日も表示し、営業日は祝日も休みに含められます。</p>
 <p class="note">例：2026年1月1日から1月31日までは30日です。</p>
             <div class="seg" id="dateMode">
               <button data-dmode="diff" class="active">日数の差</button>
@@ -1047,28 +1047,37 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             </div>
 
             <div id="dateAddBlock" hidden>
+              <div class="seg" id="dateUnit" role="tablist" aria-label="単位">
+                <button data-dunit="day" class="active">日</button>
+                <button data-dunit="week">週間</button>
+                <button data-dunit="month">か月</button>
+                <button data-dunit="year">年</button>
+              </div>
               <div class="row2">
                 <div class="field">
                   <label for="dateBase">基準日</label>
                   <input type="date" id="dateBase" />
                 </div>
                 <div class="field">
-                  <label for="dateDays">日数（マイナスで過去）</label>
-                  <div class="withunit"><input type="number" id="dateDays" value="100" step="1" inputmode="numeric" /><span class="unit">日後</span></div>
+                  <label for="dateDays" id="dateDaysLabel">日数（マイナスで過去）</label>
+                  <div class="withunit"><input type="number" id="dateDays" value="100" step="1" inputmode="numeric" /><span class="unit" id="dateDaysUnit">日後</span></div>
                 </div>
               </div>
               <div class="presetrow" style="justify-content:flex-start" id="datePresets">
-                <button class="chip" data-days="30">30日後</button>
-                <button class="chip" data-days="90">90日後</button>
-                <button class="chip" data-days="100">100日後</button>
-                <button class="chip" data-days="180">180日後</button>
-                <button class="chip" data-days="365">1年後</button>
-                <button class="chip" data-days="-7">1週間前</button>
+                <button class="chip" data-unit="day" data-value="30">30日後</button>
+                <button class="chip" data-unit="day" data-value="90">90日後</button>
+                <button class="chip" data-unit="day" data-value="100">100日後</button>
+                <button class="chip" data-unit="day" data-value="180">180日後</button>
+                <button class="chip" data-unit="year" data-value="1">1年後</button>
+                <button class="chip" data-unit="day" data-value="-7">1週間前</button>
               </div>
               <div class="resultbox">
                 <div class="result-label">計算結果の日付</div>
                 <div class="result-big" id="dateAddOut">—</div>
+                <p class="note" id="dateAddDetail" style="margin-top:6px"></p>
               </div>
+              <p class="note">月や年で計算するとき、同じ日がない月はその月の末日になります（1月31日の1か月後は2月28日、うるう年は2月29日です）。</p>
+              <p class="note">52週間後（364日後）は、暦の1年後（365日後）とは1日ちがいます。</p>
             </div>
           
 <div id="dateWarekiBlock" hidden><div class="row"><div class="field"><label>西暦の日付</label><input type="date" id="wkDate"></div></div><div class="btnrow"><button class="btn" id="wkRun">和暦に直す</button></div><p class="note" id="wkOut"></p><div class="row"><div class="field"><label>元号</label><select id="wkEra"><option value="2019">令和</option><option value="1989">平成</option><option value="1926">昭和</option><option value="1912">大正</option><option value="1868">明治</option></select></div><div class="field"><label>年（元年は1）</label><input type="number" id="wkYear" value="7" min="1"></div><div class="field"><label>月</label><input type="number" id="wkMonth" value="1" min="1" max="12"></div><div class="field"><label>日</label><input type="number" id="wkDay" value="1" min="1" max="31"></div></div><div class="btnrow"><button class="btn" id="wkRun2">西暦に直す</button></div><p class="note" id="wkOut2"></p><p class="note">元号が始まった年は、途中からその元号になります（例：平成元年は1989年1月8日から）。</p></div>
@@ -3096,12 +3105,63 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       var weeks = Math.floor(Math.abs(days) / 7), rest = Math.abs(days) % 7;
       $('dateDiffDetail').textContent = fmtDate(a) + ' から ' + fmtDate(b) + ' まで。週に直すと約 ' + num(weeks) + ' 週間と ' + rest + ' 日です。';
     }
+    var dateUnit = 'day';
+    var DATE_UNIT_LABELS = {day:'日数（マイナスで過去）', week:'週数（マイナスで過去）', month:'か月数（マイナスで過去）', year:'年数（マイナスで過去）'};
+    var DATE_UNIT_SUFFIX = {day:'日後', week:'週間後', month:'か月後', year:'年後'};
+    var DATE_UNIT_DEFAULTS = {day:100, week:2, month:3, year:1};
+    var DATE_PRESETS = {
+      day: [['day',30,'30日後'],['day',90,'90日後'],['day',100,'100日後'],['day',180,'180日後'],['year',1,'1年後'],['day',-7,'1週間前']],
+      week: [['week',1,'1週間後'],['week',2,'2週間後'],['week',4,'4週間後'],['week',12,'12週間後'],['week',52,'52週間後']],
+      month: [['month',1,'1か月後'],['month',3,'3か月後'],['month',6,'6か月後'],['month',12,'12か月後']],
+      year: [['year',1,'1年後'],['year',2,'2年後'],['year',3,'3年後'],['year',5,'5年後'],['year',10,'10年後']]
+    };
+    function addMonthsClamped(base, months) {
+      var m = base.getMonth() + months;
+      var ty = base.getFullYear() + Math.floor(m / 12);
+      var tm = ((m % 12) + 12) % 12;
+      var last = new Date(ty, tm + 1, 0).getDate();
+      return new Date(ty, tm, Math.min(base.getDate(), last));
+    }
     function updateDateAdd() {
       var base = parseDateInput($('dateBase').value);
       var n = parseInt($('dateDays').value, 10);
-      if (!base || isNaN(n)) { $('dateAddOut').textContent = '—'; return; }
-      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);
+      if (!base || isNaN(n)) { $('dateAddOut').textContent = '—'; $('dateAddDetail').textContent = ''; return; }
+      var d;
+      if (dateUnit === 'week') d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + n * 7);
+      else if (dateUnit === 'month') d = addMonthsClamped(base, n);
+      else if (dateUnit === 'year') d = addMonthsClamped(base, n * 12);
+      else d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);
       $('dateAddOut').textContent = fmtDate(d);
+      var diff = Math.round((d - base) / 86400000);
+      $('dateAddDetail').textContent = diff === 0 ? '基準日と同じ日です。' : (diff > 0 ? '基準日から' + num(diff) + '日後です。' : '基準日から' + num(-diff) + '日前です。');
+    }
+    function bindDatePresetChip(chip) {
+      chip.addEventListener('click', function(){
+        setDateUnit(chip.getAttribute('data-unit'), false);
+        $('dateDays').value = chip.getAttribute('data-value');
+        updateDateAdd();
+      });
+    }
+    function renderDatePresets() {
+      var box = $('datePresets');
+      box.innerHTML = '';
+      DATE_PRESETS[dateUnit].forEach(function(p){
+        var b = document.createElement('button');
+        b.className = 'chip'; b.type = 'button';
+        b.setAttribute('data-unit', p[0]); b.setAttribute('data-value', p[1]);
+        b.textContent = p[2];
+        bindDatePresetChip(b);
+        box.appendChild(b);
+      });
+    }
+    function setDateUnit(u, resetValue) {
+      dateUnit = u;
+      Array.prototype.forEach.call(document.querySelectorAll('#dateUnit button'), function(x){ x.classList.toggle('active', x.getAttribute('data-dunit') === u); });
+      $('dateDaysLabel').textContent = DATE_UNIT_LABELS[u];
+      $('dateDaysUnit').textContent = DATE_UNIT_SUFFIX[u];
+      if (resetValue) $('dateDays').value = DATE_UNIT_DEFAULTS[u];
+      renderDatePresets();
+      updateDateAdd();
     }
     $('dateFrom').value = todayStr();
     var plus30 = new Date(); plus30.setDate(plus30.getDate() + 30);
@@ -3112,9 +3172,8 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     $('dateTo').addEventListener('change', updateDateDiff);
     $('dateBase').addEventListener('change', updateDateAdd);
     $('dateDays').addEventListener('input', updateDateAdd);
-    Array.prototype.forEach.call(document.querySelectorAll('#datePresets .chip'), function(chip){
-      chip.addEventListener('click', function(){ $('dateDays').value = chip.getAttribute('data-days'); updateDateAdd(); });
-    });
+    Array.prototype.forEach.call(document.querySelectorAll('#datePresets .chip'), bindDatePresetChip);
+    segWire('dateUnit', 'data-dunit', function(u){ setDateUnit(u, true); });
     updateDateDiff();
     updateDateAdd();
 
