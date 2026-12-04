@@ -204,12 +204,14 @@
       .btn.plain:hover { background: var(--surface-2); }
       .btn:disabled { opacity: 0.45; cursor: not-allowed; }
       .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+      .btnrow[hidden] { display: none; }
       .btn.sm { min-height: 40px; padding: 6px 16px; font-size: 14px; }
 
       .result-big { font-size: 34px; font-weight: 600; line-height: 1.25; word-break: break-all; }
       .result-label { font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; }
       .resultbox { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-top: 6px; }
       .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+      .statgrid[hidden] { display: none; }
       .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
       .stat .slabel { font-size: 12px; font-weight: 700; color: var(--ink-2); }
       .stat .svalue { font-size: 21px; font-weight: 600; margin-top: 2px; word-break: break-all; }

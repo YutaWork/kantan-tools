@@ -43,6 +43,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-col
 .withunit input{padding-right:52px}
 .withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.statgrid[hidden]{display:none}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
 .stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
@@ -71,6 +72,7 @@ footer a{color:var(--ink-2)}
 .btn.plain:hover{background:var(--surface-2)}
 .btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btnrow[hidden]{display:none}
 .resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
 .result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
 .result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
