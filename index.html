@@ -478,7 +478,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           </button>
           <button class="navbtn" data-tool="worldclock" data-cat="seikatsu" data-keys="世界時計 時差 海外 時刻 ロンドン ニューヨーク">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
-            <span><span class="nname">世界時計</span><span class="ndesc">世界の都市の現在時刻</span></span>
+            <span><span class="nname">世界時計</span><span class="ndesc">世界の都市の現在時刻と日本との時差</span></span>
           </button>
           <button class="navbtn" data-tool="health" data-cat="seikatsu" data-keys="健康 BMI 適正体重 基礎代謝 カロリー 睡眠 サイクル"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="nname">健康計算</span><span class="ndesc">BMI・基礎代謝・消費カロリー</span></span></button>
           <button class="navbtn" data-tool="password" data-cat="data" data-keys="パスワード 生成 ランダム 暗証番号 セキュリティ">
@@ -1096,8 +1096,9 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
 </section>
 <section class="panel" data-panel="worldclock" hidden aria-label="世界時計">
 <h2>世界時計</h2>
-<p class="desc">東京・ロンドン・ニューヨークなど6つの都市の今の時刻と日付を並べて表示します。並べて比べることで、都市の間の時差も読み取れます。</p>
-<div id="dtWorld"><div id="worldOut"></div><p class="note">あなたの端末の時刻をもとに、各都市の時刻を表示しています。</p></div>
+<p class="desc">東京・ロンドン・ニューヨークなど6つの都市の今の時刻と日付に加え、日本との時差の数字も並べて表示します。夏時間の切り替えにも対応し、表示のたびに今の時差を計算します。</p>
+<p class="note">例：東京が12月3日15時のとき、ロンドンは同じ日の6時で、日本との時差は9時間です。</p>
+<div id="dtWorld"><div id="worldOut"></div><p class="note">あなたの端末の時刻をもとに、各都市の時刻を表示しています。時差は、あなたの端末の時刻をもとに、その場で計算しています。夏時間の切り替えにも対応しています。</p></div>
 </section>
 
           <!-- 割引・パーセント -->
@@ -5005,13 +5006,28 @@ $('wkRun2').addEventListener('click', () => {
   $('wkOut2').textContent = '西暦 ' + y + '年' + m + '月' + dd + '日 です';
 });
 const WORLD_CITIES = [['東京', 'Asia/Tokyo'], ['ロンドン', 'Europe/London'], ['ニューヨーク', 'America/New_York'], ['ロサンゼルス', 'America/Los_Angeles'], ['ホノルル', 'Pacific/Honolulu'], ['シドニー', 'Australia/Sydney']];
+function tzOffsetMin(tz, date){
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'}).formatToParts(date);
+  const get = t => Number(parts.find(p => p.type === t).value);
+  const asUTC = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
+  return Math.round((asUTC - date.getTime()) / 60000);
+}
+function fmtTimeDiff(min){
+  if(min === 0) return '±0時間';
+  const sign = min < 0 ? '−' : '＋';
+  const a = Math.abs(min);
+  const h = Math.floor(a / 60), m = a % 60;
+  return sign + h + '時間' + (m ? m + '分' : '');
+}
 function renderWorld(){
   const now = new Date();
-  $('worldOut').innerHTML = '<div class="tblwrap"><table class="datatbl"><thead><tr><th>都市</th><th>日付</th><th>時刻</th></tr></thead><tbody>' +
+  const tokyoOff = tzOffsetMin('Asia/Tokyo', now);
+  $('worldOut').innerHTML = '<div class="tblwrap"><table class="datatbl"><thead><tr><th>都市</th><th>日付</th><th>時刻</th><th>日本との時差</th></tr></thead><tbody>' +
     WORLD_CITIES.map(([name, tz]) => {
       const df = new Intl.DateTimeFormat('ja-JP', {timeZone: tz, month: 'numeric', day: 'numeric', weekday: 'short'});
       const tf = new Intl.DateTimeFormat('ja-JP', {timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false});
-      return '<tr><td>' + name + '</td><td>' + df.format(now) + '</td><td>' + tf.format(now) + '</td></tr>';
+      const diff = tzOffsetMin(tz, now) - tokyoOff;
+      return '<tr><td>' + name + '</td><td>' + df.format(now) + '</td><td>' + tf.format(now) + '</td><td>' + fmtTimeDiff(diff) + '</td></tr>';
     }).join('') + '</tbody></table></div>';
 }
 renderWorld();
