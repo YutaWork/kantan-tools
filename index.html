@@ -417,7 +417,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <span><span class="nname">燃費・ガソリン代</span><span class="ndesc">燃費と燃料代の計算</span></span>
           </button>
           <button class="navbtn" data-tool="denki" data-cat="money" data-keys="電気 料金 電気代 家電 試算"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="nname">電気料金の試算</span><span class="ndesc">月の電気料金と家電の電気代</span></span></button>
-          <button class="navbtn" data-tool="unit" data-cat="calc" data-keys="単位 変換 長さ 重さ 温度 面積 速さ 坪 インチ ポンド データ量 華氏 摂氏 畳 マイル">
+          <button class="navbtn" data-tool="unit" data-cat="calc" data-keys="単位 変換 長さ 重さ 温度 面積 速さ 坪 インチ ポンド データ量 華氏 摂氏 畳 マイル 体積 リットル ガロン 尺 寸 間 平方フィート">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m13 4 4 4-4 4"/><path d="M20 16H7"/><path d="m11 12-4 4 4 4"/></svg>
             <span><span class="nname">単位変換</span><span class="ndesc">長さ・重さ・温度・面積・速さ・データ量</span></span>
           </button>
@@ -571,8 +571,8 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 単位変換 -->
           <section class="panel" data-panel="unit" hidden aria-label="単位変換">
             <h2>単位変換</h2>
-            <p class="sub">インチ・フィート・ポンド・坪・畳にも対応し、長さ・重さ・温度・面積・速さ・データ量を相互に変換します。数値を入れるだけで即座に計算します。</p>
-<p class="note">例：1km＝1,000m、30℃＝86°Fに変換できます。</p>
+            <p class="sub">インチ・フィート・ポンド・坪・畳にも対応し、長さ・重さ・温度・面積・速さ・データ量・体積を相互に変換します。数値を入れるだけで即座に計算します。</p>
+<p class="note">例：1km＝1,000m、30℃＝86°F、1リットル＝1,000ミリリットルに変換できます。</p>
             <div class="seg" id="unitCats" role="tablist" aria-label="単位の種類">
               <button data-cat="length" class="active">長さ</button>
               <button data-cat="weight">重さ</button>
@@ -580,6 +580,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <button data-cat="area">面積</button>
               <button data-cat="speed">速さ</button>
               <button data-cat="data">データ量</button>
+              <button data-cat="volume">体積</button>
             </div>
             <div class="field">
               <label for="unitVal">変換したい数値</label>
@@ -603,6 +604,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="result-big mono" id="unitOut">—</div>
               <p class="note" id="unitFormula" style="margin-top:6px"></p>
             </div>
+            <div class="btnrow"><button class="btn ghost" id="unitCopyBtn">結果をコピーする</button></div>
             <h3>この種類の主な単位</h3>
             <div class="tablescroll" style="max-height:240px">
               <table class="data" id="unitTable" aria-label="単位の一覧換算表"></table>
@@ -2304,13 +2306,15 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       length: { base: 'メートル', units: {
         mm: ['ミリメートル (mm)', 0.001], cm: ['センチメートル (cm)', 0.01], m: ['メートル (m)', 1],
         km: ['キロメートル (km)', 1000], inch: ['インチ (in)', 0.0254], ft: ['フィート (ft)', 0.3048],
-        yd: ['ヤード (yd)', 0.9144], mile: ['マイル (mi)', 1609.344] } },
+        yd: ['ヤード (yd)', 0.9144], mile: ['マイル (mi)', 1609.344],
+        shaku: ['尺', 10 / 33], sun: ['寸', 1 / 33], ken: ['間', 60 / 33] } },
       weight: { base: 'グラム', units: {
         mg: ['ミリグラム (mg)', 0.001], g: ['グラム (g)', 1], kg: ['キログラム (kg)', 1000],
         t: ['トン (t)', 1000000], oz: ['オンス (oz)', 28.349523125], lb: ['ポンド (lb)', 453.59237] } },
       area: { base: '平方メートル', units: {
         m2: ['平方メートル (m²)', 1], tsubo: ['坪', 3.305785123966942], jo: ['畳（目安）', 1.62], a: ['アール (a)', 100],
-        ha: ['ヘクタール (ha)', 10000], km2: ['平方キロメートル (km²)', 1000000], acre: ['エーカー (ac)', 4046.8564224] } },
+        ha: ['ヘクタール (ha)', 10000], km2: ['平方キロメートル (km²)', 1000000], acre: ['エーカー (ac)', 4046.8564224],
+        sqft: ['平方フィート (sq ft)', 0.09290304], sqyd: ['平方ヤード (sq yd)', 0.83612736] } },
       speed: { base: 'メートル毎秒', units: {
         ms: ['メートル毎秒 (m/s)', 1], kmh: ['キロメートル毎時 (km/h)', 1 / 3.6],
         mph: ['マイル毎時 (mph)', 0.44704], knot: ['ノット (kn)', 0.514444444] } },
@@ -2319,7 +2323,12 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         mb: ['メガバイト (MB)', 1048576], gb: ['ギガバイト (GB)', 1073741824],
         tb: ['テラバイト (TB)', 1099511627776] } },
       temp: { base: '摂氏', units: {
-        c: ['摂氏 (°C)', 1], f: ['華氏 (°F)', 1], k: ['ケルビン (K)', 1] } }
+        c: ['摂氏 (°C)', 1], f: ['華氏 (°F)', 1], k: ['ケルビン (K)', 1] } },
+      volume: { base: 'リットル', units: {
+        ml: ['ミリリットル (mL)', 0.001], cc: ['シーシー (cc)', 0.001], l: ['リットル (L)', 1],
+        m3: ['立方メートル (m³)', 1000], gal: ['ガロン（米） (gal)', 3.785411784], cup: ['カップ（米） (cup)', 0.2365882365],
+        tbsp: ['大さじ（米） (tbsp)', 0.01478676478125], tsp: ['小さじ（米） (tsp)', 0.00492892159375],
+        go: ['合', 0.18039], sho: ['升', 1.8039] } }
     };
     var unitCat = 'length';
     function fmtNum(x) {
@@ -2354,6 +2363,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       else if (unitCat === 'temp') { $('unitFrom').value = 'c'; $('unitTo').value = 'f'; }
       else if (unitCat === 'area') { $('unitFrom').value = 'm2'; $('unitTo').value = 'tsubo'; }
       else if (unitCat === 'speed') { $('unitFrom').value = 'kmh'; $('unitTo').value = 'ms'; }
+      else if (unitCat === 'volume') { $('unitFrom').value = 'l'; $('unitTo').value = 'ml'; }
     }
     function updateUnit() {
       var def = UNITS[unitCat];
@@ -2395,6 +2405,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     $('unitSwap').addEventListener('click', function(){
       var f = $('unitFrom').value; $('unitFrom').value = $('unitTo').value; $('unitTo').value = f; updateUnit();
     });
+    $('unitCopyBtn').addEventListener('click', function(){ copyText($('unitFormula').textContent, this); });
     fillUnitSelects(); updateUnit();
 
     /* ---------- 消費税・割り勘 ---------- */

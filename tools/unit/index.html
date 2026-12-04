@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://kantanlab.com/tools/unit/" />
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "坪と畳はどう変換しますか？", "acceptedAnswer": {"@type": "Answer", "text": "1坪は約3.306平方メートルです。このページの面積では、平方メートルから坪への変換がすぐにできます。畳は1枚を1.62平方メートルとして計算する目安で、地域や物件によって実際の広さが異なる場合があります。"}}, {"@type": "Question", "name": "華氏から摂氏への計算方法は？", "acceptedAnswer": {"@type": "Answer", "text": "摂氏 ＝（華氏 − 32）× 5 ÷ 9 です。たとえば華氏86度は（86 − 32）× 5 ÷ 9 ＝ 30度になります。逆に摂氏から華氏は、摂氏 × 9 ÷ 5 ＋ 32 で計算します。"}}, {"@type": "Question", "name": "データ量の換算は1000倍ですか、1024倍ですか？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは、1KB＝1024バイトの基準で計算しています。通信速度やストレージの表記では1000倍で計算する場面もあるため、用途によって結果が異なる場合があります。"}}, {"@type": "Question", "name": "温度だけ計算方法が違うのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "長さや重さは「何倍か」で換算できますが、温度は基準点がずれているため、倍率に加えて足し引きが必要です。そのため温度だけ専用の計算式で変換しています。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "坪と畳はどう変換しますか？", "acceptedAnswer": {"@type": "Answer", "text": "1坪は約3.306平方メートルです。このページの面積では、平方メートルから坪への変換がすぐにできます。畳は1枚を1.62平方メートルとして計算する目安で、地域や物件によって実際の広さが異なる場合があります。"}}, {"@type": "Question", "name": "華氏から摂氏への計算方法は？", "acceptedAnswer": {"@type": "Answer", "text": "摂氏 ＝（華氏 − 32）× 5 ÷ 9 です。たとえば華氏86度は（86 − 32）× 5 ÷ 9 ＝ 30度になります。逆に摂氏から華氏は、摂氏 × 9 ÷ 5 ＋ 32 で計算します。"}}, {"@type": "Question", "name": "データ量の換算は1000倍ですか、1024倍ですか？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは、1KB＝1024バイトの基準で計算しています。通信速度やストレージの表記では1000倍で計算する場面もあるため、用途によって結果が異なる場合があります。"}}, {"@type": "Question", "name": "温度だけ計算方法が違うのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "長さや重さは「何倍か」で換算できますが、温度は基準点がずれているため、倍率に加えて足し引きが必要です。そのため温度だけ専用の計算式で変換しています。"}}, {"@type": "Question", "name": "ガロンやカップの「（米）」は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "アメリカの単位です。1ガロン（米）は約3.785リットル、1カップ（米）は約236.6ミリリットル、大さじ（米）は約14.79ミリリットル、小さじ（米）は約4.93ミリリットルです。日本の計量（カップ200ミリリットル・大さじ15ミリリットル・小さじ5ミリリットル）とは違うため、区別して表示しています。"}}]}
 </script>
 <style>
 :root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
@@ -103,8 +103,8 @@ footer a{color:var(--ink-2)}
 
   <section class="panel" aria-label="単位変換">
             <h1>単位変換</h1>
-            <p class="sub">インチ・フィート・ポンド・坪・畳にも対応し、長さ・重さ・温度・面積・速さ・データ量を相互に変換します。数値を入れるだけで即座に計算します。</p>
-<p class="note">例：1km＝1,000m、30℃＝86°Fに変換できます。</p>
+            <p class="sub">インチ・フィート・ポンド・坪・畳にも対応し、長さ・重さ・温度・面積・速さ・データ量・体積を相互に変換します。数値を入れるだけで即座に計算します。</p>
+<p class="note">例：1km＝1,000m、30℃＝86°F、1リットル＝1,000ミリリットルに変換できます。</p>
             <div class="seg" id="unitCats" role="tablist" aria-label="単位の種類">
               <button data-cat="length" class="active">長さ</button>
               <button data-cat="weight">重さ</button>
@@ -112,6 +112,7 @@ footer a{color:var(--ink-2)}
               <button data-cat="area">面積</button>
               <button data-cat="speed">速さ</button>
               <button data-cat="data">データ量</button>
+              <button data-cat="volume">体積</button>
             </div>
             <div class="field">
               <label for="unitVal">変換したい数値</label>
@@ -135,6 +136,7 @@ footer a{color:var(--ink-2)}
               <div class="result-big mono" id="unitOut">—</div>
               <p class="note" id="unitFormula" style="margin-top:6px"></p>
             </div>
+            <div class="btnrow"><button class="btn ghost" id="unitCopyBtn">結果をコピーする</button></div>
             <h3>この種類の主な単位</h3>
             <div class="tablescroll" style="max-height:240px">
               <table class="data" id="unitTable" aria-label="単位の一覧換算表"></table>
@@ -145,7 +147,7 @@ footer a{color:var(--ink-2)}
   <section class="panel" aria-label="使い方">
     <h2>使い方</h2>
     <ol class="steps">
-      <li>上のボタンで、変換したい単位の種類（長さ・重さ・温度・面積・速さ・データ量）を選びます。</li>
+      <li>上のボタンで、変換したい単位の種類（長さ・重さ・温度・面積・速さ・データ量・体積）を選びます。</li>
       <li>変換したい数値を入れます。</li>
       <li>変換元と変換先の単位を選ぶと、変換結果と計算式がその場で表示されます。</li>
       <li>下の表では、入れた数値をその種類の全単位に換算した結果をまとめて確認できます。真ん中の矢印ボタンで変換元と変換先を入れ替えることもできます。</li>
@@ -164,6 +166,8 @@ footer a{color:var(--ink-2)}
       <dd>このページでは、1KB＝1024バイトの基準で計算しています。通信速度やストレージの表記では1000倍で計算する場面もあるため、用途によって結果が異なる場合があります。</dd>
       <dt>温度だけ計算方法が違うのはなぜですか？</dt>
       <dd>長さや重さは「何倍か」で換算できますが、温度は基準点がずれているため、倍率に加えて足し引きが必要です。そのため温度だけ専用の計算式で変換しています。</dd>
+      <dt>ガロンやカップの「（米）」は何ですか？</dt>
+      <dd>アメリカの単位です。1ガロン（米）は約3.785リットル、1カップ（米）は約236.6ミリリットル、大さじ（米）は約14.79ミリリットル、小さじ（米）は約4.93ミリリットルです。日本の計量（カップ200ミリリットル・大さじ15ミリリットル・小さじ5ミリリットル）とは違うため、区別して表示しています。</dd>
     </dl>
   </section>
 
@@ -214,13 +218,15 @@ function $(id) { return document.getElementById(id); }
       length: { base: 'メートル', units: {
         mm: ['ミリメートル (mm)', 0.001], cm: ['センチメートル (cm)', 0.01], m: ['メートル (m)', 1],
         km: ['キロメートル (km)', 1000], inch: ['インチ (in)', 0.0254], ft: ['フィート (ft)', 0.3048],
-        yd: ['ヤード (yd)', 0.9144], mile: ['マイル (mi)', 1609.344] } },
+        yd: ['ヤード (yd)', 0.9144], mile: ['マイル (mi)', 1609.344],
+        shaku: ['尺', 10 / 33], sun: ['寸', 1 / 33], ken: ['間', 60 / 33] } },
       weight: { base: 'グラム', units: {
         mg: ['ミリグラム (mg)', 0.001], g: ['グラム (g)', 1], kg: ['キログラム (kg)', 1000],
         t: ['トン (t)', 1000000], oz: ['オンス (oz)', 28.349523125], lb: ['ポンド (lb)', 453.59237] } },
       area: { base: '平方メートル', units: {
         m2: ['平方メートル (m²)', 1], tsubo: ['坪', 3.305785123966942], jo: ['畳（目安）', 1.62], a: ['アール (a)', 100],
-        ha: ['ヘクタール (ha)', 10000], km2: ['平方キロメートル (km²)', 1000000], acre: ['エーカー (ac)', 4046.8564224] } },
+        ha: ['ヘクタール (ha)', 10000], km2: ['平方キロメートル (km²)', 1000000], acre: ['エーカー (ac)', 4046.8564224],
+        sqft: ['平方フィート (sq ft)', 0.09290304], sqyd: ['平方ヤード (sq yd)', 0.83612736] } },
       speed: { base: 'メートル毎秒', units: {
         ms: ['メートル毎秒 (m/s)', 1], kmh: ['キロメートル毎時 (km/h)', 1 / 3.6],
         mph: ['マイル毎時 (mph)', 0.44704], knot: ['ノット (kn)', 0.514444444] } },
@@ -229,7 +235,12 @@ function $(id) { return document.getElementById(id); }
         mb: ['メガバイト (MB)', 1048576], gb: ['ギガバイト (GB)', 1073741824],
         tb: ['テラバイト (TB)', 1099511627776] } },
       temp: { base: '摂氏', units: {
-        c: ['摂氏 (°C)', 1], f: ['華氏 (°F)', 1], k: ['ケルビン (K)', 1] } }
+        c: ['摂氏 (°C)', 1], f: ['華氏 (°F)', 1], k: ['ケルビン (K)', 1] } },
+      volume: { base: 'リットル', units: {
+        ml: ['ミリリットル (mL)', 0.001], cc: ['シーシー (cc)', 0.001], l: ['リットル (L)', 1],
+        m3: ['立方メートル (m³)', 1000], gal: ['ガロン（米） (gal)', 3.785411784], cup: ['カップ（米） (cup)', 0.2365882365],
+        tbsp: ['大さじ（米） (tbsp)', 0.01478676478125], tsp: ['小さじ（米） (tsp)', 0.00492892159375],
+        go: ['合', 0.18039], sho: ['升', 1.8039] } }
     };
     var unitCat = 'length';
     function fmtNum(x) {
@@ -264,6 +275,7 @@ function $(id) { return document.getElementById(id); }
       else if (unitCat === 'temp') { $('unitFrom').value = 'c'; $('unitTo').value = 'f'; }
       else if (unitCat === 'area') { $('unitFrom').value = 'm2'; $('unitTo').value = 'tsubo'; }
       else if (unitCat === 'speed') { $('unitFrom').value = 'kmh'; $('unitTo').value = 'ms'; }
+      else if (unitCat === 'volume') { $('unitFrom').value = 'l'; $('unitTo').value = 'ml'; }
     }
     function updateUnit() {
       var def = UNITS[unitCat];
@@ -305,6 +317,7 @@ function $(id) { return document.getElementById(id); }
     $('unitSwap').addEventListener('click', function(){
       var f = $('unitFrom').value; $('unitFrom').value = $('unitTo').value; $('unitTo').value = f; updateUnit();
     });
+    $('unitCopyBtn').addEventListener('click', function(){ copyText($('unitFormula').textContent, this); });
     fillUnitSelects(); updateUnit();
     /* E03: 計測の整備（go_top・related_open）。トップへの戻りと、関連の欄からの行き来を記録する */
     (function(){
