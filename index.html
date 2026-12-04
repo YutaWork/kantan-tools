@@ -462,7 +462,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <button class="navbtn" data-tool="colortools" data-cat="gazou" data-keys="色 カラー 色番号 配色 コントラスト 画像 色抽出 カラーピッカー HEX RGB HSL 16進数"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg><span><span class="nname">色ツール</span><span class="ndesc">色番号・配色・画像から色抽出</span></span></button>
           <button class="navbtn" data-tool="imgpdf" data-cat="gazou" data-keys="画像 PDF 作成 変換 写真 JPG 書類 レシート"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg><span><span class="nname">画像からPDF作成</span><span class="ndesc">画像をPDFにまとめる</span></span></button>
           <button class="navbtn" data-tool="cssgen" data-cat="gazou" data-keys="CSS グラデーション 影 デザイン linear-gradient text-shadow 背景 文字"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg><span><span class="nname">CSS生成</span><span class="ndesc">グラデーションと文字の影</span></span></button>
-          <button class="navbtn" data-tool="timer" data-cat="seikatsu" data-keys="タイマー ストップウォッチ ポモドーロ 集中 キッチンタイマー アラーム 音 ラップ 勉強 料理">
+          <button class="navbtn" data-tool="timer" data-cat="seikatsu" data-keys="タイマー ストップウォッチ ポモドーロ 集中 キッチンタイマー アラーム 音 ラップ 勉強 料理 長い休憩">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 2"/><path d="M9.5 2.5h5"/><path d="M12 2.5v3.5"/></svg>
             <span><span class="nname">タイマー</span><span class="ndesc">カウントダウン・ストップウォッチ・ポモドーロ</span></span>
           </button>
@@ -931,7 +931,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- タイマー -->
           <section class="panel" data-panel="timer" hidden aria-label="タイマーとストップウォッチ">
             <h2>タイマー</h2>
-            <p class="sub">1分・3分・5分などの時間をワンタップで設定できるカウントダウンタイマーと、ラップ付きのストップウォッチ、作業25分・休憩5分を繰り返すポモドーロタイマーです。作業と休憩の長さは自由に変えられ、終わった回数も表示します。終了すると音でお知らせします。</p>
+            <p class="sub">1分・3分・5分などの時間をワンタップで設定できるカウントダウンタイマーと、ラップ付きのストップウォッチ、作業25分・休憩5分を繰り返すポモドーロタイマーです。4回ごとに15分の長い休憩が入ります。作業・休憩・長い休憩の長さは自由に変えられ、終わった回数も表示します。終了すると音でお知らせします。</p>
             <p class="note">例：5分にすると、05:00から1秒ずつ減っていきます。</p>
             <div class="seg" id="timerMode">
               <button data-tmode="count" class="active">タイマー</button>
@@ -995,7 +995,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="s" id="pomoPhase">作業の時間です</div>
             </div>
             <div class="meter" aria-hidden="true"><div id="pomoBar" style="width:100%"></div></div>
-            <div class="row2" style="margin-top:16px">
+            <div class="row3" style="margin-top:16px">
               <div class="field">
                 <label for="pomoWork">作業の長さ</label>
                 <div class="withunit"><input type="number" id="pomoWork" value="25" min="1" max="180" step="1" inputmode="numeric" /><span class="unit">分</span></div>
@@ -1004,14 +1004,20 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                 <label for="pomoBreak">休憩の長さ</label>
                 <div class="withunit"><input type="number" id="pomoBreak" value="5" min="1" max="60" step="1" inputmode="numeric" /><span class="unit">分</span></div>
               </div>
+              <div class="field">
+                <label for="pomoLongBreak">長い休憩の長さ</label>
+                <div class="withunit"><input type="number" id="pomoLongBreak" value="15" min="1" max="60" step="1" inputmode="numeric" /><span class="unit">分</span></div>
+              </div>
             </div>
             <div class="statgrid">
               <div class="stat"><div class="slabel">完了した作業の回数</div><div class="svalue mono" id="pomoRound">0 回</div></div>
+              <div class="stat"><div class="slabel">次の長い休憩まで</div><div class="svalue mono" id="pomoNextLong">あと4回</div></div>
             </div>
             <div class="btnrow">
               <button class="btn" id="pomoStart">スタート</button>
               <button class="btn plain" id="pomoReset">リセット</button>
             </div>
+            <p class="note">例：作業25分・休憩5分・長い休憩15分の場合、4回で2時間10分（作業100分・短い休憩15分・長い休憩15分）です。</p>
             <p class="note">画面を開いたまま使う想定です。画面を閉じたり、スマホがスリープしたりすると、音が鳴らない場合があります。</p>
           </div>
 </section>
@@ -3444,22 +3450,24 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     /* ---------- ポモドーロ ---------- */
     var pomoPhaseState = 'work', pomoRunning = false, pomoEnd = 0, pomoInt = null, pomoDone = 0, pomoRemainSec = 25 * 60;
     function pomoPhaseSec() {
-      var w = parseInt($('pomoWork').value, 10), b = parseInt($('pomoBreak').value, 10);
+      var w = parseInt($('pomoWork').value, 10), b = parseInt($('pomoBreak').value, 10), l = parseInt($('pomoLongBreak').value, 10);
       if (pomoPhaseState === 'work') return (isNaN(w) || w < 1 ? 25 : w) * 60;
+      if (pomoPhaseState === 'longbreak') return (isNaN(l) || l < 1 ? 15 : l) * 60;
       return (isNaN(b) || b < 1 ? 5 : b) * 60;
     }
     function drawPomo() {
       var total = pomoPhaseSec();
       var sec = pomoRunning ? Math.max(0, Math.round((pomoEnd - Date.now()) / 1000)) : pomoRemainSec;
       $('pomoDisp').textContent = fmtClock(sec);
-      $('pomoPhase').textContent = pomoPhaseState === 'work' ? '作業の時間です' : '休憩の時間です';
+      $('pomoPhase').textContent = pomoPhaseState === 'work' ? '作業の時間です' : (pomoPhaseState === 'longbreak' ? '長い休憩の時間です' : '休憩の時間です');
       $('pomoBar').style.width = (total > 0 ? Math.round(sec / total * 100) : 0) + '%';
       $('pomoRound').textContent = pomoDone + ' 回';
+      $('pomoNextLong').textContent = 'あと' + (4 - (pomoDone % 4)) + '回';
     }
     function pomoTick() {
       if (Date.now() >= pomoEnd) {
         beep();
-        if (pomoPhaseState === 'work') { pomoDone++; pomoPhaseState = 'break'; }
+        if (pomoPhaseState === 'work') { pomoDone++; pomoPhaseState = (pomoDone % 4 === 0) ? 'longbreak' : 'break'; }
         else { pomoPhaseState = 'work'; }
         pomoRemainSec = pomoPhaseSec();
         pomoEnd = Date.now() + pomoRemainSec * 1000;
@@ -3489,6 +3497,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     });
     $('pomoWork').addEventListener('input', function(){ if (!pomoRunning && pomoPhaseState === 'work') { pomoRemainSec = pomoPhaseSec(); drawPomo(); } });
     $('pomoBreak').addEventListener('input', function(){ if (!pomoRunning && pomoPhaseState === 'break') { pomoRemainSec = pomoPhaseSec(); drawPomo(); } });
+    $('pomoLongBreak').addEventListener('input', function(){ if (!pomoRunning && pomoPhaseState === 'longbreak') { pomoRemainSec = pomoPhaseSec(); drawPomo(); } });
     drawPomo();
 
     /* ---------- 年収・時給換算 ---------- */
