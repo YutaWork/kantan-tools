@@ -441,9 +441,9 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M17 4 7 20"/></svg>
             <span><span class="nname">割合計算</span><span class="ndesc">割合と増減率の計算</span></span>
           </button>
-          <button class="navbtn" data-tool="stats" data-cat="calc" data-keys="平均 合計 最大 最小 中央値 偏差値 統計 標準偏差">
+          <button class="navbtn" data-tool="stats" data-cat="calc" data-keys="平均 合計 最大 最小 中央値 偏差値 統計 標準偏差 分散 最頻値 範囲">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5"/><path d="M10 20V7"/><path d="M15 20v-8"/><path d="M20 20V4"/></svg>
-            <span><span class="nname">統計・データ集計</span><span class="ndesc">合計・平均・中央値・最大・最小・偏差値</span></span>
+            <span><span class="nname">統計・データ集計</span><span class="ndesc">合計・平均・中央値・最大・最小・標準偏差・分散・最頻値・範囲・偏差値</span></span>
           </button>
           <button class="navbtn" data-tool="base" data-cat="calc" data-keys="進数 変換 2進数 8進数 10進数 16進数 バイナリ 基数変換">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5 3.5 12 7 19"/><path d="m17 5 3.5 7L17 19"/></svg>
@@ -1531,7 +1531,7 @@ Dさん</textarea>
           <!-- 平均・合計 -->
           <section class="panel" data-panel="stats" hidden aria-label="統計・データ集計">
             <h2>統計・データ集計</h2>
-            <p class="sub">数字を1行に1つずつ入力すると、合計・平均・最大・最小・中央値を計算します。（例：80、90.5、-10）</p>
+            <p class="sub">数字を1行に1つずつ入力すると、合計・平均・最大・最小・中央値・標準偏差・分散・最頻値・範囲を計算します。（例：80、90.5、-10）</p>
             <div class="field">
               <label for="statsInput">数字（1行に1つ）</label>
               <textarea id="statsInput" rows="6">80
@@ -1540,6 +1540,7 @@ Dさん</textarea>
 100
 85</textarea>
             </div>
+            <div class="seg" id="statsPop"><button data-mode="pop" class="active">母集団（nで割る）</button><button data-mode="sample">標本（n−1で割る）</button></div>
             <div class="statgrid">
               <div class="stat"><div class="slabel">件数</div><div class="svalue mono" id="statsCount">—</div></div>
               <div class="stat"><div class="slabel">合計</div><div class="svalue mono" id="statsSum">—</div></div>
@@ -1547,10 +1548,17 @@ Dさん</textarea>
               <div class="stat"><div class="slabel">最大</div><div class="svalue mono" id="statsMax">—</div></div>
               <div class="stat"><div class="slabel">最小</div><div class="svalue mono" id="statsMin">—</div></div>
               <div class="stat"><div class="slabel">中央値</div><div class="svalue mono" id="statsMedian">—</div></div>
+              <div class="stat"><div class="slabel">標準偏差</div><div class="svalue mono" id="statsSd">—</div></div>
+              <div class="stat"><div class="slabel">分散</div><div class="svalue mono" id="statsVar">—</div></div>
+              <div class="stat"><div class="slabel">最頻値</div><div class="svalue mono" id="statsMode">—</div></div>
+              <div class="stat"><div class="slabel">範囲</div><div class="svalue mono" id="statsRange">—</div></div>
             </div>
+            <p class="note">例：80、90、75、100、85 の場合、平均86・標準偏差8.6・分散74・範囲25で、最頻値はありません。</p>
+            <div class="btnrow"><button class="btn" id="statsToSt">この平均と標準偏差を偏差値へ送る</button></div>
+            <p class="note">標準偏差が0のときは偏差値は出ません。</p>
             <p class="note">小数やマイナスの数も使えます。数字でない行は数えません。</p>
           
-<p class="note">計算方法：平均は「合計 ÷ 個数」、中央値は数を並べ替えた真ん中の値です。標準偏差は、値の散らばりの大きさを表します。</p>
+<p class="note">計算方法：平均は「合計 ÷ 個数」、中央値は数を並べ替えた真ん中の値です。分散は「偏差（各値 − 平均）の2乗の平均」、標準偏差は分散の平方根です。範囲は「最大 − 最小」、最頻値は「いちばん多く出る値」です。母集団は n で割り、標本は n−1 で割ります（表計算ソフトでは母集団が STDEV.P、標本が STDEV.S と同じ式です）。</p>
 <h3 style="margin-top:22px">偏差値</h3> <p class="note">例：平均60点・標準偏差10・得点80点の場合、偏差値は70です。</p>
 <div class="row3">
 <label class="field">自分の点数<input type="number" id="stScore" value="80"></label>
@@ -3569,24 +3577,55 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     function fmtStat(x) {
       return (Math.round(x * 100) / 100).toLocaleString('ja-JP');
     }
+    var statsPopMode = 'pop';
+    var statsAvgRaw = null, statsSdRaw = null;
     function updateStats() {
       var vals = $('statsInput').value.split(/[\s,、，]+/).filter(function(x){ return x !== ''; }).map(function(x){ return parseFloat(x); }).filter(function(x){ return !isNaN(x); });
+      var ids = ['statsCount','statsSum','statsAvg','statsMax','statsMin','statsMedian','statsSd','statsVar','statsMode','statsRange'];
       if (vals.length === 0) {
-        ['statsCount','statsSum','statsAvg','statsMax','statsMin','statsMedian'].forEach(function(id){ $(id).textContent = '—'; });
+        ids.forEach(function(id){ $(id).textContent = '—'; });
+        statsAvgRaw = null; statsSdRaw = null;
         return;
       }
       var sum = vals.reduce(function(a, b){ return a + b; }, 0);
+      var avg = sum / vals.length;
       var sorted = vals.slice().sort(function(a, b){ return a - b; });
       var mid = Math.floor(sorted.length / 2);
       var median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+      var sqSum = vals.reduce(function(a, v){ var d = v - avg; return a + d * d; }, 0);
+      var denom = statsPopMode === 'sample' ? vals.length - 1 : vals.length;
+      var variance = denom > 0 ? sqSum / denom : null;
+      var sd = variance === null ? null : Math.sqrt(variance);
+      var counts = {};
+      vals.forEach(function(v){ var k = String(v); counts[k] = (counts[k] || 0) + 1; });
+      var maxCount = 0;
+      Object.keys(counts).forEach(function(k){ if (counts[k] > maxCount) maxCount = counts[k]; });
+      var modeText;
+      if (maxCount < 2) { modeText = 'なし'; }
+      else {
+        modeText = Object.keys(counts).filter(function(k){ return counts[k] === maxCount; }).map(function(k){ return fmtStat(parseFloat(k)); }).join('、');
+      }
       $('statsCount').textContent = vals.length + ' 件';
       $('statsSum').textContent = fmtStat(sum);
-      $('statsAvg').textContent = fmtStat(sum / vals.length);
+      $('statsAvg').textContent = fmtStat(avg);
       $('statsMax').textContent = fmtStat(sorted[sorted.length - 1]);
       $('statsMin').textContent = fmtStat(sorted[0]);
       $('statsMedian').textContent = fmtStat(median);
+      $('statsSd').textContent = sd === null ? '—' : fmtStat(sd);
+      $('statsVar').textContent = variance === null ? '—' : fmtStat(variance);
+      $('statsMode').textContent = modeText;
+      $('statsRange').textContent = fmtStat(sorted[sorted.length - 1] - sorted[0]);
+      statsAvgRaw = avg;
+      statsSdRaw = sd;
     }
+    segWire('statsPop', 'data-mode', function(m){ statsPopMode = m; updateStats(); });
     $('statsInput').addEventListener('input', updateStats);
+    $('statsToSt').addEventListener('click', function(){
+      if (statsAvgRaw === null || statsSdRaw === null) return;
+      $('stMean').value = statsAvgRaw;
+      $('stSd').value = statsSdRaw;
+      stRun();
+    });
     updateStats();
     
 
