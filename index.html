@@ -453,7 +453,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg>
             <span><span class="nname">文字数カウンター</span><span class="ndesc">文字数・行数・読了時間の目安</span></span>
           </button>
-          <button class="navbtn" data-tool="mojihenkan" data-cat="text" data-keys="文字 変換 大文字 小文字 全角 半角 半角カナ ひらがな カタカナ 英語"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span><span class="nname">文字変換</span><span class="ndesc">大文字・小文字、全角・半角、かな変換</span></span></button>
+          <button class="navbtn" data-tool="mojihenkan" data-cat="text" data-keys="文字 変換 大文字 小文字 全角 半角 半角カナ ひらがな カタカナ 英語 スネークケース キャメルケース ケバブケース パスカルケース 変数名"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span><span class="nname">文字変換</span><span class="ndesc">大文字・小文字、全角・半角、かな変換、名前の書き方</span></span></button>
           <button class="navbtn" data-tool="textseiri" data-cat="text" data-keys="テキスト 整理 空白 改行 空行 重複 削除 並べ替え 行番号 置換 正規表現"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span><span class="nname">テキスト整理</span><span class="ndesc">空白・空行整理・重複削除・並べ替え・置換</span></span></button>
           <button class="navbtn" data-tool="diff" data-cat="text" data-keys="比較 違い 差分 文章"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span><span class="nname">文章比較</span><span class="ndesc">行ごとに比べて変わった行に色付け</span></span></button>
           <button class="navbtn" data-tool="markdown" data-cat="text" data-keys="Markdown マークダウン プレビュー 記法 README"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span><span class="nname">Markdownプレビュー</span><span class="ndesc">見出し・太字・リスト・リンク・引用・コードの表示を確認</span></span></button>
@@ -1539,9 +1539,12 @@ Dさん</textarea>
 </section>
         <section class="panel" data-panel="mojihenkan" hidden aria-label="文字変換">
 <h2>文字変換</h2>
-<p class="desc">英字の大文字・小文字、全角・半角（半角カナを含む）、ひらがな・カタカナの変換をまとめた道具です。変換の種類を選ぶと、入力に合わせて自動で変換します。文章はブラウザの中だけで処理されます。</p>
-<p class="note">例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。</p>
-<div class="seg" id="mojiMode"><button data-mode="upper" class="active">英字を大文字</button><button data-mode="lower">英字を小文字</button><button data-mode="title">単語の先頭を大文字</button><button data-mode="sentence">文の先頭を大文字</button><button data-mode="toFull">半角 → 全角</button><button data-mode="toHalf">全角 → 半角</button><button data-mode="toKata">ひらがな → カタカナ</button><button data-mode="toHira">カタカナ → ひらがな</button></div><div class="field"><label>変換したい文章</label><textarea class="ta" id="mojiIn" rows="5">Hello World! あいうえお ABC123</textarea></div><div class="field"><label>結果</label><textarea class="ta" id="mojiOut" rows="6" readonly></textarea></div><div class="btnrow"><button class="btn ghost" data-copy="mojiOut">結果をコピー</button></div><p class="note" id="mojiOutNote"></p>
+<p class="desc">英字の大文字・小文字、全角・半角（半角カナを含む）、ひらがな・カタカナの変換をまとめた道具です。プログラムの名前の書き方（snake_case・camelCase・kebab-case・PascalCase・CONSTANT_CASE）の変換もできます。変換の種類を選ぶと、入力に合わせて自動で変換します。文章はブラウザの中だけで処理されます。</p>
+<p class="note" id="mojiExample">例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。</p>
+<p class="note">数字は前の単語にくっつけたまま変換します（「user2faEnabled」は「user2fa_enabled」になります）。チームの決まりで数字の前後を分けたい場合は、その決まりに合わせてください。</p>
+<p class="note">kebab-case（「-」つなぎ）はCSSのクラス名やURL用で、JavaScriptの変数名には使えません（「-」は引き算と読まれるため）。</p>
+<p class="note">複数行の入力は、1行ずつ変換します。</p>
+<div class="seg" id="mojiMode"><button data-mode="upper" class="active">英字を大文字</button><button data-mode="lower">英字を小文字</button><button data-mode="title">単語の先頭を大文字</button><button data-mode="sentence">文の先頭を大文字</button><button data-mode="toFull">半角 → 全角</button><button data-mode="toHalf">全角 → 半角</button><button data-mode="toKata">ひらがな → カタカナ</button><button data-mode="toHira">カタカナ → ひらがな</button><button data-mode="camel">camelCase</button><button data-mode="pascal">PascalCase</button><button data-mode="snake">snake_case</button><button data-mode="kebab">kebab-case</button><button data-mode="constant">CONSTANT_CASE</button></div><div class="field"><label>変換したい文章</label><textarea class="ta" id="mojiIn" rows="5">Hello World! あいうえお ABC123</textarea></div><div class="field"><label>結果</label><textarea class="ta" id="mojiOut" rows="6" readonly></textarea></div><div class="btnrow"><button class="btn ghost" data-copy="mojiOut">結果をコピー</button></div><p class="note" id="mojiOutNote"></p>
 </section>
 <section class="panel" data-panel="textseiri" hidden aria-label="テキスト整理">
 <h2>テキスト整理</h2>
@@ -3541,7 +3544,44 @@ function toHalfStr(t){
   return out;
 }
 let mojiMode = 'upper';
-segWire('mojiMode', 'data-mode', v => { mojiMode = v; runMoji(); });
+var mojiExamples = {
+  upper: '例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。',
+  lower: '例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。',
+  title: '例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。',
+  sentence: '例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。',
+  toFull: '例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。',
+  toHalf: '例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。',
+  toKata: '例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。',
+  toHira: '例：全角の「ＡＢＣ１２３」を半角にすると「ABC123」になります。',
+  camel: '例：「my_variable_name」を camelCase にすると「myVariableName」になります。',
+  pascal: '例：「my_variable_name」を PascalCase にすると「MyVariableName」になります。',
+  snake: '例：「myVariableName」を snake_case にすると「my_variable_name」になります。',
+  kebab: '例：「myVariableName」を kebab-case にすると「my-variable-name」になります。',
+  constant: '例：「my_variable_name」を CONSTANT_CASE にすると「MY_VARIABLE_NAME」になります。'
+};
+segWire('mojiMode', 'data-mode', v => { mojiMode = v; $('mojiExample').textContent = mojiExamples[v] || mojiExamples.upper; runMoji(); });
+/* 名前の書き方の変換：入力を単語に分ける（空白・_・-・. で分け、大文字の変わり目と大文字の連なりでも分ける。数字は前の単語にくっつけたままにする。日本語はそのまま通す） */
+function splitCaseWords(t){
+  var words = [];
+  t.split(/[\s_\-\.]+/).forEach(function(p){
+    if(!p) return;
+    var m = p.match(/[A-Z]+[0-9]*(?=[A-Z][a-z])|[A-Z][a-z0-9]+|[A-Z]{2,}[0-9]*|[a-z0-9]+|[A-Z][0-9]*|[0-9]+/g);
+    if(m) words = words.concat(m.filter(function(s){ return s; }));
+    else words.push(p);
+  });
+  return words;
+}
+function capCaseWord(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+function toCaseLine(line, mode){
+  var words = splitCaseWords(line);
+  if(!words.length) return line;
+  if(mode === 'camel') return words.map(function(w, i){ return i === 0 ? w.toLowerCase() : capCaseWord(w); }).join('');
+  if(mode === 'pascal') return words.map(capCaseWord).join('');
+  if(mode === 'snake') return words.map(function(w){ return w.toLowerCase(); }).join('_');
+  if(mode === 'kebab') return words.map(function(w){ return w.toLowerCase(); }).join('-');
+  if(mode === 'constant') return words.map(function(w){ return w.toUpperCase(); }).join('_');
+  return line;
+}
 function runMoji(){
   const t = $('mojiIn').value; let r = t;
   if(mojiMode === 'upper') r = t.toUpperCase();
@@ -3552,6 +3592,7 @@ function runMoji(){
   else if(mojiMode === 'toHalf') r = toHalfStr(t);
   else if(mojiMode === 'toKata') r = t.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
   else if(mojiMode === 'toHira') r = t.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  else if(mojiMode === 'camel' || mojiMode === 'pascal' || mojiMode === 'snake' || mojiMode === 'kebab' || mojiMode === 'constant') r = t.split('\n').map(function(line){ return toCaseLine(line, mojiMode); }).join('\n');
   setOut('mojiOut', r, r.length + '文字');
 }
 $('mojiIn').addEventListener('input', runMoji); runMoji();
