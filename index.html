@@ -412,7 +412,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m9 8.5 3 3.5 3-3.5M12 12v6M9.3 14.8h5.4M9.3 17.2h5.4"/></svg>
             <span><span class="nname">年収・時給換算</span><span class="ndesc">時給・日給と月収・年収の換算</span></span>
           </button>
-          <button class="navbtn" data-tool="fuel" data-cat="money" data-keys="燃費 ガソリン 燃料代 車 ドライブ 旅行">
+          <button class="navbtn" data-tool="fuel" data-cat="money" data-keys="燃費 ガソリン 燃料代 車 ドライブ 旅行 往復">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M14 9h2.5A1.5 1.5 0 0 1 18 10.5V16a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L19 6"/><path d="M2.5 21h13.5"/><path d="M7 8h4v4H7z"/></svg>
             <span><span class="nname">燃費・ガソリン代</span><span class="ndesc">燃費と燃料代の計算</span></span>
           </button>
@@ -1435,30 +1435,55 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- 燃費・ガソリン代 -->
           <section class="panel" data-panel="fuel" hidden aria-label="燃費・ガソリン代計算">
             <h2>燃費・ガソリン代</h2>
-            <p class="sub">走った距離と使った燃料から燃費を出し、ガソリン代と1kmあたりの費用も計算します。</p>
-            <p class="note">例：300km走行して20L使い、ガソリン単価が170円/Lなら、燃費は15km/L、ガソリン代は3,400円です。</p>
-            <div class="row3">
-              <div class="field">
-                <label for="fuelDist">走行距離</label>
-                <div class="withunit"><input type="number" id="fuelDist" value="300" min="0" step="1" inputmode="decimal" /><span class="unit">km</span></div>
-              </div>
-              <div class="field">
-                <label for="fuelUsed">使った燃料</label>
-                <div class="withunit"><input type="number" id="fuelUsed" value="20" min="0" step="0.1" inputmode="decimal" /><span class="unit">L</span></div>
-              </div>
-              <div class="field">
-                <label for="fuelPrice">ガソリン単価</label>
-                <div class="withunit"><input type="number" id="fuelPrice" value="170" min="0" step="1" inputmode="numeric" /><span class="unit">円/L</span></div>
-              </div>
+            <p class="sub">走った距離と使った燃料から燃費を出すほか、片道の距離と燃費から往復のガソリン代の見込みも出せます。</p>
+            <p class="note" id="fuelExample">例：300km走行して20L使い、ガソリン単価が170円/Lなら、燃費は15km/L、ガソリン代は3,400円です。</p>
+            <div class="seg" id="fuelMode">
+              <button data-mode="after" class="active">走ったあとの確認</button>
+              <button data-mode="roundtrip">往復の費用の見込み</button>
             </div>
-            <div class="statgrid">
-              <div class="stat"><div class="slabel">燃費</div><div class="svalue mono" id="fuelEff">—</div></div>
-              <div class="stat"><div class="slabel">この走行の燃料代</div><div class="svalue mono" id="fuelCost">—</div></div>
-              <div class="stat"><div class="slabel">1kmあたり</div><div class="svalue mono" id="fuelPerKm">—</div></div>
+            <div class="field">
+              <label for="fuelPrice">ガソリン単価</label>
+              <div class="withunit"><input type="number" id="fuelPrice" value="170" min="0" step="1" inputmode="numeric" /><span class="unit">円/L</span></div>
             </div>
-            <p class="note">満タン法（給油量＝使った燃料量とみなす方法）を前提にした概算です。</p>
-          
-<p class="note">計算方法：燃費は「走行距離 ÷ 使ったガソリン量」です。ガソリン代は「走行距離 ÷ 燃費 × ガソリン単価」で計算します。</p>
+            <div id="fuelAfterBlock">
+              <div class="row2">
+                <div class="field">
+                  <label for="fuelDist">走行距離</label>
+                  <div class="withunit"><input type="number" id="fuelDist" value="300" min="0" step="1" inputmode="decimal" /><span class="unit">km</span></div>
+                </div>
+                <div class="field">
+                  <label for="fuelUsed">使った燃料</label>
+                  <div class="withunit"><input type="number" id="fuelUsed" value="20" min="0" step="0.1" inputmode="decimal" /><span class="unit">L</span></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">燃費</div><div class="svalue mono" id="fuelEff">—</div></div>
+                <div class="stat"><div class="slabel">この走行の燃料代</div><div class="svalue mono" id="fuelCost">—</div></div>
+                <div class="stat"><div class="slabel">1kmあたり</div><div class="svalue mono" id="fuelPerKm">—</div></div>
+              </div>
+              <p class="note">満タン法（給油量＝使った燃料量とみなす方法）を前提にした概算です。</p>
+              <p class="note">計算方法：燃費は「走行距離 ÷ 使ったガソリン量」です。ガソリン代は「走行距離 ÷ 燃費 × ガソリン単価」で計算します。</p>
+            </div>
+            <div id="fuelRoundtripBlock" hidden>
+              <div class="row2">
+                <div class="field">
+                  <label for="fuelOneWay">片道の距離</label>
+                  <div class="withunit"><input type="number" id="fuelOneWay" value="120" min="0" step="1" inputmode="decimal" /><span class="unit">km</span></div>
+                </div>
+                <div class="field">
+                  <label for="fuelEffIn">燃費</label>
+                  <div class="withunit"><input type="number" id="fuelEffIn" value="15" min="0" step="0.1" inputmode="decimal" /><span class="unit">km/L</span></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">往復のガソリン代</div><div class="svalue mono" id="fuelRtCost">—</div></div>
+                <div class="stat"><div class="slabel">片道のガソリン代</div><div class="svalue mono" id="fuelOneCost">—</div></div>
+                <div class="stat"><div class="slabel">使う燃料</div><div class="svalue mono" id="fuelRtUsed">—</div></div>
+              </div>
+              <p class="note" id="fuelRtLine">往復240kmで、1kmあたり11.3円です。</p>
+              <p class="note">表示される金額は概算です。燃費は走り方や道の混み具合で変わります。</p>
+              <p class="note">計算方法：往復の距離は「片道の距離 × 2」です。使う燃料は「往復の距離 ÷ 燃費」、ガソリン代は「使う燃料 × ガソリン単価」で計算します。</p>
+            </div>
             <h3>関連ツール</h3>
             <div class="rel">
               <a href="#warikan">割り勘計算</a>
@@ -3524,8 +3549,34 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     updateSalHourly(); updateSalMonthly();
 
     /* ---------- 燃費・ガソリン代 ---------- */
+    var fuelMode = 'after';
+    var fuelExamples = {
+      after: '例：300km走行して20L使い、ガソリン単価が170円/Lなら、燃費は15km/L、ガソリン代は3,400円です。',
+      roundtrip: '例：片道120km・燃費15km/L・ガソリン単価170円/Lなら、往復240km・使う燃料16L・往復のガソリン代は2,720円です。'
+    };
+    // 往復の費用の見込みの計算（表示に頼らない純粋な計算。Nodeでの照合用にこの形を保つ）
+    // 戻り値: {ok, rtDist, used, rtCost, oneCost, perKm}（ok=falseのとき各値は0）
+    function computeFuelRoundtrip(oneWay, eff, price) {
+      if (isNaN(oneWay) || isNaN(eff) || isNaN(price) || oneWay <= 0 || eff <= 0 || price <= 0) return { ok: false, rtDist: 0, used: 0, rtCost: 0, oneCost: 0, perKm: 0 };
+      var rtDist = oneWay * 2;
+      var used = rtDist / eff;
+      var rtCost = Math.round(used * price);
+      var oneCost = Math.round(oneWay / eff * price);
+      var perKm = Math.round(used * price / rtDist * 10) / 10;
+      return { ok: true, rtDist: rtDist, used: Math.round(used * 100) / 100, rtCost: rtCost, oneCost: oneCost, perKm: perKm };
+    }
     function updateFuel() {
-      var d = parseFloat($('fuelDist').value), u = parseFloat($('fuelUsed').value), p = parseFloat($('fuelPrice').value);
+      var p = parseFloat($('fuelPrice').value);
+      if (fuelMode === 'roundtrip') {
+        var r = computeFuelRoundtrip(parseFloat($('fuelOneWay').value), parseFloat($('fuelEffIn').value), p);
+        if (!r.ok) { $('fuelRtCost').textContent = '—'; $('fuelOneCost').textContent = '—'; $('fuelRtUsed').textContent = '—'; $('fuelRtLine').textContent = '—'; return; }
+        $('fuelRtCost').textContent = yen(r.rtCost);
+        $('fuelOneCost').textContent = yen(r.oneCost);
+        $('fuelRtUsed').textContent = r.used.toLocaleString('ja-JP') + ' L';
+        $('fuelRtLine').textContent = '往復' + r.rtDist.toLocaleString('ja-JP') + 'kmで、1kmあたり' + r.perKm.toLocaleString('ja-JP') + '円です。';
+        return;
+      }
+      var d = parseFloat($('fuelDist').value), u = parseFloat($('fuelUsed').value);
       if (isNaN(d) || isNaN(u) || u === 0) { $('fuelEff').textContent = '—'; $('fuelCost').textContent = '—'; $('fuelPerKm').textContent = '—'; return; }
       var eff = d / u;
       $('fuelEff').textContent = (Math.round(eff * 100) / 100).toLocaleString('ja-JP') + ' km/L';
@@ -3534,7 +3585,14 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         $('fuelPerKm').textContent = d > 0 ? (Math.round(u * p / d * 10) / 10).toLocaleString('ja-JP') + ' 円' : '—';
       }
     }
-    ['fuelDist','fuelUsed','fuelPrice'].forEach(function(id){ $(id).addEventListener('input', updateFuel); });
+    segWire('fuelMode', 'data-mode', function(m){
+      fuelMode = m;
+      $('fuelAfterBlock').hidden = m !== 'after';
+      $('fuelRoundtripBlock').hidden = m !== 'roundtrip';
+      $('fuelExample').textContent = fuelExamples[m];
+      updateFuel();
+    });
+    ['fuelDist','fuelUsed','fuelPrice','fuelOneWay','fuelEffIn'].forEach(function(id){ $(id).addEventListener('input', updateFuel); });
     updateFuel();
 
     /* ---------- ルーレット・抽選 ---------- */
