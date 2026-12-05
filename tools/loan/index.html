@@ -153,10 +153,10 @@ footer a{color:var(--ink-2)}
   <section class="panel" aria-label="関連ツール">
     <h2>関連ツール</h2>
     <div class="rel">
-      <a href="../../#savings">積立シミュレーション</a>
+      <a href="../savings/">積立シミュレーション</a>
       <a href="../../#paytax">給与・税金計算</a>
       <a href="../../#salary">年収・時給換算</a>
-      <a href="../../#pricetax">消費税・割引計算</a>
+      <a href="../pricetax/">消費税・割引計算</a>
       <a href="../../">ツール一覧へ</a>
     </div>
   </section>
@@ -302,12 +302,19 @@ updateLoan();
     (function(){
       var FROM = 'loan';
       function send(name, params) { if (typeof gtag === 'function') { try { gtag('event', name, params); } catch(e) {} } }
+      /* U14: 計測の分け方を「行き先の形」から「欄の役割」に変える。関連の欄の札は related_open、上の小さな案内と「ツール一覧へ」は go_top */
       Array.prototype.forEach.call(document.querySelectorAll('nav.crumb a, .rel a'), function(a){
         a.addEventListener('click', function(){
           var href = a.getAttribute('href') || '';
-          if (href.indexOf('../../#') === 0) { send('go_top', { from_page: FROM, to_tool: href.slice(7) }); }
-          else if (href === '../../') { send('go_top', { from_page: FROM }); }
-          else if (href.indexOf('../') === 0) { send('related_open', { from_tool: FROM, to_tool: href.replace(/^\.\.\//, '').replace(/\/$/, '') }); }
+          if (a.closest('.rel')) {
+            if (href === '../../') { send('go_top', { from_page: FROM }); }
+            else {
+              var to = '';
+              if (href.indexOf('../../#') === 0) { to = href.slice(7); }
+              else if (href.indexOf('../') === 0) { to = href.replace(/^\.\.\//, '').replace(/\/$/, ''); }
+              if (to) send('related_open', { from_tool: FROM, to_tool: to });
+            }
+          } else if (href === '../../') { send('go_top', { from_page: FROM }); }
         });
       });
     })();
