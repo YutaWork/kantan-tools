@@ -4,16 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ローン計算｜毎月の返済額をその場で試算 - Kantan Lab</title>
-<meta name="description" content="住宅ローンや車のローンの返済額をシミュレーション。借入額・金利・返済期間を入れるだけで、元利均等返済と元金均等返済の毎月の返済額・総返済額・利息の合計と年ごとの残高の推移を計算します。金利が上がった場合の比べもできます。登録なし・無料。" />
+<meta name="description" content="住宅ローンや車のローンの返済額をシミュレーション。借入額・金利・返済期間を入れるだけで、元利均等返済と元金均等返済の毎月の返済額・総返済額・利息の合計と年ごとの残高の推移を計算します。マイカーローンや教育ローンの返済額の目安にも使えます。金利が上がった場合の比べもできます。登録なし・無料。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Kantan Lab" />
 <meta property="og:title" content="ローン計算｜毎月の返済額をその場で試算 - Kantan Lab" />
-<meta property="og:description" content="住宅ローンや車のローンの返済額をシミュレーション。借入額・金利・返済期間を入れるだけで、元利均等返済と元金均等返済の毎月の返済額・総返済額・利息の合計と年ごとの残高の推移を計算します。金利が上がった場合の比べもできます。登録なし・無料。" />
+<meta property="og:description" content="住宅ローンや車のローンの返済額をシミュレーション。借入額・金利・返済期間を入れるだけで、元利均等返済と元金均等返済の毎月の返済額・総返済額・利息の合計と年ごとの残高の推移を計算します。マイカーローンや教育ローンの返済額の目安にも使えます。金利が上がった場合の比べもできます。登録なし・無料。" />
 <meta property="og:url" content="https://kantanlab.com/tools/loan/" />
 <meta property="og:locale" content="ja_JP" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="ローン計算｜毎月の返済額をその場で試算 - Kantan Lab" />
-<meta name="twitter:description" content="住宅ローンや車のローンの返済額をシミュレーション。借入額・金利・返済期間を入れるだけで、元利均等返済と元金均等返済の毎月の返済額・総返済額・利息の合計と年ごとの残高の推移を計算します。金利が上がった場合の比べもできます。登録なし・無料。" />
+<meta name="twitter:description" content="住宅ローンや車のローンの返済額をシミュレーション。借入額・金利・返済期間を入れるだけで、元利均等返済と元金均等返済の毎月の返済額・総返済額・利息の合計と年ごとの残高の推移を計算します。マイカーローンや教育ローンの返済額の目安にも使えます。金利が上がった場合の比べもできます。登録なし・無料。" />
 <link rel="canonical" href="https://kantanlab.com/tools/loan/" />
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
 <script type="application/ld+json">
@@ -78,7 +78,7 @@ footer a{color:var(--ink-2)}
 
   <section class="panel" aria-label="ローン計算">
     <h1>ローン計算</h1>
-    <p class="sub">住宅ローンや車のローンの、元利均等返済と元金均等返済の毎月の返済額を試算します。数字を変えると、その場で結果が変わります。</p>
+    <p class="sub">住宅ローンや車のローンの、元利均等返済と元金均等返済の毎月の返済額を試算します。数字を変えると、その場で結果が変わります。マイカーローンや教育ローンの返済額の目安にも使えます。</p>
     <div class="row3">
       <div class="field"><label for="loanAmt">借入額</label><div class="withunit"><input type="number" id="loanAmt" value="3000" min="0" step="10" inputmode="numeric" /><span class="unit">万円</span></div></div>
       <div class="field"><label for="loanRate">金利（年率）</label><div class="withunit"><input type="number" id="loanRate" value="1.0" min="0" step="0.05" inputmode="decimal" /><span class="unit">%</span></div></div>
@@ -89,7 +89,7 @@ footer a{color:var(--ink-2)}
       <button data-mode="principal">元金均等返済</button>
     </div>
     <div id="loanRiseBlock">
-      <p class="note"><strong>金利が上がる場合：</strong>途中で金利が上がったときの返済額の変化を比べられます。上がる時期と上がったあとの金利を入れてください。</p>
+      <p class="note"><strong>金利が上がる場合：</strong>途中で金利が上がったときの返済額の変化を比べられます。上がる時期と上がったあとの金利を入れてください。たとえば3,000万円を金利1.5%・35年で借りて、10年後に金利が1%上がって2.5%になると、そのあとの毎月の返済額は103,036円になり、今より11,181円多くなります。</p>
       <div class="row2">
         <div class="field"><label for="loanRiseYears">金利が上がる時期</label><div class="withunit"><input type="number" id="loanRiseYears" min="1" max="49" step="1" inputmode="numeric" placeholder="例：10" /><span class="unit">年後</span></div></div>
         <div class="field"><label for="loanRiseRate">上がったあとの金利（年率）</label><div class="withunit"><input type="number" id="loanRiseRate" min="0" step="0.05" inputmode="decimal" placeholder="例：2.5" /><span class="unit">%</span></div></div>
@@ -123,7 +123,7 @@ footer a{color:var(--ink-2)}
       </table>
     </div>
     <p class="note">表は、上の入力（借入額と返済期間）からその場で計算しています。借入額や返済期間を変えると、表の数字も変わります。</p>
-    <p class="note"><strong>ご注意：</strong>これは固定金利で計算した概算です。ボーナス払い、保証料・手数料、団体信用生命保険料などは含みません。実際の返済額は金融機関の条件で確認してください。元金均等返済の表示は四捨五入による概算で、金融機関の端数処理で1円前後違う場合があります。金利が上がる場合の比べは、上がったあとの金利がそのまま続く場合の目安で、変動金利の実際の見直しの決まりは含みません。</p>
+    <p class="note"><strong>ご注意：</strong>これは固定金利で計算した概算です。ボーナス払い、保証料・手数料、団体信用生命保険料などは含みません。実際の返済額は金融機関の条件で確認してください。元金均等返済の表示は四捨五入による概算で、金融機関の端数処理で1円前後違う場合があります。金利が上がる場合の比べは、上がったあとの金利がそのまま続く場合の目安で、変動金利の実際の見直しの決まりは含みません。繰り上げ返済や借り換えの試算、借りられる金額の目安は出ません。</p>
   </section>
 
   <section class="panel" aria-label="使い方">
@@ -135,7 +135,7 @@ footer a{color:var(--ink-2)}
       <li>金利が上がる場合を比べたいときは、元利均等返済を選んだうえで、上がる時期と上がったあとの金利を入れます。</li>
       <li>毎月の返済額・総返済額・利息の合計と、年ごとの残高の推移がその場で表示されます。</li>
     </ol>
-    <p class="note"><strong>入力例：</strong>借入額3,000万円・金利1.0%・35年返済の場合、毎月の返済額は約84,686円、利息の合計は約557万円になります。金利を1.5%に変えると毎月約91,855円になり、金利の違いで返済額がどう変わるか比べられます。</p>
+    <p class="note"><strong>入力例：</strong>借入額3,000万円・金利1.0%・35年返済の場合、毎月の返済額は約84,686円、利息の合計は約557万円になります。金利を1.5%に変えると毎月約91,855円になり、金利の違いで返済額がどう変わるか比べられます。借入額5,000万円・金利1.5%・35年返済の場合、毎月の返済額は153,092円、利息の合計は約1,430万円になります。3,000万円を金利1.5%・35年で借りて、10年後に金利が1%上がって2.5%になると、利息の合計は約1,193万円になります。元金均等返済を選ぶと、3,000万円・金利1.5%・35年の場合、初回の返済額は108,929円、最終回は71,518円、利息の合計は約789万円になります。返済期間を30年にすると、毎月の返済額は103,536円、利息の合計は約727万円になります。車のローン300万円を金利3.0%・5年で借りると、毎月の返済額は53,906円、利息の合計は約23万円になります。教育ローン500万円を金利2.0%・10年で借りると、毎月の返済額は46,007円、利息の合計は約52万円になります。借入額4,000万円・金利1.5%・35年返済の場合、毎月の返済額は122,474円、利息の合計は約1,144万円になります。</p>
   </section>
 
   <section class="panel" aria-label="よくある質問">
