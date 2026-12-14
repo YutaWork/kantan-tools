@@ -216,6 +216,10 @@
       .statgrid[hidden] { display: none; }
       [hidden] { display: none !important; }
       .pt-main .sval { display: block; font-size: 28px; font-weight: 700; margin-top: 2px; word-break: break-all; }
+      /* 133番：大きな金額でも結果の数字が枠からはみ出さない・途中で折り返さない */
+      .stat { min-width: 0; }
+      .stat .sval { display: block; font-size: 20px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+      @media (max-width: 640px) { .pt-main { grid-template-columns: 1fr; } .stat .sval { font-size: 17px; } }
       .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
       .stat .slabel { font-size: 12px; font-weight: 700; color: var(--ink-2); }
       .stat .svalue { font-size: 21px; font-weight: 600; margin-top: 2px; word-break: break-all; }
