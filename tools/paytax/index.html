@@ -41,7 +41,7 @@ textarea{min-height:150px;resize:vertical;line-height:1.7}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
 .withunit{position:relative}
 .withunit input{padding-right:52px}
-.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.withunit .unit{position:absolute;right:14px;top:24px;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
@@ -115,7 +115,7 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 <div class="row3" id="ptMonthlyRow" hidden>
 <label class="field">月給（総支給・円）<span class="withunit"><input type="text" id="ptMonthly" value="250000" inputmode="numeric"><span class="unit">円</span></span></label>
 <label class="field">賞与の見込み（月給の何か月分）<span class="withunit"><input type="number" id="ptBonusMonths" value="0" min="0" step="0.5"><span class="unit">か月分</span></span></label>
-<label class="field">換算した年収<span class="withunit"><input type="text" id="ptConverted" value="-" readonly><span class="unit">円</span></span></label>
+<label class="field">換算した年収<span class="withunit"><input type="text" id="ptConverted" value="-" readonly><span class="unit">円</span></span><span style="display:block;font-size:12px;color:var(--ink-2);margin-top:4px;font-weight:400">月給×12か月＋賞与の見込み（月給×賞与の月数）で、年収に直した額です</span></label>
 </div>
 <p class="note" id="ptMonthlyNote" hidden>月給からの計算は「月給×12か月＋賞与の見込み」で年収に換算し、年間の手取りと月平均の目安を出します。毎月の給与明細の手取りそのものではありません（住民税は前年の所得で決まるためです）。賞与が分からない場合は0か月分のままにしてください。その分、年収は低めに出ます。</p>
 <div class="row3">
