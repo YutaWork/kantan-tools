@@ -97,7 +97,25 @@ table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
 input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
 #icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
 .tblwrap{overflow-x:auto}
-/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}</style>
+/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}
+      /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
+      .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .seg button { min-width: 0; }
+      .seg.wrap-fit { grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); grid-template-columns: none; justify-content: start; }
+      .chips .chip { flex: 1 1 90px; }
+      input[type="color"] { height: 48px; width: 100%; }
+      @media (max-width: 640px) {
+        .seg.wrap-fit button { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
+        table.data, table.datatbl { font-size: 12.5px; }
+        table.data th, table.data td, table.datatbl th, table.datatbl td { padding: 5px 4px; white-space: normal; }
+        table.data { table-layout: fixed; width: 100%; }
+        table.data td { overflow-wrap: anywhere; }
+      }
+
+      .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
+      input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
+      #devMode { grid-template-columns: repeat(3, 1fr); }
+    </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
 <script>
@@ -116,7 +134,7 @@ input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid
 <section class="panel" aria-label="画像加工">
 <h1>画像加工</h1>
 <p class="sub">写真の大きさや容量、形式（JPEG・PNG・WebP）の変換と、必要な部分の切り抜きができます。モザイク、証明写真（35×45ミリ）の作成、記録情報（撮影場所など）の確認、複数の画像の連結もできます。画像は外部に送られません。</p>
-<div class="field"><label>画像を選ぶ</label><input type="file" id="icFile" accept="image/*"></div><p class="note" id="icSize"></p><div class="seg grid2" id="icMode"><button data-mode="conv" class="active">変換（大きさ・形式・圧縮）</button><button data-mode="crop">切り抜き</button><button data-mode="mosaic">モザイク</button><button data-mode="photo">証明写真</button><button data-mode="exif">記録情報</button><button data-mode="join">連結</button></div><div id="icOptConv"><div class="row"><div class="field"><label>最大の幅（ピクセル、空欄は原寸）</label><input type="number" id="icWidth" placeholder="例：1200"></div><div class="field"><label>画質（JPEG・WebPのみ、10〜100）</label><input type="number" id="icQuality" value="85" min="10" max="100"></div></div><div class="seg grid3" id="icFmt"><button data-mode="jpeg" class="active">JPEG</button><button data-mode="png">PNG</button><button data-mode="webp">WebP</button></div></div><div id="icOptCrop" hidden><div class="row"><div class="field"><label>左からの位置</label><input type="number" id="crX" value="0"></div><div class="field"><label>上からの位置</label><input type="number" id="crY" value="0"></div></div><div class="row"><div class="field"><label>幅</label><input type="number" id="crW" value="300"></div><div class="field"><label>高さ</label><input type="number" id="crH" value="300"></div></div></div><div id="icOptMosaic" hidden><div class="row"><div class="field"><label>モザイクの粗さ（ピクセル）</label><input type="number" id="mzBlock" value="14" min="2" max="100"></div><div class="field"><label>範囲（空欄なら全体）左・上・幅・高さ</label><div style="display:flex;gap:6px"><input type="number" id="mzX" placeholder="左"><input type="number" id="mzY" placeholder="上"><input type="number" id="mzW" placeholder="幅"><input type="number" id="mzH" placeholder="高さ"></div></div></div><p class="note">顔や車のナンバーなど、見せたくない部分にモザイクをかけます。</p></div>
+<div class="field"><label>画像を選ぶ</label><input type="file" id="icFile" accept="image/*"></div><p class="note" id="icSize"></p><div class="seg grid2" id="icMode"><button data-mode="conv" class="active">変換・圧縮</button><button data-mode="crop">切り抜き</button><button data-mode="mosaic">モザイク</button><button data-mode="photo">証明写真</button><button data-mode="exif">記録情報</button><button data-mode="join">連結</button></div><div id="icOptConv"><div class="row"><div class="field"><label>最大の幅（ピクセル、空欄は原寸）</label><input type="number" id="icWidth" placeholder="例：1200"></div><div class="field"><label>画質（JPEG・WebPのみ、10〜100）</label><input type="number" id="icQuality" value="85" min="10" max="100"></div></div><div class="seg grid3" id="icFmt"><button data-mode="jpeg" class="active">JPEG</button><button data-mode="png">PNG</button><button data-mode="webp">WebP</button></div></div><div id="icOptCrop" hidden><div class="row"><div class="field"><label>左からの位置</label><input type="number" id="crX" value="0"></div><div class="field"><label>上からの位置</label><input type="number" id="crY" value="0"></div></div><div class="row"><div class="field"><label>幅</label><input type="number" id="crW" value="300"></div><div class="field"><label>高さ</label><input type="number" id="crH" value="300"></div></div></div><div id="icOptMosaic" hidden><div class="row"><div class="field"><label>モザイクの粗さ（ピクセル）</label><input type="number" id="mzBlock" value="14" min="2" max="100"></div><div class="field"><label>範囲（空欄なら全体）左・上・幅・高さ</label><div style="display:flex;gap:6px"><input type="number" id="mzX" placeholder="左"><input type="number" id="mzY" placeholder="上"><input type="number" id="mzW" placeholder="幅"><input type="number" id="mzH" placeholder="高さ"></div></div></div><p class="note">顔や車のナンバーなど、見せたくない部分にモザイクをかけます。</p></div>
 <div id="icOptPhoto" hidden><p class="note">証明写真の大きさ（35×45ミリ、413×531ピクセル）に、中央で切り抜いて保存します。顔が中央に来る写真を使ってください。</p></div>
 <div id="icOptExif" hidden><div id="exOut"><p class="note">画像を選ぶと、記録されている情報を表示します。</p></div><p class="note">写真には、撮影した日時や場所（位置情報）が記録されていることがあります。変換（大きさ・形式・圧縮）で保存し直すと、これらの記録は消えます。</p></div>
 <div id="icOptJoin" hidden><div class="field"><label>連結する画像（複数選択できます）</label><input type="file" id="jnFile" accept="image/*" multiple></div><div class="seg" id="jnDir"><button data-mode="h" class="active">横に並べる</button><button data-mode="v">縦に並べる</button></div><div class="btnrow"><button class="btn" id="jnRun">連結する</button></div><p class="note" id="jnNote"></p><div id="jnPreview"></div><div class="btnrow" id="jnDlRow"></div></div>

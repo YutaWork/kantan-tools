@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://kantanlab.com/tools/password/" />
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "生成したパスワードが外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。生成はすべてお使いの端末の中で行われ、作ったパスワードが外部に送信されたり保存されたりすることはありません。このページを閉じると、生成したパスワードは残りません。"}}, {"@type": "Question", "name": "長さはどれくらいにすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "一般的には、長くするほど推測されにくくなります。この道具では8〜64文字まで選べ、初期値は16文字です。利用するサービスの上限に合わせて、できるだけ長くすることをおすすめします。"}}, {"@type": "Question", "name": "記号も入れたほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "記号を加えると使える文字の種類が増え、同じ長さでも組み合わせが多くなります。ただし、サービスによっては使える記号が限られる場合があります。その場合は記号を外すか、サービスの決まりに合うものを作り直してください。"}}, {"@type": "Question", "name": "「似た文字を除外」は何のためですか？", "acceptedAnswer": {"@type": "Answer", "text": "0とO、1とlとIのように見分けにくい文字を除くための設定です。手で入力し直す場面があるときに、読み間違いを減らせます。使える文字が少し減るため、強さの目安はわずかに下がります。"}}, {"@type": "Question", "name": "強さの目安（ビット数）は何を示していますか？", "acceptedAnswer": {"@type": "Answer", "text": "パスワードの組み合わせの多さを示す理論上の目安です。長さ × 使える文字の種類の多さから計算しています。実際の解読時間を保証するものではありません。"}}, {"@type": "Question", "name": "同じパスワードを複数のサービスで使ってもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめしません。1つのサービスから漏れたときに、ほかのサービスにも入られてしまうおそれがあります。サービスごとに違うパスワードを作り、パスワード管理アプリなどに保管してください。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "生成したパスワードが外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。生成はすべてお使いの端末の中で行われ、作ったパスワードが外部に送信されたり保存されたりすることはありません。このページを閉じると、生成したパスワードは残りません。"}}, {"@type": "Question", "name": "長さはどれくらいにすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "一般的には、長くするほど推測されにくくなります。この道具では8〜64文字まで選べ、初期値は記号も含めた16文字です。利用するサービスの上限に合わせて、できるだけ長くすることをおすすめします。"}}, {"@type": "Question", "name": "記号も入れたほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "初期値では記号も含めています。記号を加えると使える文字の種類が増え、同じ長さでも組み合わせが多くなります。ただし、サービスによっては使える記号が限られる場合があります。その場合は記号を外すか、サービスの決まりに合うものを作り直してください。"}}, {"@type": "Question", "name": "「似た文字を除外」は何のためですか？", "acceptedAnswer": {"@type": "Answer", "text": "0とO、1とlとIのように見分けにくい文字を除くための設定です。手で入力し直す場面があるときに、読み間違いを減らせます。使える文字が少し減るため、強さの目安はわずかに下がります。"}}, {"@type": "Question", "name": "強さの目安（ビット数）は何を示していますか？", "acceptedAnswer": {"@type": "Answer", "text": "パスワードの組み合わせの多さを示す理論上の目安です。長さと使える文字の数から計算しています。言葉の評価はこの道具の区切り（45ビット未満＝弱い、45〜64ビット＝普通、65〜89ビット＝強い、90ビット以上＝非常に強い）によるもので、実際の解読時間を保証するものではありません。"}}, {"@type": "Question", "name": "同じパスワードを複数のサービスで使ってもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "おすすめしません。1つのサービスから漏れたときに、ほかのサービスにも入られてしまうおそれがあります。サービスごとに違うパスワードを作り、パスワード管理アプリなどに保管してください。"}}]}
 </script>
 <style>
 :root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
@@ -105,7 +105,25 @@ input[type="range"]{width:100%;min-height:40px;accent-color:var(--accent)}
 .meter>div{height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .25s ease}
 .meter>div.weak{background:var(--danger)}
 .meter>div.mid{background:#b7791f}
-/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}</style>
+/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}
+      /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
+      .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .seg button { min-width: 0; }
+      .seg.wrap-fit { grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); grid-template-columns: none; justify-content: start; }
+      .chips .chip { flex: 1 1 90px; }
+      input[type="color"] { height: 48px; width: 100%; }
+      @media (max-width: 640px) {
+        .seg.wrap-fit button { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
+        table.data, table.datatbl { font-size: 12.5px; }
+        table.data th, table.data td, table.datatbl th, table.datatbl td { padding: 5px 4px; white-space: normal; }
+        table.data { table-layout: fixed; width: 100%; }
+        table.data td { overflow-wrap: anywhere; }
+      }
+
+      .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
+      input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
+      #devMode { grid-template-columns: repeat(3, 1fr); }
+    </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
 <script>
@@ -129,8 +147,16 @@ input[type="range"]{width:100%;min-height:40px;accent-color:var(--accent)}
               <div class="result-big mono" id="pwOut">—</div>
               <div class="meter" aria-hidden="true"><div id="pwMeter"></div></div>
               <p class="note" style="margin-top:8px">強さの目安：<strong id="pwStrength">—</strong>（推定 <span class="mono" id="pwEntropy">0</span> ビット）</p>
-              <p class="note">ビット数は、パスワードの組み合わせの多さを示す理論上の目安です。実際の解読時間を保証するものではありません。</p>
+              <p class="note" id="pwStrengthAdvice"></p>
+<p class="note">ビット数は、長さと使える文字の数から計算した、組み合わせの多さを示す理論上の目安です。言葉の評価はこの道具の区切り（45ビット未満＝弱い、45〜64ビット＝普通、65〜89ビット＝強い、90ビット以上＝非常に強い）によるもので、実際の解読時間を保証するものではありません。</p>
             </div>
+            <span class="flabel">用途から選ぶ</span>
+            <div class="chips" id="pwPresets">
+              <button class="chip" data-preset="normal" aria-pressed="false">通常（16文字・記号あり）</button>
+              <button class="chip" data-preset="wifi" aria-pressed="false">Wi-Fi（20文字・記号なし）</button>
+              <button class="chip" data-preset="pin" aria-pressed="false">数字のみ（8文字）</button>
+            </div>
+            <p class="note" id="pwPresetNote">用途を選ぶと、長さと文字の種類がその用途向けの設定に切り替わります。Wi-Fiは、テレビやゲーム機などで入力しやすいよう記号を外して20文字にします。数字のみは暗証番号のような用途向けですが、短い暗証番号は組み合わせが少なく弱いため（4桁なら1万通り）、生年月日など推測されやすい数字は避け、選べる場合は桁数を増やしてください。</p>
             <div class="field" style="margin-top:18px">
               <span class="flabel">長さ：<span class="mono" id="pwLenVal">16</span> 文字</span>
               <input type="range" id="pwLen" min="8" max="64" step="1" value="16" aria-label="パスワードの長さ" />
@@ -140,7 +166,7 @@ input[type="range"]{width:100%;min-height:40px;accent-color:var(--accent)}
               <button class="chip" data-kind="lower" aria-pressed="true">英小文字 abc</button>
               <button class="chip" data-kind="upper" aria-pressed="true">英大文字 ABC</button>
               <button class="chip" data-kind="digit" aria-pressed="true">数字 123</button>
-              <button class="chip" data-kind="symbol" aria-pressed="false">記号 !#$</button>
+              <button class="chip" data-kind="symbol" aria-pressed="true">記号 !#$</button>
             </div>
             <div class="chips">
               <button class="chip" id="pwNoSimilar" aria-pressed="false">似た文字を除外（0 O 1 l I など）</button>
@@ -154,7 +180,7 @@ input[type="range"]{width:100%;min-height:40px;accent-color:var(--accent)}
 
   <section class="panel" aria-label="長さ別の強さの目安">
     <h2>長さ別の強さの目安</h2>
-    <p class="note">ビット数は組み合わせの多さを示す理論上の目安です（実際の解読時間を保証するものではありません）。似た文字を除外すると、目安はわずかに下がります。</p>
+    <p class="note">ビット数は組み合わせの多さを示す理論上の目安です（実際の解読時間を保証するものではありません）。言葉の評価の区切りは、45ビット未満＝弱い、45〜64ビット＝普通、65〜89ビット＝強い、90ビット以上＝非常に強いです。似た文字を除外すると、目安はわずかに下がります。</p>
     <div class="tablescroll"><table class="data">
       <tr><th>長さ</th><th>英小文字・英大文字・数字</th><th>記号も加えた場合</th></tr>
       <tr><td>8文字</td><td>48ビット</td><td>50ビット</td></tr>
@@ -168,12 +194,12 @@ input[type="range"]{width:100%;min-height:40px;accent-color:var(--accent)}
   <section class="panel" aria-label="使い方">
     <h2>使い方</h2>
     <ol class="steps">
-      <li>長さを選びます（8〜64文字。初期値は16文字です）。</li>
-      <li>使う文字の種類（英小文字・英大文字・数字・記号）を選びます。選んだ種類はそれぞれ1文字以上入ります。</li>
+      <li>長さを選びます（8〜64文字。初期値は記号も含めた16文字です）。</li>
+      <li>使う文字の種類（英小文字・英大文字・数字・記号）を選びます。初期値では4種類すべてが選ばれており、選んだ種類はそれぞれ1文字以上入ります。記号が使えないサービスでは、記号を外してください。</li>
       <li>必要なら「似た文字を除外」を選び、「新しいパスワードを作る」で作り直し、「コピーする」でコピーします。</li>
     </ol>
     <h3>入力例</h3>
-    <p class="note">初期値（16文字、英小文字・英大文字・数字）では、強さの目安は95ビットです。記号も加えると100ビットになります。作られる文字列そのものは毎回変わります。</p>
+    <p class="note">初期値（16文字、英小文字・英大文字・数字・記号）では、強さの目安は100ビットです。記号を外すと95ビットになります。作られる文字列そのものは毎回変わります。</p>
   </section>
 
   <section class="panel" aria-label="よくある質問">
@@ -182,13 +208,17 @@ input[type="range"]{width:100%;min-height:40px;accent-color:var(--accent)}
       <dt>生成したパスワードが外部に送られることはありますか？</dt>
       <dd>ありません。生成はすべてお使いの端末の中で行われ、作ったパスワードが外部に送信されたり保存されたりすることはありません。このページを閉じると、生成したパスワードは残りません。</dd>
       <dt>長さはどれくらいにすればよいですか？</dt>
-      <dd>一般的には、長くするほど推測されにくくなります。この道具では8〜64文字まで選べ、初期値は16文字です。利用するサービスの上限に合わせて、できるだけ長くすることをおすすめします。</dd>
+      <dd>一般的には、長くするほど推測されにくくなります。この道具では8〜64文字まで選べ、初期値は記号も含めた16文字です。利用するサービスの上限に合わせて、できるだけ長くすることをおすすめします。</dd>
       <dt>記号も入れたほうがよいですか？</dt>
-      <dd>記号を加えると使える文字の種類が増え、同じ長さでも組み合わせが多くなります。ただし、サービスによっては使える記号が限られる場合があります。その場合は記号を外すか、サービスの決まりに合うものを作り直してください。</dd>
+      <dd>初期値では記号も含めています。記号を加えると使える文字の種類が増え、同じ長さでも組み合わせが多くなります。ただし、サービスによっては使える記号が限られる場合があります。その場合は記号を外すか、サービスの決まりに合うものを作り直してください。</dd>
       <dt>「似た文字を除外」は何のためですか？</dt>
       <dd>0とO、1とlとIのように見分けにくい文字を除くための設定です。手で入力し直す場面があるときに、読み間違いを減らせます。使える文字が少し減るため、強さの目安はわずかに下がります。</dd>
       <dt>強さの目安（ビット数）は何を示していますか？</dt>
-      <dd>パスワードの組み合わせの多さを示す理論上の目安です。長さ × 使える文字の種類の多さから計算しています。実際の解読時間を保証するものではありません。</dd>
+      <dd>パスワードの組み合わせの多さを示す理論上の目安です。長さと使える文字の数から計算しています。言葉の評価はこの道具の区切り（45ビット未満＝弱い、45〜64ビット＝普通、65〜89ビット＝強い、90ビット以上＝非常に強い）によるもので、実際の解読時間を保証するものではありません。「弱い」「普通」のときは、長さを増やすか使う文字の種類を増やしてください。</dd>
+      <dt>Wi-Fiのパスワードはどう作ればよいですか？</dt>
+      <dd>「用途から選ぶ」の「Wi-Fi（20文字・記号なし）」を押すと、テレビやゲーム機などで入力しやすいよう記号を外した20文字の設定になります。長さで組み合わせを増やすため、強さの目安は119ビットです。ルーターの設定画面で変更したあとは、つないでいる機器の再接続が必要になる場合があります。</dd>
+      <dt>暗証番号のような数字だけのパスワードは安全ですか？</dt>
+      <dd>短い暗証番号は組み合わせが少なく弱いものです。4桁なら1万通りしかありません。「数字のみ（8文字）」は数字だけしか受け付けない用途向けの設定で、強さの目安は27ビットです。生年月日や電話番号など推測されやすい数字は避け、選べる場合は桁数を増やし、ほかのサービスと同じ数字の使い回しも避けてください。</dd>
       <dt>同じパスワードを複数のサービスで使ってもよいですか？</dt>
       <dd>おすすめしません。1つのサービスから漏れたときに、ほかのサービスにも入られてしまうおそれがあります。サービスごとに違うパスワードを作り、パスワード管理アプリなどに保管してください。</dd>
     </dl>
@@ -238,7 +268,7 @@ var PW_SETS = {
   symbol: '!#$%&*+-=?@^_~'
 };
 var SIMILAR = /[0O1lI|`'"]/g;
-var pwKindsState = { lower: true, upper: true, digit: true, symbol: false };
+var pwKindsState = { lower: true, upper: true, digit: true, symbol: true };
 var pwNoSimilar = false;
 function randBelow(n) {
   var arr = new Uint32Array(1);
@@ -248,7 +278,7 @@ function randBelow(n) {
 }
 function genPassword() {
   var kinds = Object.keys(pwKindsState).filter(function(k){ return pwKindsState[k]; });
-  if (kinds.length === 0) { $('pwOut').textContent = '文字の種類を1つ以上選んでください'; return; }
+  if (kinds.length === 0) { $('pwOut').textContent = '文字の種類を1つ以上選んでください'; $('pwStrength').textContent = '—'; $('pwEntropy').textContent = '0'; $('pwStrengthAdvice').textContent = ''; var m0 = $('pwMeter'); m0.style.width = '0%'; m0.className = ''; return; }
   var sets = kinds.map(function(k){
     var s = PW_SETS[k];
     if (pwNoSimilar) s = s.replace(SIMILAR, '');
@@ -269,12 +299,13 @@ function genPassword() {
   $('pwEntropy').textContent = num(entropy);
   var meter = $('pwMeter');
   meter.style.width = Math.min(100, entropy / 1.2) + '%';
-  var label, cls;
-  if (entropy < 45) { label = '弱い'; cls = 'weak'; }
-  else if (entropy < 65) { label = '普通'; cls = 'mid'; }
-  else if (entropy < 90) { label = '強い'; cls = ''; }
-  else { label = '非常に強い'; cls = ''; }
+  var label, cls, advice;
+  if (entropy < 45) { label = '弱い'; cls = 'weak'; advice = 'このままでは推測されやすい目安です。長さを増やすか、使う文字の種類を増やしてください。'; }
+  else if (entropy < 65) { label = '普通'; cls = 'mid'; advice = '大切なアカウントでは、長さを増やして「強い」以上にすることをおすすめします。'; }
+  else if (entropy < 90) { label = '強い'; cls = ''; advice = '組み合わせの多さは十分な目安です。サービスごとに違うパスワードを使ってください。'; }
+  else { label = '非常に強い'; cls = ''; advice = '組み合わせの多さは十分な目安です。サービスごとに違うパスワードを使ってください。'; }
   $('pwStrength').textContent = label;
+  $('pwStrengthAdvice').textContent = advice;
   meter.className = cls;
 }
 Array.prototype.forEach.call(document.querySelectorAll('#pwKinds .chip'), function(chip){
@@ -290,7 +321,25 @@ $('pwNoSimilar').addEventListener('click', function(){
   this.setAttribute('aria-pressed', String(pwNoSimilar));
   genPassword();
 });
-$('pwLen').addEventListener('input', function(){ $('pwLenVal').textContent = this.value; genPassword(); });
+Array.prototype.forEach.call(document.querySelectorAll('#pwPresets .chip'), function(chip){
+      chip.addEventListener('click', function(){
+        var p = chip.getAttribute('data-preset');
+        var conf = { normal: [16, { lower: true, upper: true, digit: true, symbol: true }],
+                     wifi: [20, { lower: true, upper: true, digit: true, symbol: false }],
+                     pin: [8, { lower: false, upper: false, digit: true, symbol: false }] }[p];
+        if (!conf) return;
+        $('pwLen').value = conf[0]; $('pwLenVal').textContent = conf[0];
+        Object.keys(conf[1]).forEach(function(k){ pwKindsState[k] = conf[1][k]; });
+        Array.prototype.forEach.call(document.querySelectorAll('#pwKinds .chip'), function(c){
+          c.setAttribute('aria-pressed', String(pwKindsState[c.getAttribute('data-kind')]));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('#pwPresets .chip'), function(c){
+          c.setAttribute('aria-pressed', String(c === chip));
+        });
+        genPassword();
+      });
+    });
+    $('pwLen').addEventListener('input', function(){ $('pwLenVal').textContent = this.value; genPassword(); });
 $('pwGen').addEventListener('click', genPassword);
 $('pwCopy').addEventListener('click', function(){
   var pw = $('pwOut').textContent;

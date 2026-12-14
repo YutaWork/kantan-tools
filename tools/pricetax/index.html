@@ -85,7 +85,25 @@ footer a{color:var(--ink-2)}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
 .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .over{color:var(--danger);font-weight:700}
-/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}</style>
+/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}
+      /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
+      .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .seg button { min-width: 0; }
+      .seg.wrap-fit { grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); grid-template-columns: none; justify-content: start; }
+      .chips .chip { flex: 1 1 90px; }
+      input[type="color"] { height: 48px; width: 100%; }
+      @media (max-width: 640px) {
+        .seg.wrap-fit button { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
+        table.data, table.datatbl { font-size: 12.5px; }
+        table.data th, table.data td, table.datatbl th, table.datatbl td { padding: 5px 4px; white-space: normal; }
+        table.data { table-layout: fixed; width: 100%; }
+        table.data td { overflow-wrap: anywhere; }
+      }
+
+      .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
+      input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
+      #devMode { grid-template-columns: repeat(3, 1fr); }
+    </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
 <script>
@@ -130,6 +148,7 @@ footer a{color:var(--ink-2)}
                 <div class="stat"><div class="slabel">消費税額</div><div class="svalue mono" id="taxOnly">—</div></div>
                 <div class="stat"><div class="slabel" id="taxSubLabel">税抜価格</div><div class="svalue mono" id="taxSub">—</div></div>
               </div>
+              <p class="note" id="taxFormula" aria-live="polite"></p>
               <p class="note"><strong>計算方法：</strong>税込価格 ＝ 税抜価格 ×（1 ＋ 税率）。税抜価格 ＝ 税込価格 ÷（1 ＋ 税率）です。</p>
               <p class="note">消費税額は円未満を切り捨てて計算しています。お店や事業者の端数処理によって1円前後異なる場合があります。</p>
             </div>
@@ -348,13 +367,19 @@ function $(id) { return document.getElementById(id); }
     segWire('taxRate', 'data-rate', function(r){ taxRateVal = parseInt(r, 10); updateTax(); });
     function updateTax() {
       var amt = parseMoneyInput($('taxAmt').value);
-      if (isNaN(amt) || amt < 0) { $('taxMain').textContent = '—'; $('taxOnly').textContent = '—'; $('taxSub').textContent = '—'; return; }
+      if (isNaN(amt) || amt < 0) { $('taxMain').textContent = '—'; $('taxOnly').textContent = '—'; $('taxSub').textContent = '—'; $('taxFormula').textContent = ''; return; }
       var r = taxRateVal / 100, ex, incl, tax;
       if (taxDir === 'ex') { ex = amt; tax = Math.floor(ex * r); incl = ex + tax; }
       else { incl = amt; ex = Math.floor(incl / (1 + r) + 1e-9); tax = incl - ex; }
       $('taxMain').textContent = yen(taxDir === 'ex' ? incl : ex);
       $('taxOnly').textContent = yen(tax);
       $('taxSub').textContent = yen(taxDir === 'ex' ? ex : incl);
+      if (taxDir === 'ex') {
+        var rawTax = Math.round(ex * r * 100) / 100;
+        $('taxFormula').textContent = '式：消費税額 ＝ ' + num(ex) + '円 × ' + taxRateVal + '% ＝ ' + num(rawTax) + '円（円未満切り捨てで ' + num(tax) + '円）、税込価格 ＝ ' + num(ex) + '円 ＋ ' + num(tax) + '円 ＝ ' + num(incl) + '円';
+      } else {
+        $('taxFormula').textContent = '式：税抜価格 ＝ ' + num(incl) + '円 ÷ ' + (1 + r).toFixed(2) + ' ＝ ' + num(ex) + '円（円未満切り捨て）、消費税額 ＝ ' + num(incl) + '円 − ' + num(ex) + '円 ＝ ' + num(tax) + '円';
+      }
     }
     $('taxAmt').addEventListener('input', updateTax);
     updateTax();

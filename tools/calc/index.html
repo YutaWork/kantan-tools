@@ -96,7 +96,25 @@ table.datatbl th{background:var(--surface-2)}
 .calcgrid button { min-height: 52px; font-size: 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .calcgrid button.op { background: var(--surface-2); font-weight: 700; }
 .calcgrid button.eq { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}</style>
+/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}
+      /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
+      .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .seg button { min-width: 0; }
+      .seg.wrap-fit { grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); grid-template-columns: none; justify-content: start; }
+      .chips .chip { flex: 1 1 90px; }
+      input[type="color"] { height: 48px; width: 100%; }
+      @media (max-width: 640px) {
+        .seg.wrap-fit button { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
+        table.data, table.datatbl { font-size: 12.5px; }
+        table.data th, table.data td, table.datatbl th, table.datatbl td { padding: 5px 4px; white-space: normal; }
+        table.data { table-layout: fixed; width: 100%; }
+        table.data td { overflow-wrap: anywhere; }
+      }
+
+      .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
+      input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
+      #devMode { grid-template-columns: repeat(3, 1fr); }
+    </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
 <script>

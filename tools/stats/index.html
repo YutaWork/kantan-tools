@@ -85,7 +85,25 @@ footer a{color:var(--ink-2)}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
 .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .over{color:var(--danger);font-weight:700}
-label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}</style>
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}
+      /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
+      .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .seg button { min-width: 0; }
+      .seg.wrap-fit { grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); grid-template-columns: none; justify-content: start; }
+      .chips .chip { flex: 1 1 90px; }
+      input[type="color"] { height: 48px; width: 100%; }
+      @media (max-width: 640px) {
+        .seg.wrap-fit button { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
+        table.data, table.datatbl { font-size: 12.5px; }
+        table.data th, table.data td, table.datatbl th, table.datatbl td { padding: 5px 4px; white-space: normal; }
+        table.data { table-layout: fixed; width: 100%; }
+        table.data td { overflow-wrap: anywhere; }
+      }
+
+      .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
+      input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
+      #devMode { grid-template-columns: repeat(3, 1fr); }
+    </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
 <script>
@@ -126,10 +144,11 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 <div class="stat"><div class="slabel">最頻値</div><div class="svalue mono" id="statsMode">—</div></div>
 <div class="stat"><div class="slabel">範囲</div><div class="svalue mono" id="statsRange">—</div></div>
 </div>
+<p class="note" id="statsSkipped" hidden></p>
 <p class="note">例：80、90、75、100、85 の場合、平均86・標準偏差8.6・分散74・範囲25で、最頻値はありません。</p>
 <div class="btnrow"><button class="btn" id="statsToSt">この平均と標準偏差を偏差値へ送る</button></div>
 <p class="note">標準偏差が0のときは偏差値は出ません。</p>
-<p class="note">小数やマイナスの数も使えます。数字でない行は数えません。</p>
+<p class="note">小数やマイナスの数、全角の数字（８０など）も使えます。数字として読めなかった部分は数えず、結果のそばに知らせます。</p>
 <p class="note">計算方法：平均は「合計 ÷ 個数」、中央値は数を並べ替えた真ん中の値です。分散は「偏差（各値 − 平均）の2乗の平均」、標準偏差は分散の平方根です。範囲は「最大 − 最小」、最頻値は「いちばん多く出る値」です。母集団は n で割り、標本は n−1 で割ります（表計算ソフトでは母集団が STDEV.P、標本が STDEV.S と同じ式です）。</p>
 <h3 style="margin-top:22px">偏差値</h3> <p class="note">例：平均60点・標準偏差10・得点80点の場合、偏差値は70です。</p>
 <div class="row3">
@@ -223,7 +242,19 @@ function fmtStat(x) {
 var statsPopMode = 'pop';
 var statsAvgRaw = null, statsSdRaw = null;
 function updateStats() {
-  var vals = $('statsInput').value.split(/[\s,、，]+/).filter(function(x){ return x !== ''; }).map(function(x){ return parseFloat(x); }).filter(function(x){ return !isNaN(x); });
+  var vals = [], skipped = [];
+  $('statsInput').value.split(/[\s,、，]+/).forEach(function(x){
+    if (x === '') return;
+    var norm = x.replace(/[０-９．－＋]/g, function(c){ return '0123456789.-+'['０１２３４５６７８９．－＋'.indexOf(c)]; }).replace(/−/g, '-');
+    if (/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(norm)) { vals.push(parseFloat(norm)); }
+    else { skipped.push(x); }
+  });
+  var skipEl = $('statsSkipped');
+  if (skipped.length) {
+    var examples = skipped.slice(0, 3).map(function(x){ return '「' + (x.length > 20 ? x.slice(0, 20) + '…' : x) + '」'; }).join('');
+    skipEl.textContent = '数字として読めなかった部分が' + skipped.length + '件あります（' + examples + (skipped.length > 3 ? 'など' : '') + '）。その部分は数えていません。単位や文字を取り除いてください。';
+    skipEl.hidden = false;
+  } else { skipEl.textContent = ''; skipEl.hidden = true; }
   var ids = ['statsCount','statsSum','statsAvg','statsMax','statsMin','statsMedian','statsSd','statsVar','statsMode','statsRange'];
   if (vals.length === 0) {
     ids.forEach(function(id){ $(id).textContent = '—'; });

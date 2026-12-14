@@ -85,7 +85,25 @@ footer a{color:var(--ink-2)}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
 .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .over{color:var(--danger);font-weight:700}
-label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}[hidden]{display:none!important}.pt-main .sval{font-size:28px}/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}</style>
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}[hidden]{display:none!important}.pt-main .sval{font-size:28px}/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}
+      /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
+      .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .seg button { min-width: 0; }
+      .seg.wrap-fit { grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); grid-template-columns: none; justify-content: start; }
+      .chips .chip { flex: 1 1 90px; }
+      input[type="color"] { height: 48px; width: 100%; }
+      @media (max-width: 640px) {
+        .seg.wrap-fit button { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
+        table.data, table.datatbl { font-size: 12.5px; }
+        table.data th, table.data td, table.datatbl th, table.datatbl td { padding: 5px 4px; white-space: normal; }
+        table.data { table-layout: fixed; width: 100%; }
+        table.data td { overflow-wrap: anywhere; }
+      }
+
+      .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
+      input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
+      #devMode { grid-template-columns: repeat(3, 1fr); }
+    </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
 <script>
@@ -129,6 +147,8 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 <div class="stat"><span class="slabel">手取り率（年収に対する割合）</span><span class="sval" id="ptRate">-</span></div>
 </div>
 <p class="note">手取り（月平均）は年額を12で割った目安です。毎月の給与明細の手取りとは差が出ます。</p>
+<div class="btnrow"><button class="btn ghost sm" id="ptCopyBtn" type="button">結果をコピーする</button></div>
+<p class="note">コピーされる文には、年収や月給などの入力金額は含めません。条件と結果と、概算であることだけをコピーします。</p>
 <div class="statgrid">
 <div class="stat"><span class="slabel">社会保険料の合計</span><span class="sval" id="ptSocialTotal">-</span></div>
 <div class="stat"><span class="slabel">健康保険料</span><span class="sval" id="ptHealth">-</span></div>
@@ -193,7 +213,7 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 
   <section class="panel" aria-label="年収別の手取り早見表">
     <h2>年収別の手取り早見表（2026年分の目安）</h2>
-    <p class="note" id="ptTableNote">40〜64歳・扶養なし・賞与なしの場合の年間の目安です。上の計算と同じ条件で出しています。金額は万円単位（小数第1位まで）で、社会保険料・所得税・住民税・手取りを合わせると年収になります（丸めのため0.1万円ほどずれる場合があります）。手取り率は手取り÷年収です。表は横にスクロールできます。</p>
+    <p class="note" id="ptTableNote">40〜64歳・扶養なし・賞与なしの場合の年間の目安です。上の計算と同じ条件で出しています。金額は万円単位（小数第1位まで）で、社会保険料・所得税・住民税・手取りを合わせると年収になります（丸めのため0.1万円ほどずれる場合があります）。手取り率は手取り÷年収です。</p>
     <p class="note" style="margin-bottom:4px"><strong>年齢</strong></p>
     <div class="seg" id="ptTableAgeSeg" style="margin-bottom:8px">
     <button type="button" data-age="u40" aria-pressed="false">40歳未満（介護保険料なし）</button><button type="button" data-age="m40" class="active" aria-pressed="true">40〜64歳（介護保険料あり）</button>
@@ -202,7 +222,7 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
     <div class="seg" id="ptTableBonusSeg" style="margin-bottom:8px">
     <button type="button" data-bonus="none" class="active" aria-pressed="true">賞与なし</button><button type="button" data-bonus="four" aria-pressed="false">賞与あり（年4か月分）</button>
     </div>
-    <div class="tablescroll"><table class="data" style="min-width:640px">
+    <div class="tablescroll"><table class="data">
       <thead><tr><th>年収</th><th>社会保険料</th><th>所得税</th><th>住民税</th><th>手取り（年額）</th><th>手取り率</th><th id="ptTableMonthHead">手取り（月平均）</th></tr></thead>
       <tbody id="ptTableBody">
       <tr><td>300万円</td><td>約46.6万円</td><td>約2.6万円</td><td>約11.7万円</td><td>約239.1万円</td><td>79.7%</td><td>約19.9万円</td></tr>
@@ -287,6 +307,28 @@ function $(id) { return document.getElementById(id); }
     }
     
 function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+function copyText(text, btn) {
+  function flash(label, ms) {
+    if (!btn) return;
+    if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
+    btn.textContent = label;
+    btn._copyTimer = setTimeout(function(){ btn.textContent = btn._copyOrig; btn._copyTimer = null; }, ms);
+  }
+  function done() { flash('コピーしました ✓', 1500); }
+  function fail() { flash('コピーできませんでした', 2500); }
+  if (!text) { flash('コピーする内容がありません', 2500); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+    document.body.removeChild(ta);
+  }
+}
 function segWire(id, attr, cb) {
   var box = $(id);
   Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
@@ -363,7 +405,11 @@ function ptRun(){
   $('ptSupport').textContent = yen(Math.round(r.social.support));
   $('ptItax').textContent = yen(Math.round(r.itax));
   $('ptRtax').textContent = yen(Math.round(r.rtax));
+  var ageLabel = { u40: '40歳未満', m40: '40〜64歳', o65: '65歳以上' }[$('ptAge').value] || '';
+  ptCopyText = income > 0 ? '手取りの目安（概算）：年額 ' + yen(Math.round(r.take)) + '／月平均 ' + yen(Math.round(r.take / 12)) + '／手取り率 ' + (r.take / income * 100).toFixed(1) + '%（条件：' + ageLabel + '・扶養' + (parseInt($('ptDep').value, 10) || 0) + '人）。社会保険料と税金の概算のため、給与明細とは差が出ます。Kantan Lab 給与・税金計算' : '';
 }
+var ptCopyText = '';
+$('ptCopyBtn').addEventListener('click', function(){ copyText(ptCopyText, this); });
 ['ptIncome', 'ptAge', 'ptDep', 'ptMonthly', 'ptBonusMonths'].forEach(function(id){ $(id).addEventListener('input', ptRun); $(id).addEventListener('change', ptRun); });
 segWire('ptInputSeg', 'data-mode', function(v){ ptInputMode = v; $('ptMonthlyRow').hidden = v !== 'monthly'; $('ptMonthlyNote').hidden = v !== 'monthly'; $('ptConvertedLine').hidden = v !== 'monthly'; $('ptIncomeField').hidden = v === 'monthly'; ptRun(); });
 ptRun();
@@ -435,7 +481,7 @@ function ptTableRender(){
   $('ptTableMonthHead').textContent = ptTableBonus ? '毎月の給与の手取り目安' : '手取り（月平均）';
   var ageText = ptTableAge === 'm40' ? '40〜64歳（介護保険料あり）' : '40歳未満（介護保険料なし）';
   $('ptTableNote').textContent = ageText + '・扶養なし・' + (ptTableBonus ? '賞与あり（年4か月分）' : '賞与なし') +
-    'の場合の年間の目安です。上の計算と同じ条件で出しています。金額は万円単位（小数第1位まで）で、社会保険料・所得税・住民税・手取りを合わせると年収になります（丸めのため0.1万円ほどずれる場合があります）。手取り率は手取り÷年収です。表は横にスクロールできます。' +
+    'の場合の年間の目安です。上の計算と同じ条件で出しています。金額は万円単位（小数第1位まで）で、社会保険料・所得税・住民税・手取りを合わせると年収になります（丸めのため0.1万円ほどずれる場合があります）。手取り率は手取り÷年収です。' +
     (ptTableBonus ? '賞与ありは、年収のうち月給12か月分と賞与4か月分とみなした表示です。年額は賞与なしと同じ計算です（社会保険料は年収へ料率を掛ける近似のため、配分では年額は変わりません）。右端は年額の手取りを16で割った単純配分の目安で、住民税は賞与からは引かれないため、実際の毎月の給与の手取りはこの目安より少なく、賞与の手取りは多くなります。' : '');
 }
 function ptTableWire(id, attr, cb){

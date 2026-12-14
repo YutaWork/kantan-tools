@@ -365,6 +365,24 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
       main#panels { min-width: 0; }
       .panel { min-width: 0; }
       .tblwrap { max-width: 100%; }
+    
+      /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
+      .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .seg button { min-width: 0; }
+      .seg.wrap-fit { grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); grid-template-columns: none; justify-content: start; }
+      .chips .chip { flex: 1 1 90px; }
+      input[type="color"] { height: 48px; width: 100%; }
+      @media (max-width: 640px) {
+        .seg.wrap-fit button { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
+        table.data, table.datatbl { font-size: 12.5px; }
+        table.data th, table.data td, table.datatbl th, table.datatbl td { padding: 5px 4px; white-space: normal; }
+        table.data { table-layout: fixed; width: 100%; }
+        table.data td { overflow-wrap: anywhere; }
+      }
+
+      .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
+      input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
+      #devMode { grid-template-columns: repeat(3, 1fr); }
     </style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
@@ -481,7 +499,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <button class="navbtn" data-tool="markdown" data-cat="text" data-keys="Markdown マークダウン プレビュー 記法 README"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span><span class="nname">Markdownプレビュー</span><span class="ndesc">見出し・太字・リスト・リンク・引用・コードの表示を確認</span></span></button>
           <button class="navbtn" data-tool="encode" data-cat="text" data-keys="URL HTML Base64 エンコード デコード 変換 日本語"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span><span class="nname">エンコード・デコード</span><span class="ndesc">URL・HTML・Base64の変換と復元</span></span></button>
           <button class="navbtn" data-tool="imageconv" data-cat="gazou" data-keys="画像 圧縮 リサイズ 形式 変換 トリミング 切り抜き 写真 モザイク 証明写真 EXIF 記録情報 位置情報 連結 画像を軽くしたい 軽く"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg><span><span class="nname">画像加工</span><span class="ndesc">圧縮・大きさ・形式・切り抜き・モザイク・証明写真・連結</span></span></button>
-          <button class="navbtn" data-tool="qrcode" data-cat="gazou" data-keys="QRコード 作成 生成 無料 URL 文章 Wi-Fi wifi 名刺 チラシ ダウンロード PNG"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span><span class="nname">QRコード作成</span><span class="ndesc">URL・文章・Wi-FiをQRコードにして保存</span></span></button>
+          <button class="navbtn" data-tool="qrcode" data-cat="gazou" data-keys="QRコード 作成 生成 無料 URL 文章 Wi-Fi wifi 連絡先 メール 電話 名刺 チラシ ダウンロード PNG"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span><span class="nname">QRコード作成</span><span class="ndesc">URL・Wi-Fi・連絡先・メール・電話をQRコードに</span></span></button>
           <button class="navbtn" data-tool="colortools" data-cat="gazou" data-keys="色 カラー 色番号 配色 コントラスト 画像 色抽出 カラーピッカー HEX RGB HSL 16進数"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg><span><span class="nname">色ツール</span><span class="ndesc">色番号・配色・画像から色抽出</span></span></button>
           <button class="navbtn" data-tool="imgpdf" data-cat="gazou" data-keys="画像 PDF 作成 変換 写真 JPG 書類 レシート"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg><span><span class="nname">画像からPDF作成</span><span class="ndesc">画像をPDFにまとめる</span></span></button>
           <button class="navbtn" data-tool="cssgen" data-cat="gazou" data-keys="CSS グラデーション 影 デザイン linear-gradient text-shadow 背景 文字"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg><span><span class="nname">CSS生成</span><span class="ndesc">グラデーションと文字の影</span></span></button>
@@ -571,8 +589,16 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="result-big mono" id="pwOut">—</div>
               <div class="meter" aria-hidden="true"><div id="pwMeter"></div></div>
               <p class="note" style="margin-top:8px">強さの目安：<strong id="pwStrength">—</strong>（推定 <span class="mono" id="pwEntropy">0</span> ビット）</p>
-              <p class="note">ビット数は、パスワードの組み合わせの多さを示す理論上の目安です。実際の解読時間を保証するものではありません。</p>
+              <p class="note" id="pwStrengthAdvice"></p>
+              <p class="note">ビット数は、長さと使える文字の数から計算した、組み合わせの多さを示す理論上の目安です。言葉の評価はこの道具の区切り（45ビット未満＝弱い、45〜64ビット＝普通、65〜89ビット＝強い、90ビット以上＝非常に強い）によるもので、実際の解読時間を保証するものではありません。</p>
             </div>
+            <span class="flabel">用途から選ぶ</span>
+            <div class="chips" id="pwPresets">
+              <button class="chip" data-preset="normal" aria-pressed="false">通常（16文字・記号あり）</button>
+              <button class="chip" data-preset="wifi" aria-pressed="false">Wi-Fi（20文字・記号なし）</button>
+              <button class="chip" data-preset="pin" aria-pressed="false">数字のみ（8文字）</button>
+            </div>
+            <p class="note" id="pwPresetNote">用途を選ぶと、長さと文字の種類がその用途向けの設定に切り替わります。Wi-Fiは、テレビやゲーム機などで入力しやすいよう記号を外して20文字にします。数字のみは暗証番号のような用途向けですが、短い暗証番号は組み合わせが少なく弱いため（4桁なら1万通り）、生年月日など推測されやすい数字は避け、選べる場合は桁数を増やしてください。</p>
             <div class="field" style="margin-top:18px">
               <span class="flabel">長さ：<span class="mono" id="pwLenVal">16</span> 文字</span>
               <input type="range" id="pwLen" min="8" max="64" step="1" value="16" aria-label="パスワードの長さ" />
@@ -582,7 +608,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <button class="chip" data-kind="lower" aria-pressed="true">英小文字 abc</button>
               <button class="chip" data-kind="upper" aria-pressed="true">英大文字 ABC</button>
               <button class="chip" data-kind="digit" aria-pressed="true">数字 123</button>
-              <button class="chip" data-kind="symbol" aria-pressed="false">記号 !#$</button>
+              <button class="chip" data-kind="symbol" aria-pressed="true">記号 !#$</button>
             </div>
             <div class="chips">
               <button class="chip" id="pwNoSimilar" aria-pressed="false">似た文字を除外（0 O 1 l I など）</button>
@@ -600,6 +626,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             <h2>単位変換</h2>
             <p class="sub">インチ・フィート・ポンド・坪・畳・尺・升・貫などの尺貫法にも対応し、長さ・重さ・温度・面積・速さ・データ量・体積を相互に変換します。数値を入れるだけで即座に計算します。</p>
 <p class="note">例：1km＝1,000m、30℃＝86°F、1升＝約1.804リットル、1坪＝約3.306平方メートルに変換できます。</p>
+            <p class="note" style="margin:10px 0 0">よく使う換算：</p><div id="unitPresets" aria-label="よく使う換算" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px"><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="length" data-preset-from="inch" data-preset-to="cm">インチ → cm</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="weight" data-preset-from="lb" data-preset-to="kg">ポンド → kg</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="area" data-preset-from="tsubo" data-preset-to="m2">坪 → 平方メートル</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="temp" data-preset-from="f" data-preset-to="c">華氏 → 摂氏</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="volume" data-preset-from="go" data-preset-to="ml">合 → mL</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="length" data-preset-from="shaku" data-preset-to="cm">尺 → cm</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="area" data-preset-from="jo" data-preset-to="m2">畳 → 平方メートル</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="length" data-preset-from="mile" data-preset-to="km">マイル → km</button></div>
             <div class="seg grid7" id="unitCats" role="tablist" aria-label="単位の種類">
               <button data-cat="length" class="active">長さ</button>
               <button data-cat="weight">重さ</button>
@@ -608,6 +635,14 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <button data-cat="speed">速さ</button>
               <button data-cat="data">データ量</button>
               <button data-cat="volume">体積</button>
+            </div>
+            <div id="unitDataBaseWrap" hidden>
+              <p class="note" style="margin:0 0 6px">データ量の基準：</p>
+              <div class="seg grid2" id="unitDataBase" role="tablist" aria-label="データ量の基準" style="margin-bottom:8px">
+                <button type="button" data-base="1024" class="active">1024倍（1KB＝1,024バイト）</button>
+                <button type="button" data-base="1000">1000倍（1KB＝1,000バイト）</button>
+              </div>
+              <p class="note" style="margin:0 0 12px">1024倍はパソコンの表示で、1000倍は保存装置や通信の表記でよく使われます。用途に合わせて選んでください。</p>
             </div>
             <div class="field">
               <label for="unitVal">変換したい数値</label>
@@ -630,6 +665,8 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="result-label">変換結果</div>
               <div class="result-big mono" id="unitOut">—</div>
               <p class="note" id="unitFormula" style="margin-top:6px"></p>
+              <p class="note" id="unitRate" style="margin-top:2px"></p>
+              <p class="note" id="unitCook" style="margin-top:2px"></p>
             </div>
             <div class="btnrow"><button class="btn ghost" id="unitCopyBtn">結果をコピーする</button></div>
             <h3>この種類の主な単位</h3>
@@ -669,6 +706,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                 <div class="stat"><div class="slabel">消費税額</div><div class="svalue mono" id="taxOnly">—</div></div>
                 <div class="stat"><div class="slabel" id="taxSubLabel">税抜価格</div><div class="svalue mono" id="taxSub">—</div></div>
               </div>
+              <p class="note" id="taxFormula" aria-live="polite"></p>
               <p class="note"><strong>計算方法：</strong>税込価格 ＝ 税抜価格 ×（1 ＋ 税率）。税抜価格 ＝ 税込価格 ÷（1 ＋ 税率）です。</p>
               <p class="note">消費税額は円未満を切り捨てて計算しています。お店や事業者の端数処理によって1円前後異なる場合があります。</p>
             </div>
@@ -762,7 +800,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           </section>
 <section class="panel" data-panel="warikan" hidden aria-label="割り勘計算">
 <h2>割り勘計算</h2>
-<p class="sub">飲み会などの合計金額を人数で割り、1人あたりの金額を計算します。100円単位の切り上げと、集まる合計・余りも分かります。傾斜割り（比率で分ける）と、結果をLINEに貼れる案内文のコピーにも対応しています。10円単位の切り上げと1円単位（四捨五入）にも対応しています。会社補助の差し引き、一部の人を固定額にすること、途中参加の人を半額などにすることもできます。</p>
+<p class="sub">飲み会などの合計金額を人数で割り、1人あたりの金額を計算します。100円単位の切り上げと、集まる合計・余りも分かります。傾斜割り（比率で分ける）と、結果をLINEに貼れる案内文のコピーにも対応しています。10円単位の切り上げと1円単位（四捨五入）にも対応しています。会社補助の差し引き、一部の人を固定額にすること、途中参加の人を半額などにすることもできます。入力は外部へ送られず、計算は端末の中だけで行われます。</p>
             <p class="note">例：10,000円を3人で分ける場合、100円単位で切り上げると1人3,400円、集まる合計は10,200円になります。傾斜割りでは、20,000円を多めの人1人（1.5倍）と普通の人3人で分けると、多めの人6,700円・普通の人4,500円、集まる合計は20,200円になります。お酒を飲まない人がいるときは、傾斜割りで飲む人を多めに分けられます。18,000円を飲む人2人（2倍）と飲まない人2人で分けると、飲む人は6,000円、飲まない人は3,000円で、集まる合計は18,000円になります。10円単位の切り上げでは、10,000円を3人で分けると1人3,340円、集まる合計は10,020円、余りは20円になります。会社補助があるときは、30,000円から補助10,000円を差し引いた20,000円を5人で分けると1人4,000円です。一部を固定額にするときは、20,000円を4人で分け、うち1人を3,000円固定にすると、ほかの3人は1人5,700円で集まる合計は20,100円です。途中参加の人を半額にするときは、18,000円を4人で分け、うち1人を半額にすると、通常の人は5,200円、途中参加の人は2,600円で集まる合計は18,200円です。</p>
 <div id="splitBlock">
               <span class="flabel">分け方</span>
@@ -780,12 +818,24 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                     <label for="splitNormalCount">普通に払う人の人数</label>
                     <div class="withunit"><input type="number" id="splitNormalCount" value="3" min="0" step="1" inputmode="numeric" /><span class="unit">人</span></div>
                   </div>
+                  <div class="field">
+                    <label for="splitLowCount">少なめに払う人の人数</label>
+                    <div class="withunit"><input type="number" id="splitLowCount" value="0" min="0" step="1" inputmode="numeric" /><span class="unit">人</span></div>
+                  </div>
                 </div>
                 <span class="flabel">多めの人の倍率</span>
                 <div class="seg wrap-fit" id="splitRatio">
+                  <button data-ratio="1.2">1.2倍</button>
+                  <button data-ratio="1.3">1.3倍</button>
                   <button data-ratio="1.5" class="active">1.5倍</button>
                   <button data-ratio="2">2倍</button>
                   <button data-ratio="3">3倍</button>
+                </div>
+                <span class="flabel">少なめの人の倍率</span>
+                <div class="seg wrap-fit" id="splitLowRatio">
+                  <button data-lowratio="0.5">0.5倍</button>
+                  <button data-lowratio="0.7" class="active">0.7倍</button>
+                  <button data-lowratio="0.8">0.8倍</button>
                 </div>
               </div>
               <div class="row2">
@@ -799,9 +849,12 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                 </div>
               </div>
               <span class="flabel">1人あたりの端数処理</span>
-              <div class="seg wrap-fit" id="splitRound">
+              <div class="seg grid2 grid2-sm" id="splitRound">
                 <button data-round="ceil100" class="active">100円単位で切り上げ</button>
+                <button data-round="ceil500">500円単位で切り上げ</button>
+                <button data-round="ceil1000">1,000円単位で切り上げ</button>
                 <button data-round="ceil10">10円単位で切り上げ</button>
+                <button data-round="floor100">100円単位で切り捨て</button>
                 <button data-round="exact">1円単位（四捨五入）</button>
               </div>
               <details>
@@ -836,19 +889,21 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               </details>
               <div class="statgrid">
                 <div class="stat" id="splitHighStat" hidden><div class="slabel">多めの人 1人あたり</div><div class="svalue mono" id="splitPerHigh">—</div></div>
+                <div class="stat" id="splitLowStat" hidden><div class="slabel">少なめの人 1人あたり</div><div class="svalue mono" id="splitPerLow">—</div></div>
                 <div class="stat" id="splitFixedStat" hidden><div class="slabel">固定額の人 1人あたり</div><div class="svalue mono" id="splitPerFixed">—</div></div>
                 <div class="stat" id="splitLateStat" hidden><div class="slabel">途中参加の人 1人あたり</div><div class="svalue mono" id="splitPerLate">—</div></div>
                 <div class="stat"><div class="slabel" id="splitPerLabel">1人あたり</div><div class="svalue mono" id="splitPer">—</div></div>
                 <div class="stat"><div class="slabel">集まる合計</div><div class="svalue mono" id="splitCollected">—</div></div>
                 <div class="stat"><div class="slabel">集金額の余り</div><div class="svalue mono" id="splitDiff">—</div></div>
               </div>
-              <p class="note">切り上げ方式では、集まる合計が請求額を上回る分が「余り」になります。端数処理は、100円単位の切り上げ・10円単位の切り上げ・1円単位（四捨五入）の3つです。切り捨てや500円単位の切り上げは、今は選べません。</p>
+              <p class="note" id="splitShortNote" hidden></p>
+              <p class="note">切り上げ方式では、集まる合計が請求額を上回る分が「余り」になります。端数処理は、100円・500円・1,000円・10円単位の切り上げ、100円単位の切り捨て、1円単位（四捨五入）から選べます。切り捨てや四捨五入では集まる合計が請求額に届かないことがあり、その不足分は幹事が負担する前提で表示します。例：10,000円を3人で分けると、500円単位の切り上げでは1人3,500円（集まる合計10,500円）、100円単位の切り捨てでは1人3,300円（集まる合計9,900円、不足100円は幹事負担）になります。</p>
               <div class="btnrow">
                 <button class="btn ghost sm" id="splitCopyBtn" type="button">案内文をコピー</button>
               </div>
               <p class="note">案内文はLINEなどにそのまま貼れます。</p>
             </div>
-            <p class="note"><a href="tools/warikan/">割り勘計算だけのページ</a>もあります（使い方・よくある質問つき）。</p>
+            <p class="note"><a href="tools/warikan/">割り勘計算だけのページ</a>もあります（金額×人数の早見表、使い方・よくある質問つき）。</p>
             <h3>関連ツール</h3>
             <div class="rel">
               <a href="#pricetax">消費税・割引計算</a>
@@ -860,7 +915,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
           <!-- ローン計算 -->
           <section class="panel" data-panel="loan" hidden aria-label="ローン計算">
             <h2>ローン計算</h2>
-            <p class="sub">住宅ローンや車のローンの、元利均等返済と元金均等返済の毎月の返済額を試算します。マイカーローンや教育ローンの返済額の目安にも使えます。</p>
+            <p class="sub">住宅ローンや車のローンの、元利均等返済と元金均等返済の毎月の返済額を試算します。マイカーローンや教育ローンの返済額の目安にも使えます。借入額や年収などの入力は外部へ送られず、計算は端末の中だけで行われます。</p>
 <p class="note">例：3,000万円を金利1.5%・35年で借りると、毎月の返済は91,855円です。例：4,000万円を金利1.5%・35年で借りると、毎月の返済は122,474円です。</p>
             <div class="row3">
               <div class="field">
@@ -908,12 +963,24 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               </div>
               <p class="note" id="loanPrepayNote" hidden></p>
             </div>
+            <div id="loanBurdenBlock">
+              <p class="note"><strong>返済負担率（任意）：</strong>年収を入れると、年間の返済額が年収の何%かを表示します。入力は外部へ送られず、計算は端末の中だけで行われます。</p>
+              <div class="row2">
+                <div class="field">
+                  <label for="loanIncome">年収（任意）</label>
+                  <div class="withunit"><input type="text" id="loanIncome" inputmode="numeric" placeholder="例：500" /><span class="unit">万円</span></div>
+                </div>
+              </div>
+            </div>
             <div class="statgrid">
               <div class="stat"><div class="slabel" id="loanMonthlyLabel">毎月の返済額</div><div class="svalue mono" id="loanMonthly">—</div></div>
               <div class="stat"><div class="slabel">総返済額</div><div class="svalue mono" id="loanTotal">—</div></div>
               <div class="stat"><div class="slabel">利息の合計</div><div class="svalue mono" id="loanInterest">—</div></div>
               <div class="stat"><div class="slabel" id="loanCountLabel">返済回数</div><div class="svalue mono" id="loanCount">—</div></div>
             </div>
+            <p class="note" id="loanBurdenNote" hidden aria-live="polite"></p>
+            <div class="btnrow"><button class="btn ghost sm" id="loanCopyBtn" type="button">結果をコピーする</button></div>
+            <p class="note">コピーされる文には、借入額や年収は含めません。金利・返済期間・返済方式の条件と、返済額・総返済額・利息の合計、概算であることだけをコピーします。</p>
             <h3>年ごとの残高の推移</h3>
             <div class="tablescroll">
               <table class="data" id="loanTable" aria-label="年ごとの返済推移">
@@ -947,13 +1014,13 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <h2>積立シミュレーション</h2>
               <button class="btn plain sm" id="savClear" type="button">入力をクリア</button>
             </div>
-            <p class="sub">毎月積み立てた場合に、元本と運用益がどう伸びるかを試算します。目標額から毎月いくら積み立てればいいか、目標額に届くまでの期間、必要な利回りも出せます。最初に入れる金額も入れられ、つみたてNISAの試算にも使えます。老後資金・教育資金・住宅頭金など、目的に合わせた試算にも使えます。</p>
+            <p class="sub">毎月積み立てた場合に、元本と運用益がどう伸びるかを試算します。目標額から毎月いくら積み立てればいいか、目標額に届くまでの期間、必要な利回りも出せます。最初に入れる金額も入れられ、つみたてNISAの試算にも使えます。老後資金・教育資金・住宅頭金など、目的に合わせた試算にも使えます。積立額や目標額などの入力は外部へ送られず、計算は端末の中だけで行われます。</p>
 <p class="note">例：毎月3万円を年利5%で20年積み立てると、元本720万円に対して合計は約1,233万円になります。例：1,000万円を年利5%で20年かけてためるには、毎月24,400円の積み立てが必要です。例：老後資金2,000万円を年利5%で20年かけてためるには、毎月48,700円の積み立てが必要です。例：毎月3万円を年利5%で積み立てると1,000万円に届くまで17年6か月、毎月3万円を20年で1,000万円にするには年3.14%の利回りが必要です（将来の成果を約束するものではありません）。</p>
-            <div class="seg" id="savMode">
-              <button data-mode="fwd" class="active">順算：毎月の積立額から最終金額</button>
-              <button data-mode="rev">逆算：目標額から毎月の積立額</button>
-              <button data-mode="period">逆算：目標額に届くまでの期間</button>
-              <button data-mode="yield">逆算：目標額に必要な利回り</button>
+            <div class="seg grid2 grid2-sm" id="savMode">
+              <button data-mode="fwd" class="active">順算：積立から最終金額</button>
+              <button data-mode="rev">逆算：目標から積立額</button>
+              <button data-mode="period">逆算：目標までの期間</button>
+              <button data-mode="yield">逆算：必要な利回り</button>
             </div>
             <div class="row3">
               <div class="field" id="savMonthlyBlock">
@@ -982,6 +1049,15 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="stat"><div class="slabel">積み立てた元本</div><div class="svalue mono" id="savPrincipal">—</div></div>
               <div class="stat"><div class="slabel">運用益</div><div class="svalue mono" id="savGain">—</div></div>
             </div>
+            <div id="savRateCompare" hidden>
+              <p class="note" style="margin-bottom:6px"><strong>利回りによる違い（同じ積立額・期間・最初に入れる金額で比べた場合）：</strong></p>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">年3%なら最終金額</div><div class="svalue mono" id="savCmp3">—</div></div>
+                <div class="stat"><div class="slabel">年5%なら最終金額</div><div class="svalue mono" id="savCmp5">—</div></div>
+                <div class="stat"><div class="slabel">年7%なら最終金額</div><div class="svalue mono" id="savCmp7">—</div></div>
+              </div>
+              <p class="note">利回りが高いほど最終金額は大きくなりますが、将来その利回りが得られることを約束するものではありません。実際の利回りは年によって変わり、元本を下回ることもあります。幅を見るための試算としてお使いください。</p>
+            </div>
             <div class="statgrid" id="savRevStats" hidden>
               <div class="stat"><div class="slabel">必要な毎月の積立額</div><div class="svalue mono" id="savMonthlyNeed">—</div></div>
               <div class="stat"><div class="slabel">積み立てた元本</div><div class="svalue mono" id="savRevPrincipal">—</div></div>
@@ -1001,6 +1077,8 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="stat"><div class="slabel">最終金額</div><div class="svalue mono" id="savYieldFinal">—</div></div>
             </div>
             <p class="note" id="savRevNote" hidden></p>
+            <div class="btnrow"><button class="btn ghost sm" id="savCopyBtn" type="button">結果をコピーする</button></div>
+            <p class="note">コピーされる文には、積立の条件と、元本・運用益・最終金額、一定の利回りが続く前提の概算で将来の成果を約束しないことだけが入ります。</p>
             <div class="btnrow" id="savToRevRow">
               <button class="btn ghost" id="savToRev" type="button">この最終金額を目標額にする</button>
             </div>
@@ -1234,6 +1312,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                 <div class="stat"><div class="slabel">増えた後の価格</div><div class="svalue mono" id="pctUpResult">—</div></div>
                 <div class="stat"><div class="slabel">増えた額</div><div class="svalue mono" id="pctUpAmt">—</div></div>
               </div>
+<p class="note" id="pctUpFormula" aria-live="polite"></p>
             </div>
 
             <div id="pctRatioBlock" hidden>
@@ -1250,6 +1329,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="statgrid">
                 <div class="stat"><div class="slabel">A は B の</div><div class="svalue mono" id="pctRatioOut">—</div></div>
               </div>
+<p class="note" id="pctRatioFormula" aria-live="polite"></p>
             </div>
 
             
@@ -1269,6 +1349,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
                 <div class="stat"><div class="slabel">増減率</div><div class="svalue mono" id="pctChgRate">—</div></div>
                 <div class="stat"><div class="slabel">増減の差</div><div class="svalue mono" id="pctChgDiff">—</div></div>
               </div>
+<p class="note" id="pctChgFormula" aria-live="polite"></p>
             </div>
 
             <div id="pctOfBlock" hidden>
@@ -1285,6 +1366,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="statgrid">
                 <div class="stat"><div class="slabel">その△％は</div><div class="svalue mono" id="pctOfOut">—</div></div>
               </div>
+<p class="note" id="pctOfFormula" aria-live="polite"></p>
             </div>
 
             <div id="pctBaseBlock" hidden>
@@ -1301,6 +1383,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
               <div class="statgrid">
                 <div class="stat"><div class="slabel">もとの数</div><div class="svalue mono" id="pctBaseOut">—</div></div>
               </div>
+<p class="note" id="pctBaseFormula" aria-live="polite"></p>
             </div>
             <p class="note">計算方法：増えた後の価格は「元の価格 ×（1 ＋ 増加率 ÷ 100）」です。増加率は％の数字で入れます（10%なら10）。割合（％）は「比べる量 ÷ 基準の量 × 100」です。増減率は「（変更後 − 変更前）÷ 変更前 × 100」で、増えた場合は＋、減った場合は−で表示します。「○○の△％」は「元の数 × 割合 ÷ 100」です。「もとの数」は「あたる量 ÷（割合 ÷ 100）」です。</p>
 </section>
@@ -1419,6 +1502,8 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             </div>
             <p class="note" id="ageDetail"></p>
             <p class="note" id="ageJudge"></p>
+            <div class="btnrow"><button class="btn ghost sm" id="ageCopyBtn" type="button">結果をコピーする</button></div>
+            <p class="note">コピーされる文には、生年月日は含めません。基準日と、満年齢・数え年・生まれてからの日数・次の誕生日までの日数・干支・学年、厄年や長寿の祝いの判定だけをコピーします。</p>
           
 <p class="note">計算方法：誕生日を迎えた回数（満年齢）で計算しています。次の誕生日までの日数もあわせて表示します。数え年は、生まれた年を1歳とし、元日を迎えるごとに1歳加える数え方です（基準日の西暦 − 生まれた年の西暦 ＋ 1）。厄年と長寿の祝いは数え年で見ます。</p>
 <p class="note"><a href="tools/age/">年齢計算だけのページ</a>もあります（2027年の年齢早見表・学年早見表、干支と厄年・長寿の祝い、使い方・よくある質問つき）。</p>
@@ -1525,7 +1610,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
             </div>
             <p class="note"><strong>ご注意：</strong>単純な掛け算・割り算による概算です。残業代、ボーナス、税金、社会保険料などは含みません。</p>
           
-<p class="note">計算方法：時給から年収は「時給 × 1日の勤務時間 × 年間の勤務日数」、年収から時給はその逆の割り算です。月収は年収 ÷ 12 の目安で、賞与は分けずに計算しています。</p>
+<p class="note">計算方法：「時給から」は、日給＝時給 × 1日の労働時間、月収＝日給 × 月の労働日数、年収＝月収 × 12か月です。「月給から」は、時給＝月給 ÷（月の労働日数 × 1日の労働時間）、年収＝月給 × 12か月です。賞与は含みません。</p>
 <p class="note"><a href="tools/salary/">年収・時給換算だけのページ</a>もあります（時給別の早見表、使い方・よくある質問つき）。</p>
             <h3>関連ツール</h3>
             <div class="rel">
@@ -1690,10 +1775,11 @@ Dさん</textarea>
               <div class="stat"><div class="slabel">最頻値</div><div class="svalue mono" id="statsMode">—</div></div>
               <div class="stat"><div class="slabel">範囲</div><div class="svalue mono" id="statsRange">—</div></div>
             </div>
+            <p class="note" id="statsSkipped" hidden></p>
             <p class="note">例：80、90、75、100、85 の場合、平均86・標準偏差8.6・分散74・範囲25で、最頻値はありません。</p>
             <div class="btnrow"><button class="btn" id="statsToSt">この平均と標準偏差を偏差値へ送る</button></div>
             <p class="note">標準偏差が0のときは偏差値は出ません。</p>
-            <p class="note">小数やマイナスの数も使えます。数字でない行は数えません。</p>
+            <p class="note">小数やマイナスの数、全角の数字（８０など）も使えます。数字として読めなかった部分は数えず、結果のそばに知らせます。</p>
           
 <p class="note">計算方法：平均は「合計 ÷ 個数」、中央値は数を並べ替えた真ん中の値です。分散は「偏差（各値 − 平均）の2乗の平均」、標準偏差は分散の平方根です。範囲は「最大 − 最小」、最頻値は「いちばん多く出る値」です。母集団は n で割り、標本は n−1 で割ります（表計算ソフトでは母集団が STDEV.P、標本が STDEV.S と同じ式です）。</p>
 <h3 style="margin-top:22px">偏差値</h3> <p class="note">例：平均60点・標準偏差10・得点80点の場合、偏差値は70です。</p>
@@ -1815,7 +1901,7 @@ address:
 <section class="panel" data-panel="imageconv" hidden aria-label="画像加工">
 <h2>画像加工</h2>
 <p class="desc">写真の大きさや容量、形式（JPEG・PNG・WebP）の変換と、必要な部分の切り抜きができます。モザイク、証明写真（35×45ミリ）の作成、記録情報（撮影場所など）の確認、複数の画像の連結もできます。画像は外部に送られません。</p>
-<div class="field"><label>画像を選ぶ</label><input type="file" id="icFile" accept="image/*"></div><p class="note" id="icSize"></p><div class="seg grid2" id="icMode"><button data-mode="conv" class="active">変換（大きさ・形式・圧縮）</button><button data-mode="crop">切り抜き</button><button data-mode="mosaic">モザイク</button><button data-mode="photo">証明写真</button><button data-mode="exif">記録情報</button><button data-mode="join">連結</button></div><div id="icOptConv"><div class="row"><div class="field"><label>最大の幅（ピクセル、空欄は原寸）</label><input type="number" id="icWidth" placeholder="例：1200"></div><div class="field"><label>画質（JPEG・WebPのみ、10〜100）</label><input type="number" id="icQuality" value="85" min="10" max="100"></div></div><div class="seg grid3" id="icFmt"><button data-mode="jpeg" class="active">JPEG</button><button data-mode="png">PNG</button><button data-mode="webp">WebP</button></div></div><div id="icOptCrop" hidden><div class="row"><div class="field"><label>左からの位置</label><input type="number" id="crX" value="0"></div><div class="field"><label>上からの位置</label><input type="number" id="crY" value="0"></div></div><div class="row"><div class="field"><label>幅</label><input type="number" id="crW" value="300"></div><div class="field"><label>高さ</label><input type="number" id="crH" value="300"></div></div></div><div id="icOptMosaic" hidden><div class="row"><div class="field"><label>モザイクの粗さ（ピクセル）</label><input type="number" id="mzBlock" value="14" min="2" max="100"></div><div class="field"><label>範囲（空欄なら全体）左・上・幅・高さ</label><div style="display:flex;gap:6px"><input type="number" id="mzX" placeholder="左"><input type="number" id="mzY" placeholder="上"><input type="number" id="mzW" placeholder="幅"><input type="number" id="mzH" placeholder="高さ"></div></div></div><p class="note">顔や車のナンバーなど、見せたくない部分にモザイクをかけます。</p></div>
+<div class="field"><label>画像を選ぶ</label><input type="file" id="icFile" accept="image/*"></div><p class="note" id="icSize"></p><div class="seg grid2" id="icMode"><button data-mode="conv" class="active">変換・圧縮</button><button data-mode="crop">切り抜き</button><button data-mode="mosaic">モザイク</button><button data-mode="photo">証明写真</button><button data-mode="exif">記録情報</button><button data-mode="join">連結</button></div><div id="icOptConv"><div class="row"><div class="field"><label>最大の幅（ピクセル、空欄は原寸）</label><input type="number" id="icWidth" placeholder="例：1200"></div><div class="field"><label>画質（JPEG・WebPのみ、10〜100）</label><input type="number" id="icQuality" value="85" min="10" max="100"></div></div><div class="seg grid3" id="icFmt"><button data-mode="jpeg" class="active">JPEG</button><button data-mode="png">PNG</button><button data-mode="webp">WebP</button></div></div><div id="icOptCrop" hidden><div class="row"><div class="field"><label>左からの位置</label><input type="number" id="crX" value="0"></div><div class="field"><label>上からの位置</label><input type="number" id="crY" value="0"></div></div><div class="row"><div class="field"><label>幅</label><input type="number" id="crW" value="300"></div><div class="field"><label>高さ</label><input type="number" id="crH" value="300"></div></div></div><div id="icOptMosaic" hidden><div class="row"><div class="field"><label>モザイクの粗さ（ピクセル）</label><input type="number" id="mzBlock" value="14" min="2" max="100"></div><div class="field"><label>範囲（空欄なら全体）左・上・幅・高さ</label><div style="display:flex;gap:6px"><input type="number" id="mzX" placeholder="左"><input type="number" id="mzY" placeholder="上"><input type="number" id="mzW" placeholder="幅"><input type="number" id="mzH" placeholder="高さ"></div></div></div><p class="note">顔や車のナンバーなど、見せたくない部分にモザイクをかけます。</p></div>
 <div id="icOptPhoto" hidden><p class="note">証明写真の大きさ（35×45ミリ、413×531ピクセル）に、中央で切り抜いて保存します。顔が中央に来る写真を使ってください。</p></div>
 <div id="icOptExif" hidden><div id="exOut"><p class="note">画像を選ぶと、記録されている情報を表示します。</p></div><p class="note">写真には、撮影した日時や場所（位置情報）が記録されていることがあります。変換（大きさ・形式・圧縮）で保存し直すと、これらの記録は消えます。</p></div>
 <div id="icOptJoin" hidden><div class="field"><label>連結する画像（複数選択できます）</label><input type="file" id="jnFile" accept="image/*" multiple></div><div class="seg" id="jnDir"><button data-mode="h" class="active">横に並べる</button><button data-mode="v">縦に並べる</button></div><div class="btnrow"><button class="btn" id="jnRun">連結する</button></div><p class="note" id="jnNote"></p><div id="jnPreview"></div><div class="btnrow" id="jnDlRow"></div></div>
@@ -2000,6 +2086,8 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
 <div class="stat"><span class="slabel">手取り率（年収に対する割合）</span><span class="sval" id="ptRate">-</span></div>
 </div>
 <p class="note">手取り（月平均）は年額を12で割った目安です。毎月の給与明細の手取りとは差が出ます。</p>
+<div class="btnrow"><button class="btn ghost sm" id="ptCopyBtn" type="button">結果をコピーする</button></div>
+<p class="note">コピーされる文には、年収や月給などの入力金額は含めません。条件と結果と、概算であることだけをコピーします。</p>
 <div class="statgrid">
 <div class="stat"><span class="slabel">社会保険料の合計</span><span class="sval" id="ptSocialTotal">-</span></div>
 <div class="stat"><span class="slabel">健康保険料</span><span class="sval" id="ptHealth">-</span></div>
@@ -2103,21 +2191,45 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
 
 <section class="panel" data-panel="qrcode" hidden aria-label="QRコード作成">
 <h2>QRコード作成</h2>
-<p class="desc">URLや文章、Wi-Fiの接続情報をQRコードにします。入力した内容は外部に送られず、お使いの端末の中だけで作られます。登録なし・無料で、作ったQRコードに期限はありません。</p>
+<p class="desc">URLや文章、Wi-Fiの接続情報、連絡先、メール、電話番号をQRコードにします。入力した内容は外部に送られず、お使いの端末の中だけで作られます。登録なし・無料で、作ったQRコードに期限はありません。</p>
 <p class="note">例：「https://kantanlab.com/」と入れると、その住所を開くQRコードができます。チラシや名刺に載せる前に、スマホのカメラで読み取って確かめてください。</p>
-<div class="seg" id="qrKind"><button data-mode="text" class="active">URL・文章</button><button data-mode="wifi">Wi-Fi</button></div>
+<div class="seg grid32" id="qrKind"><button data-mode="text" class="active">URL・文章</button><button data-mode="wifi">Wi-Fi</button><button data-mode="contact">連絡先</button><button data-mode="mail">メール</button><button data-mode="tel">電話</button></div>
 <div class="field" id="qrTextField"><label for="qrText">URLや文章</label><textarea class="ta" id="qrText" rows="3" placeholder="例：https://example.com/">https://kantanlab.com/</textarea></div>
 <div id="qrWifiFields" hidden>
 <div class="field"><label for="qrSsid">ネットワーク名（SSID）</label><input type="text" id="qrSsid" placeholder="例：MyHomeWiFi" autocomplete="off"></div>
 <div class="field"><label for="qrWifiPass">パスワード</label><input type="text" id="qrWifiPass" placeholder="Wi-Fiのパスワード" autocomplete="off"></div>
 <div class="field"><label for="qrWifiSec">暗号化の種類</label><select id="qrWifiSec"><option value="WPA" selected>WPA／WPA2／WPA3</option><option value="WEP">WEP</option><option value="nopass">パスワードなし</option></select></div>
 </div>
+<div id="qrContactFields" hidden>
+<div class="field"><label for="qrContactName">名前</label><input type="text" id="qrContactName" placeholder="例：山田 太郎" autocomplete="off"></div>
+<div class="field"><label for="qrContactOrg">会社・団体名（任意）</label><input type="text" id="qrContactOrg" placeholder="例：○○株式会社" autocomplete="off"></div>
+<div class="field"><label for="qrContactTel">電話番号（任意）</label><input type="text" inputmode="tel" id="qrContactTel" placeholder="例：090-1234-5678" autocomplete="off"></div>
+<div class="field"><label for="qrContactMail">メールアドレス（任意）</label><input type="text" inputmode="email" id="qrContactMail" placeholder="例：info@example.com" autocomplete="off"></div>
+<div class="field"><label for="qrContactUrl">ホームページの住所（任意）</label><input type="text" id="qrContactUrl" placeholder="例：https://example.com/" autocomplete="off"></div>
+<p class="note">読み取ると連絡先の登録画面が開きます。入れる項目が多いほど模様が細かくなるため、名刺などでは名前と電話番号・メールアドレスだけにするのがおすすめです。</p>
+</div>
+<div id="qrMailFields" hidden>
+<div class="field"><label for="qrMailAddr">メールアドレス</label><input type="text" inputmode="email" id="qrMailAddr" placeholder="例：info@example.com" autocomplete="off"></div>
+<div class="field"><label for="qrMailSubject">件名（任意）</label><input type="text" id="qrMailSubject" placeholder="例：お問い合わせ" autocomplete="off"></div>
+<div class="field"><label for="qrMailBody">本文（任意）</label><textarea class="ta" id="qrMailBody" rows="2" placeholder="例：お名前とご用件をお書きください"></textarea></div>
+<p class="note">読み取ると、宛先と件名・本文が入ったメール作成画面が開きます。</p>
+</div>
+<div id="qrTelFields" hidden>
+<div class="field"><label for="qrTelNumber">電話番号</label><input type="text" inputmode="tel" id="qrTelNumber" placeholder="例：090-1234-5678" autocomplete="off"></div>
+<p class="note">読み取ると電話をかける画面が開きます。ハイフンはあってもなくても大丈夫です。</p>
+</div>
 <div style="text-align:center;margin:16px 0"><canvas id="qrCanvas" width="280" height="280" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff" aria-label="作られたQRコード"></canvas></div>
+<div class="btnrow"><button class="btn ghost" id="qrVerify">作ったQRコードを読み取って確かめる</button></div>
+<p class="note" id="qrVerifyNote" aria-live="polite"></p>
+<div class="field"><label for="qrEc">汚れ・欠けへの強さ（誤り訂正）</label><select id="qrEc"><option value="L">弱い（約7%までの欠け・長く入れられます）</option><option value="M" selected>標準（約15%までの欠け・おすすめ）</option><option value="Q">強い（約25%までの欠け）</option><option value="H">とても強い（約30%までの欠け・入れられる長さは短くなります）</option></select></div>
+<p class="note" id="qrEcNote"></p>
+<div class="row"><div class="field"><label for="qrFg">模様の色</label><input type="color" id="qrFg" value="#000000"></div><div class="field"><label for="qrBg">背景の色</label><input type="color" id="qrBg" value="#ffffff"></div></div>
+<p class="note" id="qrColorNote" aria-live="polite"></p>
 <div class="field"><label for="qrSize">保存する画像の大きさ</label><select id="qrSize"><option value="256">小さい（約256ピクセル）</option><option value="512" selected>標準（約512ピクセル）</option><option value="1024">大きい（約1024ピクセル）</option></select></div>
 <div class="btnrow"><button class="btn" id="qrDownload">PNG画像をダウンロード</button><button class="btn ghost" id="qrDownloadSvg">SVG画像をダウンロード</button></div>
 <p class="note">保存形式の選び方：画面で見せる・SNSや文書に貼るならPNG画像、大きく印刷する・印刷会社へ渡すなら、拡大してもぼやけないSVG画像が向いています。PNG画像の大きさは上の欄で選べます（名刺やチラシなど手元で読む印刷は「大きい」が目安です）。</p>
 <p class="note" id="qrNote"></p>
-<p class="note">入れられる長さは半角で213文字までです（日本語は1文字で3つ分として数えるため、約71文字まで）。長すぎる場合は、短いURLに直してから作ってください。QRコードは株式会社デンソーウェーブの登録商標です。</p>
+<p class="note">入れられる長さは強さで変わります（標準では半角213文字まで、日本語は1文字で3つ分として数えるため約71文字まで。弱いと長く、強いと短くなります）。長すぎる場合は、短いURLに直してから作ってください。QRコードは株式会社デンソーウェーブの登録商標です。</p>
 <p class="note"><a href="tools/qrcode/">QRコード作成だけのページ</a>もあります（使い方・よくある質問つき）。</p>
 <h3>関連ツール</h3>
 <div class="rel">
@@ -2680,7 +2792,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       symbol: '!#$%&*+-=?@^_~'
     };
     var SIMILAR = /[0O1lI|`'"]/g;
-    var pwKindsState = { lower: true, upper: true, digit: true, symbol: false };
+    var pwKindsState = { lower: true, upper: true, digit: true, symbol: true };
     var pwNoSimilar = false;
     function randBelow(n) {
       var arr = new Uint32Array(1);
@@ -2690,7 +2802,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     }
     function genPassword() {
       var kinds = Object.keys(pwKindsState).filter(function(k){ return pwKindsState[k]; });
-      if (kinds.length === 0) { $('pwOut').textContent = '文字の種類を1つ以上選んでください'; return; }
+      if (kinds.length === 0) { $('pwOut').textContent = '文字の種類を1つ以上選んでください'; $('pwStrength').textContent = '—'; $('pwEntropy').textContent = '0'; $('pwStrengthAdvice').textContent = ''; var m0 = $('pwMeter'); m0.style.width = '0%'; m0.className = ''; return; }
       var sets = kinds.map(function(k){
         var s = PW_SETS[k];
         if (pwNoSimilar) s = s.replace(SIMILAR, '');
@@ -2711,12 +2823,13 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       $('pwEntropy').textContent = num(entropy);
       var meter = $('pwMeter');
       meter.style.width = Math.min(100, entropy / 1.2) + '%';
-      var label, cls;
-      if (entropy < 45) { label = '弱い'; cls = 'weak'; }
-      else if (entropy < 65) { label = '普通'; cls = 'mid'; }
-      else if (entropy < 90) { label = '強い'; cls = ''; }
-      else { label = '非常に強い'; cls = ''; }
+      var label, cls, advice;
+      if (entropy < 45) { label = '弱い'; cls = 'weak'; advice = 'このままでは推測されやすい目安です。長さを増やすか、使う文字の種類を増やしてください。'; }
+      else if (entropy < 65) { label = '普通'; cls = 'mid'; advice = '大切なアカウントでは、長さを増やして「強い」以上にすることをおすすめします。'; }
+      else if (entropy < 90) { label = '強い'; cls = ''; advice = '組み合わせの多さは十分な目安です。サービスごとに違うパスワードを使ってください。'; }
+      else { label = '非常に強い'; cls = ''; advice = '組み合わせの多さは十分な目安です。サービスごとに違うパスワードを使ってください。'; }
       $('pwStrength').textContent = label;
+      $('pwStrengthAdvice').textContent = advice;
       meter.className = cls;
     }
     Array.prototype.forEach.call(document.querySelectorAll('#pwKinds .chip'), function(chip){
@@ -2731,6 +2844,24 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       pwNoSimilar = !pwNoSimilar;
       this.setAttribute('aria-pressed', String(pwNoSimilar));
       genPassword();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#pwPresets .chip'), function(chip){
+      chip.addEventListener('click', function(){
+        var p = chip.getAttribute('data-preset');
+        var conf = { normal: [16, { lower: true, upper: true, digit: true, symbol: true }],
+                     wifi: [20, { lower: true, upper: true, digit: true, symbol: false }],
+                     pin: [8, { lower: false, upper: false, digit: true, symbol: false }] }[p];
+        if (!conf) return;
+        $('pwLen').value = conf[0]; $('pwLenVal').textContent = conf[0];
+        Object.keys(conf[1]).forEach(function(k){ pwKindsState[k] = conf[1][k]; });
+        Array.prototype.forEach.call(document.querySelectorAll('#pwKinds .chip'), function(c){
+          c.setAttribute('aria-pressed', String(pwKindsState[c.getAttribute('data-kind')]));
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('#pwPresets .chip'), function(c){
+          c.setAttribute('aria-pressed', String(c === chip));
+        });
+        genPassword();
+      });
     });
     $('pwLen').addEventListener('input', function(){ $('pwLenVal').textContent = this.value; genPassword(); });
     $('pwGen').addEventListener('click', genPassword);
@@ -2772,6 +2903,12 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         go: ['合', 0.18039], sho: ['升', 1.8039] } }
     };
     var unitCat = 'length';
+    var unitDataBase = 1024;
+    function unitFactor(key) {
+      if (unitCat !== 'data') return UNITS[unitCat].units[key][1];
+      var exp = { kb: 1, mb: 2, gb: 3, tb: 4 }[key];
+      return exp ? Math.pow(unitDataBase, exp) : UNITS.data.units[key][1];
+    }
     function fmtNum(x) {
       if (!isFinite(x)) return '—';
       if (x === 0) return '0';
@@ -2787,6 +2924,33 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       var c;
       if (from === 'c') c = v; else if (from === 'f') c = (v - 32) * 5 / 9; else c = v - 273.15;
       if (to === 'c') return c; if (to === 'f') return c * 9 / 5 + 32; return c + 273.15;
+    }
+    function fmtRate(x) {
+      if (!isFinite(x)) return '—';
+      var s = x.toPrecision(10);
+      if (s.indexOf('e') !== -1) return String(Number(s));
+      s = s.replace(/\.?0+$/, '');
+      var parts = s.split('.');
+      parts[0] = Number(parts[0]).toLocaleString('ja-JP');
+      return parts.join('.');
+    }
+    function tempFormula(v, from, to, res) {
+      var a = fmtNum(v), b = fmtNum(res);
+      if (from === to) return '同じ単位のため、そのまま ' + b;
+      if (from === 'c' && to === 'f') return '式：' + a + ' × 9 ÷ 5 ＋ 32 ＝ ' + b;
+      if (from === 'f' && to === 'c') return '式：（' + a + ' − 32）× 5 ÷ 9 ＝ ' + b;
+      if (from === 'c' && to === 'k') return '式：' + a + ' ＋ 273.15 ＝ ' + b;
+      if (from === 'k' && to === 'c') return '式：' + a + ' − 273.15 ＝ ' + b;
+      if (from === 'f' && to === 'k') return '式：（' + a + ' − 32）× 5 ÷ 9 ＋ 273.15 ＝ ' + b;
+      return '式：（' + a + ' − 273.15）× 9 ÷ 5 ＋ 32 ＝ ' + b;
+    }
+    function cookNote(v, from, to, res) {
+      var cook = { cup: 1, tbsp: 1, tsp: 1 };
+      if (unitCat !== 'volume' || (!cook[from] && !cook[to])) return '';
+      var ml = (cook[from] ? v * UNITS.volume.units[from][1] : res * UNITS.volume.units[to][1]) * 1000;
+      var r1 = function(x){ return fmtNum(Math.round(x * 10) / 10); };
+      var r2 = function(x){ return fmtNum(Math.round(x * 100) / 100); };
+      return '日本の計量では約 ' + r1(ml) + ' mL ＝ カップ約 ' + r2(ml / 200) + ' 杯（1杯200mL）・大さじ約 ' + r2(ml / 15) + ' 杯（1杯15mL）・小さじ約 ' + r2(ml / 5) + ' 杯（1杯5mL）。米国のカップ・大さじ・小さじは日本の計量と量が違います';
     }
     function fillUnitSelects() {
       var def = UNITS[unitCat];
@@ -2810,12 +2974,19 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       var def = UNITS[unitCat];
       var v = parseFloat($('unitVal').value);
       var from = $('unitFrom').value, to = $('unitTo').value;
-      if (isNaN(v)) { $('unitOut').textContent = '—'; $('unitFormula').textContent = ''; buildUnitTable(NaN); return; }
+      if (isNaN(v)) { $('unitOut').textContent = '—'; $('unitFormula').textContent = ''; $('unitRate').textContent = ''; $('unitCook').textContent = ''; $('unitCopyBtn').disabled = true; buildUnitTable(NaN); return; }
+      $('unitCopyBtn').disabled = false;
       var res;
       if (unitCat === 'temp') res = tempConvert(v, from, to);
-      else res = v * def.units[from][1] / def.units[to][1];
+      else res = v * unitFactor(from) / unitFactor(to);
       $('unitOut').textContent = fmtNum(res);
       $('unitFormula').textContent = fmtNum(v) + ' ' + def.units[from][0] + ' ＝ ' + fmtNum(res) + ' ' + def.units[to][0];
+      if (unitCat === 'temp') $('unitRate').textContent = tempFormula(v, from, to, res);
+      else {
+        var rate = unitFactor(from) / unitFactor(to);
+        $('unitRate').textContent = '1 ' + def.units[from][0] + ' ＝ ' + fmtRate(rate) + ' ' + def.units[to][0] + ' ／ 式：' + fmtNum(v) + ' × ' + fmtRate(rate) + ' ＝ ' + fmtNum(res) + ' ' + def.units[to][0];
+      }
+      $('unitCook').textContent = cookNote(v, from, to, res);
       buildUnitTable(v);
     }
     function buildUnitTable(v) {
@@ -2826,7 +2997,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         var val;
         if (isNaN(v)) val = '—';
         else if (unitCat === 'temp') val = fmtNum(tempConvert(v, from, k));
-        else val = fmtNum(v * def.units[from][1] / def.units[k][1]);
+        else val = fmtNum(v * unitFactor(from) / unitFactor(k));
         html += '<tr><td>' + def.units[k][0] + '</td><td class="mono">' + val + '</td></tr>';
       });
       html += '</tbody>';
@@ -2837,6 +3008,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         Array.prototype.forEach.call(document.querySelectorAll('#unitCats button'), function(x){ x.classList.remove('active'); });
         b.classList.add('active');
         unitCat = b.getAttribute('data-cat');
+        $('unitDataBaseWrap').hidden = unitCat !== 'data';
         fillUnitSelects(); updateUnit();
       });
     });
@@ -2846,7 +3018,28 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     $('unitSwap').addEventListener('click', function(){
       var f = $('unitFrom').value; $('unitFrom').value = $('unitTo').value; $('unitTo').value = f; updateUnit();
     });
-    $('unitCopyBtn').addEventListener('click', function(){ copyText($('unitFormula').textContent, this); });
+    $('unitCopyBtn').addEventListener('click', function(){ var t = $('unitFormula').textContent.trim(); if (t) copyText(t, this); });
+    Array.prototype.forEach.call(document.querySelectorAll('#unitDataBase button'), function(b){
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(document.querySelectorAll('#unitDataBase button'), function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        unitDataBase = Number(b.getAttribute('data-base'));
+        updateUnit();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#unitPresets button'), function(b){
+      b.addEventListener('click', function(){
+        unitCat = b.getAttribute('data-preset-cat');
+        Array.prototype.forEach.call(document.querySelectorAll('#unitCats button'), function(x){
+          x.classList.toggle('active', x.getAttribute('data-cat') === unitCat);
+        });
+        $('unitDataBaseWrap').hidden = unitCat !== 'data';
+        fillUnitSelects();
+        $('unitFrom').value = b.getAttribute('data-preset-from');
+        $('unitTo').value = b.getAttribute('data-preset-to');
+        updateUnit();
+      });
+    });
     fillUnitSelects(); updateUnit();
 
     /* ---------- 消費税・割り勘 ---------- */
@@ -2877,13 +3070,19 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     segWire('taxRate', 'data-rate', function(r){ taxRateVal = parseInt(r, 10); updateTax(); });
     function updateTax() {
       var amt = parseMoneyInput($('taxAmt').value);
-      if (isNaN(amt) || amt < 0) { $('taxMain').textContent = '—'; $('taxOnly').textContent = '—'; $('taxSub').textContent = '—'; return; }
+      if (isNaN(amt) || amt < 0) { $('taxMain').textContent = '—'; $('taxOnly').textContent = '—'; $('taxSub').textContent = '—'; $('taxFormula').textContent = ''; return; }
       var r = taxRateVal / 100, ex, incl, tax;
       if (taxDir === 'ex') { ex = amt; tax = Math.floor(ex * r); incl = ex + tax; }
       else { incl = amt; ex = Math.floor(incl / (1 + r) + 1e-9); tax = incl - ex; }
       $('taxMain').textContent = yen(taxDir === 'ex' ? incl : ex);
       $('taxOnly').textContent = yen(tax);
       $('taxSub').textContent = yen(taxDir === 'ex' ? ex : incl);
+      if (taxDir === 'ex') {
+        var rawTax = Math.round(ex * r * 100) / 100;
+        $('taxFormula').textContent = '式：消費税額 ＝ ' + num(ex) + '円 × ' + taxRateVal + '% ＝ ' + num(rawTax) + '円（円未満切り捨てで ' + num(tax) + '円）、税込価格 ＝ ' + num(ex) + '円 ＋ ' + num(tax) + '円 ＝ ' + num(incl) + '円';
+      } else {
+        $('taxFormula').textContent = '式：税抜価格 ＝ ' + num(incl) + '円 ÷ ' + (1 + r).toFixed(2) + ' ＝ ' + num(ex) + '円（円未満切り捨て）、消費税額 ＝ ' + num(incl) + '円 − ' + num(ex) + '円 ＝ ' + num(tax) + '円';
+      }
     }
     $('taxAmt').addEventListener('input', updateTax);
     updateTax();
@@ -2962,6 +3161,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     var splitMode = 'equal';
     var splitRatio = 1.5;
     var splitLateRatio = 0.5;
+    var splitLowRatio = 0.7;
     segWire('splitRound', 'data-round', function(m){ splitRoundMode = m; updateSplit(); });
     segWire('splitMode', 'data-mode', function(m){
       splitMode = m;
@@ -2972,25 +3172,33 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       updateSplit();
     });
     segWire('splitRatio', 'data-ratio', function(m){ splitRatio = parseFloat(m); updateSplit(); });
+    segWire('splitLowRatio', 'data-lowratio', function(m){ splitLowRatio = parseFloat(m); updateSplit(); });
     segWire('splitLateRatio', 'data-late', function(m){ splitLateRatio = parseFloat(m); updateSplit(); });
     function splitRoundAmount(amount) {
       if (splitRoundMode === 'ceil100') return Math.ceil(amount / 100) * 100;
+      if (splitRoundMode === 'ceil500') return Math.ceil(amount / 500) * 500;
+      if (splitRoundMode === 'ceil1000') return Math.ceil(amount / 1000) * 1000;
       if (splitRoundMode === 'ceil10') return Math.ceil(amount / 10) * 10;
+      if (splitRoundMode === 'floor100') return Math.floor(amount / 100) * 100;
       return Math.round(amount);
     }
     // 割り勘の計算（表示に頼らない純粋な計算。Nodeでの照合用にこの形を保つ）
     // tiltでは high=多めの人数、normal=普通の人数、ratio=多めの倍率。
     // opts: {subsidy=差し引く額, fixedCount=固定額の人数, fixedAmount=固定額,
-    //        lateCount=途中参加の人数, lateRatio=途中参加の割合}
+    //        lateCount=途中参加の人数, lateRatio=途中参加の割合,
+    //        lowCount=少なめの人数（tiltのみ）, lowRatio=少なめの倍率}
     // 固定額・途中参加の人数は、人数（tiltでは普通の人数）の内数。
     // 戻り値: {ok, per, perHigh, perNormal, perFixed, perLate, people, collected, diff, ...}
     function computeSplit(total, people, high, normal, ratio, roundMode, opts) {
       function roundAmount(amount) {
         if (roundMode === 'ceil100') return Math.ceil(amount / 100) * 100;
+        if (roundMode === 'ceil500') return Math.ceil(amount / 500) * 500;
+        if (roundMode === 'ceil1000') return Math.ceil(amount / 1000) * 1000;
         if (roundMode === 'ceil10') return Math.ceil(amount / 10) * 10;
+        if (roundMode === 'floor100') return Math.floor(amount / 100) * 100;
         return Math.round(amount);
       }
-      var ng = { ok: false, per: 0, perHigh: 0, perNormal: 0, perFixed: 0, perLate: 0, people: 0, collected: 0, diff: 0 };
+      var ng = { ok: false, per: 0, perHigh: 0, perNormal: 0, perFixed: 0, perLate: 0, perLow: 0, people: 0, collected: 0, diff: 0 };
       if (roundMode === undefined) roundMode = 'ceil100';
       opts = opts || {};
       var subsidy = (opts.subsidy === undefined) ? 0 : opts.subsidy;
@@ -2998,44 +3206,51 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       var fixedAmount = (opts.fixedAmount === undefined) ? 0 : opts.fixedAmount;
       var lateCount = (opts.lateCount === undefined) ? 0 : opts.lateCount;
       var lateRatio = (opts.lateRatio === undefined) ? 0.5 : opts.lateRatio;
+      var lowCount = (opts.lowCount === undefined) ? 0 : opts.lowCount;
+      var lowRatio = (opts.lowRatio === undefined) ? 0.7 : opts.lowRatio;
       if (isNaN(total) || total < 0) return ng;
       if (isNaN(subsidy) || subsidy < 0 || subsidy > total) return ng;
       if (isNaN(fixedCount) || fixedCount < 0 || Math.floor(fixedCount) !== fixedCount) return ng;
       if (isNaN(lateCount) || lateCount < 0 || Math.floor(lateCount) !== lateCount) return ng;
       if (fixedCount > 0 && (isNaN(fixedAmount) || fixedAmount < 0)) return ng;
       if (lateCount > 0 && !(lateRatio > 0 && lateRatio <= 1)) return ng;
+      if (isNaN(lowCount) || lowCount < 0 || Math.floor(lowCount) !== lowCount) return ng;
+      if (lowCount > 0 && !(lowRatio > 0 && lowRatio <= 1)) return ng;
       var tilt = !(high === undefined || normal === undefined);
       var allPeople, normalPool;
       if (tilt) {
-        if (isNaN(high) || isNaN(normal) || high < 0 || normal < 0 || (high + normal) < 1 || !(ratio > 0)) return ng;
-        allPeople = high + normal; normalPool = normal;
+        if (isNaN(high) || isNaN(normal) || high < 0 || normal < 0 || (high + normal + lowCount) < 1 || !(ratio > 0)) return ng;
+        allPeople = high + normal + lowCount; normalPool = normal;
       } else {
         if (isNaN(people) || people < 1) return ng;
-        high = 0; ratio = 1; allPeople = people; normalPool = people;
+        high = 0; ratio = 1; lowCount = 0; allPeople = people; normalPool = people;
       }
       var normalRemaining = normalPool - fixedCount - lateCount;
       if (normalRemaining < 0) return ng;
       var effective = total - subsidy;
       var fixedTotal = fixedCount * fixedAmount;
       if (fixedTotal > effective) return ng;
-      var denom = ratio * high + normalRemaining + lateRatio * lateCount;
+      var denom = ratio * high + normalRemaining + lateRatio * lateCount + lowRatio * lowCount;
       if (denom === 0) {
         if (fixedCount < 1) return ng;
-        return { ok: true, per: 0, perHigh: 0, perNormal: 0, perFixed: fixedAmount, perLate: 0,
+        return { ok: true, per: 0, perHigh: 0, perNormal: 0, perFixed: fixedAmount, perLate: 0, perLow: 0,
           people: allPeople, collected: fixedTotal, diff: fixedTotal - effective,
           subsidy: subsidy, fixedCount: fixedCount, lateCount: lateCount, lateRatio: lateRatio,
+          lowCount: lowCount, lowRatio: lowRatio,
           normalRemaining: 0, high: high, normal: normalPool };
       }
-      if (normalRemaining < 1) return ng;
+      if (normalRemaining < 1 && !(tilt && (high > 0 || lowCount > 0))) return ng;
       var unit = (effective - fixedTotal) / denom;
       var perNormal = roundAmount(unit);
       var perHigh = roundAmount(unit * ratio);
       var perLate = roundAmount(unit * lateRatio);
-      var collected = perHigh * high + perNormal * normalRemaining + fixedTotal + perLate * lateCount;
+      var perLow = roundAmount(unit * lowRatio);
+      var collected = perHigh * high + perNormal * normalRemaining + fixedTotal + perLate * lateCount + perLow * lowCount;
       return { ok: true, per: perNormal, perHigh: perHigh, perNormal: perNormal,
-        perFixed: fixedAmount, perLate: perLate, people: allPeople,
+        perFixed: fixedAmount, perLate: perLate, perLow: perLow, people: allPeople,
         collected: collected, diff: collected - effective,
         subsidy: subsidy, fixedCount: fixedCount, lateCount: lateCount, lateRatio: lateRatio,
+        lowCount: lowCount, lowRatio: lowRatio,
         normalRemaining: normalRemaining, high: high, normal: normalPool };
     }
     // 案内文の組み立て（表示に頼らない純粋な処理。Nodeでの照合用にこの形を保つ）
@@ -3047,6 +3262,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       if (mode === 'tilt') {
         if (r.high > 0) lines.push('多めに払う人：' + r.high + '人 × ' + y(r.perHigh));
         if (r.normalRemaining > 0) lines.push('普通の人：' + r.normalRemaining + '人 × ' + y(r.perNormal));
+        if (r.lowCount > 0) lines.push('少なめの人：' + r.lowCount + '人 × ' + y(r.perLow));
       } else if (adjusted) {
         if (r.normalRemaining > 0) lines.push('通常の人：' + r.normalRemaining + '人 × ' + y(r.per));
       } else {
@@ -3059,8 +3275,10 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       }
       var tail = '集まる合計：' + y(r.collected);
       if (r.diff > 0) tail += '（余り' + y(r.diff) + '）';
-      else if (r.diff < 0) tail += '（不足' + y(-r.diff) + '）';
+      else if (r.diff < 0) tail += '（不足' + y(-r.diff) + 'は幹事が負担します）';
+      else tail += '（余り・不足なし）';
       lines.push(tail);
+      if (r.diff > 0) lines.push('余り' + y(r.diff) + 'は幹事が預かり、次回に回すなど扱いを決めてお知らせします。');
       return lines.join('\n');
     }
     function readSplitOpts() {
@@ -3081,6 +3299,8 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       if (splitMode === 'tilt') {
         var high = parseInt($('splitHighCount').value, 10);
         var normal = parseInt($('splitNormalCount').value, 10);
+        opts.lowCount = parseInt($('splitLowCount').value, 10);
+        opts.lowRatio = splitLowRatio;
         r = computeSplit(total, 0, high, normal, splitRatio, splitRoundMode, opts);
       } else {
         var people = parseInt($('splitPeople').value, 10);
@@ -3090,24 +3310,37 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     }
     function updateSplit() {
       var cur = currentSplit(), r = cur.r;
+      $('splitLowStat').hidden = !(splitMode === 'tilt' && r.ok && r.lowCount > 0);
       $('splitFixedStat').hidden = !(r.ok && r.fixedCount > 0);
       $('splitLateStat').hidden = !(r.ok && r.lateCount > 0);
       if (splitMode !== 'tilt') {
         $('splitPerLabel').textContent = (r.ok && (r.fixedCount > 0 || r.lateCount > 0)) ? '通常の人 1人あたり' : '1人あたり';
       }
       if (!r.ok) {
-        $('splitPer').textContent = '—'; $('splitPerHigh').textContent = '—';
+        $('splitPer').textContent = '—'; $('splitPerHigh').textContent = '—'; $('splitPerLow').textContent = '—';
         $('splitPerFixed').textContent = '—'; $('splitPerLate').textContent = '—';
-        $('splitCollected').textContent = '—'; $('splitDiff').textContent = '—'; return;
+        $('splitCollected').textContent = '—'; $('splitDiff').textContent = '—';
+        $('splitShortNote').hidden = true; $('splitShortNote').textContent = ''; return;
       }
       $('splitPer').textContent = r.normalRemaining > 0 ? yen(r.per) : '—';
       $('splitPerHigh').textContent = yen(r.perHigh);
+      $('splitPerLow').textContent = yen(r.perLow);
       $('splitPerFixed').textContent = yen(r.perFixed);
       $('splitPerLate').textContent = yen(r.perLate);
       $('splitCollected').textContent = yen(r.collected);
       $('splitDiff').textContent = r.diff < 0 ? '不足 ' + yen(-r.diff) : yen(r.diff);
+      if (r.diff < 0) {
+        $('splitShortNote').textContent = '不足 ' + yen(-r.diff) + ' は集まる合計に含まれていません。幹事が負担する場合は、幹事の分に ' + yen(-r.diff) + ' を上乗せしてください。不足を出したくないときは切り上げを選んでください。';
+        $('splitShortNote').hidden = false;
+      } else if (r.diff > 0) {
+        $('splitShortNote').textContent = '余り ' + yen(r.diff) + ' は、集まる合計が請求額を上回る分です。幹事が預かって次回に回す、最後の支払いに充てるなど、扱いを決めて案内文で知らせると透明です。';
+        $('splitShortNote').hidden = false;
+      } else {
+        $('splitShortNote').textContent = '集まる合計は請求額とちょうど合います（余り・不足はありません）。';
+        $('splitShortNote').hidden = false;
+      }
     }
-    ['splitTotal','splitPeople','splitHighCount','splitNormalCount',
+    ['splitTotal','splitPeople','splitHighCount','splitNormalCount','splitLowCount',
      'splitSubsidy','splitFixedCount','splitFixedAmount','splitLateCount']
       .forEach(function(id){ $(id).addEventListener('input', updateSplit); });
     $('splitCopyBtn').addEventListener('click', function(){
@@ -3215,6 +3448,15 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       }
       tbody.innerHTML = rows;
     }
+    function updateLoanBurden(monthlyPay, isPrincipal) {
+      var note = $('loanBurdenNote');
+      var income = parseMoneyInput($('loanIncome').value, true) * 10000;
+      if (!isFinite(income) || income <= 0 || !isFinite(monthlyPay)) { note.hidden = true; note.textContent = ''; return; }
+      var annualPay = monthlyPay * 12;
+      var ratio = annualPay / income * 100;
+      note.hidden = false;
+      note.textContent = '返済負担率：年間の返済額 ' + yen(annualPay) + ' ÷ 年収 ' + yen(income) + ' ＝ 約' + ratio.toFixed(1) + '%です（' + (isPrincipal ? '初回の返済額' : '毎月の返済額') + '×12か月で計算' + (isPrincipal ? '。元金均等返済では返済額が毎月少しずつ減ります' : '') + '。ボーナス払いや他の借り入れの返済は含みません）。';
+    }
     function updateLoan() {
       var P = parseMoneyInput($('loanAmt').value, true) * 10000;
       var annual = parseFloat($('loanRate').value);
@@ -3225,6 +3467,8 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         document.querySelector('#loanMonthlyTable tbody').innerHTML = '';
         $('loanRiseNote').hidden = true; $('loanRiseNote').textContent = '';
         $('loanPrepayNote').hidden = true; $('loanPrepayNote').textContent = '';
+        $('loanBurdenNote').hidden = true; $('loanBurdenNote').textContent = '';
+        loanCopyText = '';
         return;
       }
       var n = years * 12, r = annual / 100 / 12;
@@ -3252,6 +3496,8 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         $('loanTotal').textContent = yen(P + totalInterest);
         $('loanInterest').textContent = yen(totalInterest);
         $('loanCount').textContent = yen(lastPay);
+        updateLoanBurden(firstPay, true);
+        loanCopyText = (P > 0 && annual >= 0) ? 'ローン返済の目安（概算）：初回の返済額 ' + yen(firstPay) + '／最終回の返済額 ' + yen(lastPay) + '／総返済額 ' + yen(P + totalInterest) + '／利息の合計 ' + yen(totalInterest) + '（条件：金利 年' + annual + '%・' + years + '年返済・元金均等返済）。ボーナス払い、保証料・手数料、団体信用生命保険料は含みません。実際の返済額は金融機関の条件で確認してください。Kantan Lab ローン計算' : '';
       } else {
         var pay = loanAnnuityPay(P, annual, n);
         for (var y = 1; y <= years; y++) {
@@ -3273,6 +3519,8 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         $('loanInterest').textContent = yen(totalInterest);
         $('loanCount').textContent = num(n) + ' 回';
         updateLoanRise(P, annual, years, pay, totalInterest);
+        updateLoanBurden(pay, false);
+        loanCopyText = (P > 0 && annual >= 0) ? 'ローン返済の目安（概算）：毎月の返済額 ' + yen(pay) + '／総返済額 ' + yen(P + totalInterest) + '／利息の合計 ' + yen(totalInterest) + '（条件：金利 年' + annual + '%・' + years + '年返済・元利均等返済・' + num(n) + '回）。ボーナス払い、保証料・手数料、団体信用生命保険料は含みません。実際の返済額は金融機関の条件で確認してください。Kantan Lab ローン計算' : '';
       }
       document.querySelector('#loanTable tbody').innerHTML = rows;
       loanRenderMonthly(P, annual, years);
@@ -3285,8 +3533,10 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       if (m !== 'annuity') { $('loanRiseNote').hidden = true; $('loanRiseNote').textContent = ''; }
       updateLoan();
     }
+    var loanCopyText = '';
+    $('loanCopyBtn').addEventListener('click', function(){ copyText(loanCopyText, this); });
     segWire('loanMode', 'data-mode', function(m){ setLoanMode(m); });
-    ['loanAmt', 'loanRate', 'loanYears', 'loanRiseYears', 'loanRiseRate', 'loanPrepayYears', 'loanPrepayAmt'].forEach(function(id){ $(id).addEventListener('input', updateLoan); });
+    ['loanAmt', 'loanRate', 'loanYears', 'loanRiseYears', 'loanRiseRate', 'loanPrepayYears', 'loanPrepayAmt', 'loanIncome'].forEach(function(id){ $(id).addEventListener('input', updateLoan); });
     updateLoan();
 
     /* ---------- 積立シミュレーション ---------- */
@@ -3297,6 +3547,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     var savMode = 'fwd';
     var savLastFinal = null;
     var savLastMonthly = null;
+    var savCopyText = '';
     function savForwardCalc(monthly, annual, years, initial) {
       var rm = annual / 100 / 12;
       var bal = initial, points = [{ year: 0, bal: initial, prin: initial }];
@@ -3328,8 +3579,9 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       $('savPeriodNeed').textContent = '—'; $('savPeriodPrincipal').textContent = '—'; $('savPeriodGain').textContent = '—'; $('savPeriodFinal').textContent = '—';
       $('savYieldNeed').textContent = '—'; $('savYieldPrincipal').textContent = '—'; $('savYieldGain').textContent = '—'; $('savYieldFinal').textContent = '—';
       $('savRevNote').hidden = true; $('savRevNote').textContent = '';
+      $('savRateCompare').hidden = true;
       $('savChart').innerHTML = '';
-      savLastFinal = null; savLastMonthly = null;
+      savLastFinal = null; savLastMonthly = null; savCopyText = '';
     }
     function setSavMode(m) {
       savMode = m;
@@ -3338,6 +3590,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       $('savRateBlock').hidden = m === 'yield';
       $('savYearsBlock').hidden = m === 'period';
       $('savFwdStats').hidden = m !== 'fwd';
+      if (m !== 'fwd') $('savRateCompare').hidden = true;
       $('savRevStats').hidden = m !== 'rev';
       $('savPeriodStats').hidden = m !== 'period';
       $('savYieldStats').hidden = m !== 'yield';
@@ -3368,6 +3621,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
           $('savRevNote').textContent = '最初に入れる金額の運用だけで目標額に届きます。毎月の積立は必要ありません。';
           $('savRevNote').hidden = false;
           savLastMonthly = 0; savLastFinal = res0.bal;
+          savCopyText = '積立の試算（概算）：目標額 ' + manYen(target) + 'には、最初に入れる金額 ' + yen(initial) + 'の運用だけで届き、毎月の積立は必要ありません（条件：想定利回り 年' + annual + '%・' + years + '年）。元本 ' + manYen(res0.principal) + '／運用益 ' + manYen(res0.gain) + '／最終金額 ' + manYen(res0.bal) + '。一定の利回りが続く前提の概算で、将来の成果を約束するものではありません。税金・手数料は含みません。Kantan Lab 積立シミュレーション';
           drawSavChart(res0.points);
           return;
         }
@@ -3381,6 +3635,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         $('savRevNote').textContent = '目標額 ' + manYen(target) + 'に対して、切り上げ後の毎月の額では ' + manYen(res.bal) + 'になります。';
         $('savRevNote').hidden = false;
         savLastMonthly = monthly; savLastFinal = res.bal;
+        savCopyText = '積立の試算（概算）：目標額 ' + manYen(target) + 'には毎月 ' + yen(monthly) + 'の積立が必要です（条件：想定利回り 年' + annual + '%・' + years + '年・最初に入れる金額 ' + yen(initial) + '）。元本 ' + manYen(res.principal) + '／運用益 ' + manYen(res.gain) + '／最終金額 ' + manYen(res.bal) + '。一定の利回りが続く前提の概算で、将来の成果を約束するものではありません。税金・手数料は含みません。Kantan Lab 積立シミュレーション';
         drawSavChart(res.points);
         return;
       }
@@ -3401,6 +3656,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
             $('savRevNote').textContent = '最初に入れる金額だけで目標額に届きます。';
             $('savRevNote').hidden = false;
             savLastMonthly = monthly2; savLastFinal = initial;
+            savCopyText = '積立の試算（概算）：目標額 ' + manYen(target2) + 'には、最初に入れる金額 ' + yen(initial) + 'だけで届きます。元本 ' + manYen(initial) + '／運用益 ' + manYen(0) + '／最終金額 ' + manYen(initial) + '。一定の利回りが続く前提の概算で、将来の成果を約束するものではありません。税金・手数料は含みません。Kantan Lab 積立シミュレーション';
             $('savChart').innerHTML = '';
             return;
           }
@@ -3411,6 +3667,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
             $('savPeriodPrincipal').textContent = '—'; $('savPeriodGain').textContent = '—'; $('savPeriodFinal').textContent = '—';
             $('savRevNote').textContent = 'この条件では100年積み立てても目標額に届きません。毎月の積立額や想定利回りを上げて試してください。';
             $('savRevNote').hidden = false;
+            savCopyText = '';
             $('savChart').innerHTML = '';
             return;
           }
@@ -3422,6 +3679,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
           $('savRevNote').textContent = '目標額 ' + manYen(target2) + 'に届くのは' + months2 + 'か月目で、その時点の金額は ' + manYen(resP.bal) + 'です。一定の利回りが続く前提の概算です。';
           $('savRevNote').hidden = false;
           savLastMonthly = monthly2; savLastFinal = resP.bal;
+          savCopyText = '積立の試算（概算）：毎月 ' + yen(monthly2) + 'を年' + annual + '%で積み立てると、目標額 ' + manYen(target2) + 'に届くまで ' + Math.floor(months2 / 12) + '年' + (months2 % 12) + 'か月です（最初に入れる金額 ' + yen(initial) + '）。元本 ' + manYen(resP.principal) + '／運用益 ' + manYen(resP.gain) + '／最終金額 ' + manYen(resP.bal) + '。一定の利回りが続く前提の概算で、将来の成果を約束するものではありません。税金・手数料は含みません。Kantan Lab 積立シミュレーション';
           drawSavChart(resP.points);
           return;
         }
@@ -3435,6 +3693,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
           $('savRevNote').textContent = '運用益がなくても、積み立てた元本だけで目標額に届きます。';
           $('savRevNote').hidden = false;
           savLastMonthly = monthly2; savLastFinal = resY0.bal;
+          savCopyText = '積立の試算（概算）：毎月 ' + yen(monthly2) + 'を' + years + '年積み立てると、運用益がなくても目標額 ' + manYen(target2) + 'に届きます（最初に入れる金額 ' + yen(initial) + '）。元本 ' + manYen(resY0.principal) + '／運用益 ' + manYen(resY0.gain) + '／最終金額 ' + manYen(resY0.bal) + '。将来の成果を約束するものではありません。税金・手数料は含みません。Kantan Lab 積立シミュレーション';
           drawSavChart(resY0.points);
           return;
         }
@@ -3452,6 +3711,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
           $('savYieldGain').textContent = '—'; $('savYieldFinal').textContent = '—';
           $('savRevNote').textContent = 'この条件では年100%を超える利回りが必要で、現実的な試算の範囲を超えています。毎月の積立額や期間を増やして試してください。';
           $('savRevNote').hidden = false;
+          savCopyText = '';
           $('savChart').innerHTML = '';
           return;
         }
@@ -3468,6 +3728,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         $('savRevNote').textContent = '目標額 ' + manYen(target2) + 'に届くには年' + rateNeed.toFixed(2) + '%の利回りが続く必要があります。これは必要な利回りの計算で、将来その利回りが得られることを約束するものではありません。';
         $('savRevNote').hidden = false;
         savLastMonthly = monthly2; savLastFinal = resY.bal;
+        savCopyText = '積立の試算（概算）：毎月 ' + yen(monthly2) + 'を' + years + '年積み立てて目標額 ' + manYen(target2) + 'に届くには、年' + rateNeed.toFixed(2) + '%の利回りが必要です（最初に入れる金額 ' + yen(initial) + '）。元本 ' + manYen(resY.principal) + '／運用益 ' + manYen(resY.gain) + '／最終金額 ' + manYen(resY.bal) + '。必要な利回りの計算で、将来その利回りが得られることを約束するものではありません。税金・手数料は含みません。Kantan Lab 積立シミュレーション';
         drawSavChart(resY.points);
         return;
       }
@@ -3476,10 +3737,13 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         savClearResults(); return;
       }
       var fwd = savForwardCalc(monthly, annual, years, initial);
+      [3, 5, 7].forEach(function(r){ $('savCmp' + r).textContent = manYen(savForwardCalc(monthly, r, years, initial).bal); });
+      $('savRateCompare').hidden = false;
       $('savFinal').textContent = manYen(fwd.bal);
       $('savPrincipal').textContent = manYen(fwd.principal);
       $('savGain').textContent = manYen(fwd.gain);
       savLastFinal = fwd.bal; savLastMonthly = monthly;
+      savCopyText = '積立の試算（概算）：毎月 ' + yen(monthly) + 'を年' + annual + '%で' + years + '年積み立てると、最終金額は ' + manYen(fwd.bal) + 'です（最初に入れる金額 ' + yen(initial) + '）。元本 ' + manYen(fwd.principal) + '／運用益 ' + manYen(fwd.gain) + '。一定の利回りが続く前提の概算で、将来の成果を約束するものではありません。税金・手数料は含みません。Kantan Lab 積立シミュレーション';
       drawSavChart(fwd.points);
     }
     function drawSavChart(points) {
@@ -3529,6 +3793,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       $('savInitial').value = '0';
       setSavMode('fwd');
     });
+    $('savCopyBtn').addEventListener('click', function(){ copyText(savCopyText, this); });
     updateSavings();
 
     /* ---------- タイマー ---------- */
@@ -3785,35 +4050,40 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     }
     function updatePctUp() {
       var p = parseMoneyInput($('pctUpPrice').value), r = parseFloat($('pctUpRate').value);
-      if (isNaN(p) || isNaN(r)) { $('pctUpResult').textContent = '—'; $('pctUpAmt').textContent = '—'; return; }
+      if (isNaN(p) || isNaN(r)) { $('pctUpResult').textContent = '—'; $('pctUpAmt').textContent = '—'; $('pctUpFormula').textContent = ''; return; }
       var amt = Math.round(p * r / 100);
       $('pctUpResult').textContent = yen(p + amt);
       $('pctUpAmt').textContent = yen(amt);
+      $('pctUpFormula').textContent = '式：' + num(p) + '円 ×（1 ＋ ' + num(r) + ' ÷ 100）＝ ' + num(p + amt) + '円（増えた額は ' + num(p) + '円 × ' + num(r) + ' ÷ 100 ＝ ' + num(amt) + '円）';
     }
     function updatePctRatio() {
       var a = parseFloat($('pctRatioA').value), b = parseFloat($('pctRatioB').value);
-      if (isNaN(a) || isNaN(b) || b === 0) { $('pctRatioOut').textContent = '—'; return; }
+      if (isNaN(a) || isNaN(b) || b === 0) { $('pctRatioOut').textContent = '—'; $('pctRatioFormula').textContent = ''; return; }
       var v = a / b * 100;
       $('pctRatioOut').textContent = (Math.round(v * 100) / 100).toLocaleString('ja-JP') + ' %';
+      $('pctRatioFormula').textContent = '式：' + num(a) + ' ÷ ' + num(b) + ' × 100 ＝ ' + (Math.round(v * 100) / 100).toLocaleString('ja-JP') + '%';
     }
     function updatePctChg() {
       var a = parseFloat($('pctChgBefore').value), b = parseFloat($('pctChgAfter').value);
-      if (isNaN(a) || isNaN(b) || a === 0) { $('pctChgRate').textContent = '—'; $('pctChgDiff').textContent = '—'; return; }
+      if (isNaN(a) || isNaN(b) || a === 0) { $('pctChgRate').textContent = '—'; $('pctChgDiff').textContent = '—'; $('pctChgFormula').textContent = ''; return; }
       var v = (b - a) / a * 100;
       $('pctChgRate').textContent = (Math.round(v * 100) / 100).toLocaleString('ja-JP') + ' %';
       $('pctChgDiff').textContent = num(b - a);
+      $('pctChgFormula').textContent = '式：（' + num(b) + ' − ' + num(a) + '）÷ ' + num(a) + ' × 100 ＝ ' + (Math.round(v * 100) / 100).toLocaleString('ja-JP') + '%';
     }
     function updatePctOf() {
       var b = parseFloat($('pctOfBase').value), r = parseFloat($('pctOfRate').value);
-      if (isNaN(b) || isNaN(r)) { $('pctOfOut').textContent = '—'; return; }
+      if (isNaN(b) || isNaN(r)) { $('pctOfOut').textContent = '—'; $('pctOfFormula').textContent = ''; return; }
       var v = b * r / 100;
       $('pctOfOut').textContent = (Math.round(v * 100) / 100).toLocaleString('ja-JP');
+      $('pctOfFormula').textContent = '式：' + num(b) + ' × ' + num(r) + ' ÷ 100 ＝ ' + (Math.round(v * 100) / 100).toLocaleString('ja-JP');
     }
     function updatePctBase() {
       var p = parseFloat($('pctBasePart').value), r = parseFloat($('pctBaseRate').value);
-      if (isNaN(p) || isNaN(r) || r === 0) { $('pctBaseOut').textContent = '—'; return; }
+      if (isNaN(p) || isNaN(r) || r === 0) { $('pctBaseOut').textContent = '—'; $('pctBaseFormula').textContent = ''; return; }
       var v = p / (r / 100);
       $('pctBaseOut').textContent = (Math.round(v * 100) / 100).toLocaleString('ja-JP');
+      $('pctBaseFormula').textContent = '式：' + num(p) + ' ÷（' + num(r) + ' ÷ 100）＝ ' + (Math.round(v * 100) / 100).toLocaleString('ja-JP');
     }
     function updatePctBack() {
       var p = parseMoneyInput($('pctBackPrice').value), r = parseFloat($('pctBackRate').value);
@@ -3926,6 +4196,7 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
         $('ageYears').textContent = '—'; $('ageDays').textContent = '—';
         $('ageNext').textContent = '—'; $('ageEto').textContent = '—'; $('ageDetail').textContent = '';
         $('ageKazo').textContent = '—'; $('ageJudge').textContent = ''; $('ageGrade').textContent = '—';
+      ageCopyText = '';
         return;
       }
       var years = r.getFullYear() - b.getFullYear();
@@ -3953,7 +4224,14 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
       var c = CHOJU[kazo];
       if (c) judge += '数え年' + kazo + '歳は、' + c + 'の年です。';
       $('ageJudge').textContent = judge;
-    }
+      var lines = ['【年齢計算の結果】', '基準日：' + fmtDate(r), '満年齢：' + years + '歳', '数え年：' + kazo + '歳', '生まれてからの日数：' + num(days) + '日', '次の誕生日まで：' + (nextDays === 0 ? '今日が誕生日です' : 'あと' + num(nextDays) + '日'), '干支：' + ETO[b.getFullYear() % 12] + '年'];
+      var grade = grade2027(b);
+      if (grade && grade !== '—') lines.push('学年（2027年度）：' + grade);
+      if (judge) lines.push(judge);
+      ageCopyText = lines.join('\n');
+      }
+    var ageCopyText = '';
+    $('ageCopyBtn').addEventListener('click', function(){ copyText(ageCopyText, this); });
     $('ageRef').value = todayStr();
     $('ageBirth').addEventListener('change', updateAge);
     $('ageRef').addEventListener('change', updateAge);
@@ -4200,7 +4478,19 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
     var statsPopMode = 'pop';
     var statsAvgRaw = null, statsSdRaw = null;
     function updateStats() {
-      var vals = $('statsInput').value.split(/[\s,、，]+/).filter(function(x){ return x !== ''; }).map(function(x){ return parseFloat(x); }).filter(function(x){ return !isNaN(x); });
+      var vals = [], skipped = [];
+      $('statsInput').value.split(/[\s,、，]+/).forEach(function(x){
+        if (x === '') return;
+        var norm = x.replace(/[０-９．－＋]/g, function(c){ return '0123456789.-+'['０１２３４５６７８９．－＋'.indexOf(c)]; }).replace(/−/g, '-');
+        if (/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(norm)) { vals.push(parseFloat(norm)); }
+        else { skipped.push(x); }
+      });
+      var skipEl = $('statsSkipped');
+      if (skipped.length) {
+        var examples = skipped.slice(0, 3).map(function(x){ return '「' + (x.length > 20 ? x.slice(0, 20) + '…' : x) + '」'; }).join('');
+        skipEl.textContent = '数字として読めなかった部分が' + skipped.length + '件あります（' + examples + (skipped.length > 3 ? 'など' : '') + '）。その部分は数えていません。単位や文字を取り除いてください。';
+        skipEl.hidden = false;
+      } else { skipEl.textContent = ''; skipEl.hidden = true; }
       var ids = ['statsCount','statsSum','statsAvg','statsMax','statsMin','statsMedian','statsSd','statsVar','statsMode','statsRange'];
       if (vals.length === 0) {
         ids.forEach(function(id){ $(id).textContent = '—'; });
@@ -4872,6 +5162,7 @@ function csvcheckToXlsx(rows){
     { name: 'xl/worksheets/sheet1.xml', data: enc.encode(xml) },
     { name: 'xl/styles.xml', data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>') }
   ];
+
   return { ok: true, bytes: buildZipFile(parts), rows: rows.length, cells: totalCells };
 }
 /* CSVCHECK-CORE-END */
@@ -5905,7 +6196,11 @@ function ptRun(){
   $('ptSupport').textContent = yen(Math.round(r.social.support));
   $('ptItax').textContent = yen(Math.round(r.itax));
   $('ptRtax').textContent = yen(Math.round(r.rtax));
+  var ageLabel = { u40: '40歳未満', m40: '40〜64歳', o65: '65歳以上' }[$('ptAge').value] || '';
+  ptCopyText = income > 0 ? '手取りの目安（概算）：年額 ' + yen(Math.round(r.take)) + '／月平均 ' + yen(Math.round(r.take / 12)) + '／手取り率 ' + (r.take / income * 100).toFixed(1) + '%（条件：' + ageLabel + '・扶養' + (parseInt($('ptDep').value, 10) || 0) + '人）。社会保険料と税金の概算のため、給与明細とは差が出ます。Kantan Lab 給与・税金計算' : '';
 }
+var ptCopyText = '';
+$('ptCopyBtn').addEventListener('click', function(){ copyText(ptCopyText, this); });
 ['ptIncome', 'ptAge', 'ptDep', 'ptMonthly', 'ptBonusMonths'].forEach(function(id){ $(id).addEventListener('input', ptRun); $(id).addEventListener('change', ptRun); });
 segWire('ptInputSeg', 'data-mode', function(v){ ptInputMode = v; $('ptMonthlyRow').hidden = v !== 'monthly'; $('ptMonthlyNote').hidden = v !== 'monthly'; $('ptConvertedLine').hidden = v !== 'monthly'; $('ptIncomeField').hidden = v === 'monthly'; ptRun(); });
 ptRun();
@@ -6272,7 +6567,7 @@ $('icFile').addEventListener('change', async e => {
   } catch(err){ $('exOut').innerHTML = '<p class="note">記録情報を読み取れませんでした</p>'; }
 });
 
-/* QRコード生成（バイトモード・誤り訂正レベルM・バージョン1〜10）
+/* QRコード生成（バイトモード・誤り訂正L/M/Q/H・バージョン1〜10）
    入力はブラウザの中だけで処理し、外部へ送らない。 */
 (function () {
   'use strict';
@@ -6291,6 +6586,24 @@ $('icFile').addEventListener('change', async e => {
     [292, 22, [[3, 36], [2, 37]], [6, 26, 46], 0],
     [346, 26, [[4, 43], [1, 44]], [6, 28, 50], 0]
   ];
+  // 誤り訂正の強さごとの表: [ブロックごとの誤り訂正コードワード数, [[ブロック数, データコードワード数], ...]]
+  // 強さは L（弱い・約7%）／M（標準・約15%）／Q（強い・約25%）／H（とても強い・約30%）。
+  // 強いほど入れられる長さは短くなる。形式情報の符号は L=01, M=00, Q=11, H=10。
+  var ECC_TABLE = {
+    L: [null, [7, [[1, 19]]], [10, [[1, 34]]], [15, [[1, 55]]], [20, [[1, 80]]],
+        [26, [[1, 108]]], [18, [[2, 68]]], [20, [[2, 78]]], [24, [[2, 97]]],
+        [30, [[2, 116]]], [18, [[2, 68], [2, 69]]]],
+    M: [null, [10, [[1, 16]]], [16, [[1, 28]]], [26, [[1, 44]]], [18, [[2, 32]]],
+        [24, [[2, 43]]], [16, [[4, 27]]], [18, [[4, 31]]], [22, [[2, 38], [2, 39]]],
+        [22, [[3, 36], [2, 37]]], [26, [[4, 43], [1, 44]]]],
+    Q: [null, [13, [[1, 13]]], [22, [[1, 22]]], [18, [[2, 17]]], [26, [[2, 24]]],
+        [18, [[2, 15], [2, 16]]], [24, [[4, 19]]], [18, [[2, 14], [4, 15]]], [22, [[4, 18], [2, 19]]],
+        [20, [[4, 16], [4, 17]]], [24, [[6, 19], [2, 20]]]],
+    H: [null, [17, [[1, 9]]], [28, [[1, 16]]], [22, [[2, 13]]], [16, [[4, 9]]],
+        [22, [[2, 11], [2, 12]]], [28, [[4, 15]]], [26, [[4, 13], [1, 14]]], [26, [[4, 14], [2, 15]]],
+        [24, [[4, 12], [4, 13]]], [28, [[6, 15], [2, 16]]]]
+  };
+  var EC_FORMAT = { L: 1, M: 0, Q: 3, H: 2 };
   // GF(256) の指数・対数表（原始多項式 x^8+x^4+x^3+x^2+1）
   var EXP = new Array(512), LOG = new Array(256);
   (function () {
@@ -6318,18 +6631,18 @@ $('icFile').addEventListener('change', async e => {
     });
     return res;
   }
-  function dataCapacity(version) {
-    var groups = TABLE[version][2], total = 0;
+  function dataCapacity(version, level) {
+    var groups = ECC_TABLE[level || 'M'][version][1], total = 0;
     groups.forEach(function (g) { total += g[0] * g[1]; });
     return total;
   }
-  function byteCapacity(version) {
+  function byteCapacity(version, level) {
     var headerBits = 4 + (version <= 9 ? 8 : 16);
-    return Math.floor((dataCapacity(version) * 8 - headerBits) / 8);
+    return Math.floor((dataCapacity(version, level) * 8 - headerBits) / 8);
   }
   // データコードワード列（埋め草まで含む）を作る
-  function makeDataCodewords(bytes, version) {
-    var capBits = dataCapacity(version) * 8, bits = [];
+  function makeDataCodewords(bytes, version, level) {
+    var capBits = dataCapacity(version, level) * 8, bits = [];
     function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
     push(0x4, 4);                       // バイトモード
     push(bytes.length, version <= 9 ? 8 : 16);
@@ -6348,9 +6661,9 @@ $('icFile').addEventListener('change', async e => {
     return out;
   }
   // ブロック分け・誤り訂正・並べ替えをして最終ビット列にする
-  function makeFinalBits(bytes, version) {
-    var t = TABLE[version], eccLen = t[1], groups = t[2];
-    var data = makeDataCodewords(bytes, version);
+  function makeFinalBits(bytes, version, level) {
+    var t = TABLE[version], ecc = ECC_TABLE[level || 'M'][version], eccLen = ecc[0], groups = ecc[1];
+    var data = makeDataCodewords(bytes, version, level);
     var blocks = [], pos = 0;
     groups.forEach(function (g) {
       for (var i = 0; i < g[0]; i++) {
@@ -6437,14 +6750,14 @@ $('icFile').addEventListener('change', async e => {
       if (!matrix.fn[y][x] && maskBit(mask, x, y)) matrix.mod[y][x] ^= 1;
     }
   }
-  function formatBits(mask) {
-    var data = (0 << 3) | mask; // 誤り訂正レベルM = 00
+  function formatBits(mask, level) {
+    var data = (EC_FORMAT[level || 'M'] << 3) | mask;
     var rem = data;
     for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
     return ((data << 10) | rem) ^ 0x5412;
   }
-  function drawFormat(matrix, mask) {
-    var size = matrix.size, bits = formatBits(mask);
+  function drawFormat(matrix, mask, level) {
+    var size = matrix.size, bits = formatBits(mask, level);
     function bit(i) { return (bits >>> i) & 1; }
     var i;
     for (i = 0; i <= 5; i++) matrix.mod[i][8] = bit(i);
@@ -6506,25 +6819,27 @@ $('icFile').addEventListener('change', async e => {
     return score;
   }
   // 文字列からQRコードのマス目（0/1の二次元配列）を作る。長すぎる場合は null。
-  function encode(text) {
+  function encode(text, level) {
+    level = ECC_TABLE[level] ? level : 'M';
     var bytes = Array.from(new TextEncoder().encode(text));
     var version = 0;
-    for (var v = 1; v <= 10; v++) { if (bytes.length <= byteCapacity(v)) { version = v; break; } }
+    for (var v = 1; v <= 10; v++) { if (bytes.length <= byteCapacity(v, level)) { version = v; break; } }
     if (version === 0) return null;
-    var bits = makeFinalBits(bytes, version);
+    var bits = makeFinalBits(bytes, version, level);
     var best = null, bestScore = Infinity;
     for (var mask = 0; mask < 8; mask++) {
       var matrix = makeMatrix(version);
       placeData(matrix, bits);
       applyMask(matrix, mask);
-      drawFormat(matrix, mask);
+      drawFormat(matrix, mask, level);
       drawVersion(matrix, version);
       var score = penalty(matrix.mod, matrix.size);
       if (score < bestScore) { bestScore = score; best = matrix; }
     }
-    return { modules: best.mod, size: best.size, version: version, byteLength: bytes.length };
+    return { modules: best.mod, size: best.size, version: version, byteLength: bytes.length, level: level };
   }
-  var api = { encode: encode, maxBytes: byteCapacity(10) };
+  var api = { encode: encode, maxBytes: byteCapacity(10, 'M'),
+    maxBytesFor: function (level) { return byteCapacity(10, ECC_TABLE[level] ? level : 'M'); } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof window !== 'undefined') window.KantanQR = api;
 })();
@@ -6535,6 +6850,8 @@ $('icFile').addEventListener('change', async e => {
       var seg = $('qrKind');
       if (!seg) return;
       function escWifi(s){ return s.replace(/([\\;,:"])/g, '\\$1'); }
+      function escVcard(s){ return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n'); }
+      function cleanTel(s){ return s.replace(/[\s\-()]/g, ''); }
       function payload(){
         if (kind === 'wifi') {
           var ssid = $('qrSsid').value.trim();
@@ -6544,7 +6861,50 @@ $('icFile').addEventListener('change', async e => {
           if (sec === 'nopass') return 'WIFI:T:nopass;S:' + escWifi(ssid) + ';;';
           return 'WIFI:T:' + sec + ';S:' + escWifi(ssid) + ';P:' + escWifi(pass) + ';;';
         }
+        if (kind === 'contact') {
+          var name = $('qrContactName').value.trim();
+          if (!name) return '';
+          var lines = ['BEGIN:VCARD', 'VERSION:3.0', 'N:' + escVcard(name) + ';;;;', 'FN:' + escVcard(name)];
+          var org = $('qrContactOrg').value.trim();
+          var tel = cleanTel($('qrContactTel').value.trim());
+          var mail = $('qrContactMail').value.trim();
+          var url = $('qrContactUrl').value.trim();
+          if (org) lines.push('ORG:' + escVcard(org));
+          if (tel) lines.push('TEL;TYPE=CELL:' + tel);
+          if (mail) lines.push('EMAIL:' + mail);
+          if (url) lines.push('URL:' + url);
+          lines.push('END:VCARD');
+          return lines.join('\n');
+        }
+        if (kind === 'mail') {
+          var addr = $('qrMailAddr').value.trim();
+          if (!addr || addr.indexOf('@') < 0) return '';
+          var params = [];
+          var subject = $('qrMailSubject').value.trim();
+          var body = $('qrMailBody').value.trim();
+          if (subject) params.push('subject=' + encodeURIComponent(subject));
+          if (body) params.push('body=' + encodeURIComponent(body));
+          return 'mailto:' + addr + (params.length ? '?' + params.join('&') : '');
+        }
+        if (kind === 'tel') {
+          var num = cleanTel($('qrTelNumber').value.trim());
+          if (num.replace(/\D/g, '').length < 3) return '';
+          return 'tel:' + num;
+        }
         return $('qrText').value.trim();
+      }
+      function emptyMessage(){
+        if (kind === 'wifi') return 'ネットワーク名（SSID）を入れると、QRコードが表示されます。';
+        if (kind === 'contact') return '名前を入れると、QRコードが表示されます。';
+        if (kind === 'mail') return $('qrMailAddr').value.trim() ? 'メールアドレスの形を確認してください（@が必要です）。' : 'メールアドレスを入れると、QRコードが表示されます。';
+        if (kind === 'tel') return '電話番号を入れると、QRコードが表示されます。';
+        return 'URLや文章を入れると、QRコードが表示されます。';
+      }
+      function summary(text){
+        if (kind === 'contact') return '「' + $('qrContactName').value.trim() + '」の連絡先を登録できます。';
+        if (kind === 'mail') return '「' + $('qrMailAddr').value.trim() + '」宛てのメール作成画面が開きます。';
+        if (kind === 'tel') return '「' + $('qrTelNumber').value.trim() + '」へ電話をかける画面が開きます。';
+        return '「' + (text.length > 40 ? text.slice(0, 40) + '…' : text) + '」になります。';
       }
       function draw(canvas, result, target){
         var total = result.size + 8; // 周りの余白4マス分を含む
@@ -6553,9 +6913,9 @@ $('icFile').addEventListener('change', async e => {
         canvas.height = total * scale;
         var ctx = canvas.getContext('2d');
         if (!ctx) return canvas.width;
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = bgColor();
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = fgColor();
         for (var y = 0; y < result.size; y++) {
           for (var x = 0; x < result.size; x++) {
             if (result.modules[y][x]) ctx.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale);
@@ -6564,31 +6924,62 @@ $('icFile').addEventListener('change', async e => {
         return canvas.width;
       }
       var current = null;
+      function fgColor(){ var el = $('qrFg'); return el ? el.value : '#000000'; }
+      function bgColor(){ var el = $('qrBg'); return el ? el.value : '#ffffff'; }
+      function luminance(hex){
+        function chan(v){ v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+        var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+        return 0.2126 * chan(r) + 0.7152 * chan(g) + 0.0722 * chan(b);
+      }
+      function colorNote(){
+        var el = $('qrColorNote'); if (!el) return;
+        var lf = luminance(fgColor()), lb = luminance(bgColor());
+        var ratio = (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05);
+        var r = ratio.toFixed(1);
+        if (lf >= lb) {
+          el.textContent = '注意：模様の色が背景の色より明るい組み合わせです（明るさの差は' + r + '）。この反転した形は読み取れないことが多いため、模様は濃い色、背景は白に近い色にしてください。';
+        } else if (ratio < 4.5) {
+          el.textContent = '注意：模様と背景の明るさの差は' + r + 'で、対比が弱い組み合わせです（4.5以上が目安）。読み取りにくくなることがあるため、模様をもっと濃くするか、背景を白に近づけてください。';
+        } else {
+          el.textContent = '模様と背景の明るさの差は' + r + 'です（4.5以上が目安）。色を変えた場合も、配る前にスマホのカメラで読み取って確かめてください。';
+        }
+      }
+      function ecLevel(){ var el = $('qrEc'); return el ? el.value : 'M'; }
+      function ecNote(){
+        var el = $('qrEcNote'); if (!el) return;
+        var max = window.KantanQR.maxBytesFor(ecLevel());
+        el.textContent = 'この強さでは半角で' + max + '文字まで入れられます（日本語は1文字で3つ分）。強くするほど汚れ・欠けに強くなりますが、入れられる長さは短くなり、同じ内容でも模様が細かくなります。屋外や汚れやすい場所に貼る場合は「強い」以上、画面で見せるだけなら「標準」で十分です。模様の上にロゴや文字を重ねる使い方には対応していません。';
+      }
       function update(){
+        ecNote();
+        colorNote();
         var text = payload();
         var note = $('qrNote');
         var canvas = $('qrCanvas');
         var btn = $('qrDownload');
         var svgBtn = $('qrDownloadSvg');
+        var verifyBtn = $('qrVerify');
+        var verifyNote = $('qrVerifyNote');
+        if (verifyNote) verifyNote.textContent = '';
         if (!text) {
           current = null;
           var ctx = canvas.getContext('2d');
           if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-          note.textContent = kind === 'wifi' ? 'ネットワーク名（SSID）を入れると、QRコードが表示されます。' : 'URLや文章を入れると、QRコードが表示されます。';
-          btn.disabled = true; if (svgBtn) svgBtn.disabled = true;
+          note.textContent = emptyMessage();
+          btn.disabled = true; if (svgBtn) svgBtn.disabled = true; if (verifyBtn) verifyBtn.disabled = true;
           return;
         }
-        var result = window.KantanQR.encode(text);
+        var result = window.KantanQR.encode(text, ecLevel());
         if (!result) {
           current = null;
-          note.textContent = '内容が長すぎてQRコードにできません。半角で' + window.KantanQR.maxBytes + '文字まで（日本語は1文字で3つ分として数えます）に短くしてください。';
-          btn.disabled = true; if (svgBtn) svgBtn.disabled = true;
+          note.textContent = '内容が長すぎてQRコードにできません。この強さでは半角で' + window.KantanQR.maxBytesFor(ecLevel()) + '文字まで（強さを弱くすると長く入れられます）（日本語は1文字で3つ分として数えます）に短くしてください。';
+          btn.disabled = true; if (svgBtn) svgBtn.disabled = true; if (verifyBtn) verifyBtn.disabled = true;
           return;
         }
         current = result;
         draw(canvas, result, 280);
-        note.textContent = '読み取ると「' + (text.length > 40 ? text.slice(0, 40) + '…' : text) + '」になります。入力した内容は外部に送られません。';
-        btn.disabled = false; if (svgBtn) svgBtn.disabled = false;
+        note.textContent = '読み取ると' + summary(text) + '入力した内容は外部に送られません。';
+        btn.disabled = false; if (svgBtn) svgBtn.disabled = false; if (verifyBtn) verifyBtn.disabled = false;
       }
       seg.addEventListener('click', function(e){
         var b = e.target.closest('button[data-mode]');
@@ -6597,11 +6988,38 @@ $('icFile').addEventListener('change', async e => {
         Array.prototype.forEach.call(seg.querySelectorAll('button'), function(x){ x.classList.toggle('active', x === b); });
         $('qrTextField').hidden = kind !== 'text';
         $('qrWifiFields').hidden = kind !== 'wifi';
+        $('qrContactFields').hidden = kind !== 'contact';
+        $('qrMailFields').hidden = kind !== 'mail';
+        $('qrTelFields').hidden = kind !== 'tel';
         update();
       });
-      ['qrText', 'qrSsid', 'qrWifiPass', 'qrWifiSec'].forEach(function(id){
+      ['qrText', 'qrSsid', 'qrWifiPass', 'qrWifiSec', 'qrContactName', 'qrContactOrg', 'qrContactTel', 'qrContactMail', 'qrContactUrl', 'qrMailAddr', 'qrMailSubject', 'qrMailBody', 'qrTelNumber', 'qrEc', 'qrFg', 'qrBg'].forEach(function(id){
         $(id).addEventListener('input', update);
         $(id).addEventListener('change', update);
+      });
+      var qrVerifyBtn = $('qrVerify');
+      if (qrVerifyBtn) qrVerifyBtn.addEventListener('click', function(){
+        var vnote = $('qrVerifyNote');
+        var expected = payload();
+        if (!current || !expected || !vnote) return;
+        var fallback = 'このブラウザでは、端末の中での読み取り確認に対応していません。スマホのカメラで読み取って確かめてください。';
+        if (typeof BarcodeDetector === 'undefined') { vnote.textContent = fallback; return; }
+        var detector;
+        try { detector = new BarcodeDetector({ formats: ['qr_code'] }); }
+        catch (e) { vnote.textContent = fallback; return; }
+        vnote.textContent = '読み取っています…';
+        detector.detect($('qrCanvas')).then(function(codes){
+          if (!codes || !codes.length) {
+            vnote.textContent = 'この画面のQRコードを読み取れませんでした。内容を短くして作り直すか、スマホのカメラで読み取って確かめてください。';
+            return;
+          }
+          var got = codes[0].rawValue || '';
+          if (got === expected) {
+            vnote.textContent = '読み取り確認できました。QRコードの中身は入力した内容と一致しています。印刷したものも、配る前にスマホのカメラで確かめてください。';
+          } else {
+            vnote.textContent = '読み取れた中身が入力と一致しませんでした。内容を短くして作り直し、スマホのカメラでも確かめてください。';
+          }
+        }).catch(function(){ vnote.textContent = fallback; });
       });
       $('qrDownload').addEventListener('click', function(){
         if (!current) return;
@@ -6636,7 +7054,7 @@ $('icFile').addEventListener('change', async e => {
             path += 'M' + (start + 4) + ' ' + (y + 4) + 'h' + (x - start) + 'v1H' + (start + 4) + 'z';
           }
         }
-        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="512" height="512"><rect width="100%" height="100%" fill="#ffffff"/><path d="' + path + '" fill="#000000"/></svg>';
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="512" height="512"><rect width="100%" height="100%" fill="' + bgColor() + '"/><path d="' + path + '" fill="' + fgColor() + '"/></svg>';
         var blob = new Blob([svg], { type: 'image/svg+xml' });
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
