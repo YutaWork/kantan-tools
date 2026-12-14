@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://kantanlab.com/tools/paytax/" />
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年収500万円の手取りはいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "40〜64歳・扶養なしの目安では、年間の手取りは約389万円、月平均は約32万5千円です。健康保険組合や住んでいる自治体、各種控除で実際の金額は変わります。"}}, {"@type": "Question", "name": "月給から手取りを計算できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「月給から計算」を選び、月給と賞与の見込み（月給の何か月分か）を入れると、年収に換算して年間の手取りと月平均の目安を出します。毎月の給与明細の手取りそのものではありません。住民税は前年の所得で決まるためです。"}}, {"@type": "Question", "name": "2026年分の料率で計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。健康保険料は協会けんぽの全国平均（本人負担4.95%）、介護保険は40〜64歳で本人負担0.81%、子ども・子育て支援金は本人負担0.115%、雇用保険は本人負担0.50%（一般の事業）です。所得税の基礎控除と給与所得控除の最低保障額（74万円）も2026年分の金額を使っています。結果は概算で、最終更新は2026年12月14日です。社会保険料は年収へ料率を直接掛ける近似のため、給与明細とは差が出ます。"}}, {"@type": "Question", "name": "ふるさと納税の上限はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "住民税の所得割の20%を上限として、所得税の減額分も合わせて逆算しています。住宅ローン控除を受けている場合などは上限が下がります。"}}, {"@type": "Question", "name": "賞与の手取りの所得税はどう決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "国税庁の「賞与に対する源泉徴収税率の算出率の表」（2026年分）を使い、前月の給料（社会保険料を引いた後）の金額から率を決めています。この表は扶養人数0人の場合の率です。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、年収や月給が外部に送信されることはありません。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年収500万円の手取りはいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "40〜64歳・扶養なしの目安では、年間の手取りは約389万円、月平均は約32万5千円です。介護保険料（年40,500円）が含まれるため、40歳未満の条件では約393万円と約3万4千円多くなります。標準報酬月額の等級、都道府県や健康保険組合ごとの料率、住民税の調整控除、各種控除でも実際の金額は変わります。差の内訳は早見表の下に書いています。"}}, {"@type": "Question", "name": "月給から手取りを計算できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「月給から計算」を選び、月給と賞与の見込み（月給の何か月分か）を入れると、年収に換算して年間の手取りと月平均の目安を出します。毎月の給与明細の手取りそのものではありません。住民税は前年の所得で決まるためです。"}}, {"@type": "Question", "name": "2026年分の料率で計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。健康保険料は協会けんぽの全国平均（本人負担4.95%）、介護保険は40〜64歳で本人負担0.81%、子ども・子育て支援金は本人負担0.115%、雇用保険は本人負担0.50%（一般の事業）です。所得税の基礎控除と給与所得控除の最低保障額（74万円）も2026年分の金額を使っています。結果は概算で、最終更新は2026年12月14日です。社会保険料は年収へ料率を直接掛ける近似のため、給与明細とは差が出ます。"}}, {"@type": "Question", "name": "ふるさと納税の上限はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "住民税の所得割の20%を上限として、所得税の減額分も合わせて逆算しています。住宅ローン控除を受けている場合などは上限が下がります。"}}, {"@type": "Question", "name": "賞与の手取りの所得税はどう決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "国税庁の「賞与に対する源泉徴収税率の算出率の表」（2026年分）を使い、前月の給料（社会保険料を引いた後）の金額から率を決めています。この表は扶養人数0人の場合の率です。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、年収や月給が外部に送信されることはありません。"}}]}
 </script>
 <style>
 :root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
@@ -63,7 +63,7 @@ footer a{color:var(--ink-2)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
 .seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.seg.wrap-fit button{flex:0 1 auto}
+.seg.wrap-fit button{flex:0 1 auto}@media(max-width:640px){.seg.grid2{display:grid;grid-template-columns:1fr 1fr}.seg.grid2 button{min-width:0;padding-left:6px;padding-right:6px}.seg.grid2 button:last-child:nth-child(odd){grid-column:1/-1}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
 .btn.ghost{background:transparent;color:var(--accent-strong)}
 .btn.ghost:hover{background:var(--accent-soft)}
@@ -105,7 +105,7 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 <h1>給与・税金計算（手取り計算・2026年分）</h1>
 <p class="sub">給料から引かれる社会保険料と税金を計算し、手取りの概算を出します。2026年分の料率・控除を使い、最終更新は2026年12月14日です。ふるさと納税の上限、残業代、賞与の手取りも計算できます。</p>
 <p class="note">例：給与年収500万円・40〜64歳・扶養なしの場合、年間手取りの目安は約389万円です。</p>
-<div class="seg" id="paytaxSeg">
+<div class="seg grid2" id="paytaxSeg">
 <button data-mode="tedori" class="active">手取り計算</button><button data-mode="furusato">ふるさと納税</button><button data-mode="zangyo">残業代</button><button data-mode="bonus">賞与の手取り</button>
 </div>
 <div id="paytax-tedori">
@@ -194,6 +194,7 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
       <tr><td>700万円</td><td>約527万円</td><td>約43万9千円</td></tr>
       <tr><td>1,000万円</td><td>約721万円</td><td>約60万1千円</td></tr>
     </table></div>
+    <p class="note"><strong>他のサイトや給与明細と金額が違う理由（年収500万円の例）：</strong>このページの約389万円は40〜64歳・扶養なしの目安で、介護保険料（年収500万円では年40,500円）が含まれます。40歳未満の条件では介護保険料がかからず、税金の増え分を差し引いても手取りは約393万円と約3万4千円多くなります。条件が同じでも、①社会保険料は月給と賞与の配分で決まる標準報酬月額の等級で計算されるため、等級のもとになる額が年換算で10万円違うと保険料は年1万5千円ほど変わります。②健康保険の料率は都道府県や健康保険組合で違い、本人負担の率が0.1ポイント違うごとに年収500万円では年5,000円変わります。③住民税の調整控除は反映しておらず、給与所得控除の4,000円刻みと端数処理の差は合わせて数百円規模です。通勤手当の非課税分や、生命保険料控除・iDeCo・住宅ローン控除がある場合は、給与明細の手取りがこの目安より多くなることがあります。</p>
   </section>
 
   <section class="panel" aria-label="使い方">
@@ -212,7 +213,7 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
     <h2>よくある質問</h2>
     <dl class="faq">
       <dt>年収500万円の手取りはいくらですか？</dt>
-      <dd>40〜64歳・扶養なしの目安では、年間の手取りは約389万円、月平均は約32万5千円です。健康保険組合や住んでいる自治体、各種控除で実際の金額は変わります。</dd>
+      <dd>40〜64歳・扶養なしの目安では、年間の手取りは約389万円、月平均は約32万5千円です。介護保険料（年40,500円）が含まれるため、40歳未満の条件では約393万円と約3万4千円多くなります。標準報酬月額の等級、都道府県や健康保険組合ごとの料率、住民税の調整控除、各種控除でも実際の金額は変わります。差の内訳は早見表の下に書いています。</dd>
       <dt>月給から手取りを計算できますか？</dt>
       <dd>できます。「月給から計算」を選び、月給と賞与の見込み（月給の何か月分か）を入れると、年収に換算して年間の手取りと月平均の目安を出します。毎月の給与明細の手取りそのものではありません。住民税は前年の所得で決まるためです。</dd>
       <dt>2026年分の料率で計算していますか？</dt>

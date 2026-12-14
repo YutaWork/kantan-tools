@@ -63,7 +63,7 @@ footer a{color:var(--ink-2)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
 .seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.seg.wrap-fit button{flex:0 1 auto}
+.seg.wrap-fit button{flex:0 1 auto}@media(max-width:640px){.seg.grid2{display:grid;grid-template-columns:1fr 1fr}.seg.grid2 button{min-width:0;padding-left:6px;padding-right:6px}.seg.grid2 button:last-child:nth-child(odd){grid-column:1/-1}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
 .btn.ghost{background:transparent;color:var(--accent-strong)}
 .btn.ghost:hover{background:var(--accent-soft)}
@@ -105,7 +105,7 @@ footer a{color:var(--ink-2)}
             <h1>消費税・割引計算</h1>
             <p class="sub">税込・税抜の換算（10%・8%の軽減税率にも対応）と、割引後の価格、元の価格の逆算、10%と8%が混ざった合計ができます。端数処理（切り捨て・四捨五入・切り上げ）の比べも出ます。税込価格から消費税額だけを出すこともでき、よく使う金額の早見表もあります。</p>
 <p class="note">例：税抜1,000円に消費税10%を加えると、税込1,100円になります。10%分 税抜10,000円と8%分 税抜5,000円を合わせると、税抜15,000円・税1,400円・税込16,400円です。</p>
-            <div class="seg" id="taxMode">
+            <div class="seg grid2" id="taxMode">
               <button data-mode="tax" class="active">消費税</button>
               <button data-mode="off">割引</button>
               <button data-mode="back">元の価格を逆算</button>
