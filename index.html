@@ -213,6 +213,8 @@
       .resultbox { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-top: 6px; }
       .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
       .statgrid[hidden] { display: none; }
+      [hidden] { display: none !important; }
+      .pt-main .sval { display: block; font-size: 28px; font-weight: 700; margin-top: 2px; word-break: break-all; }
       .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
       .stat .slabel { font-size: 12px; font-weight: 700; color: var(--ink-2); }
       .stat .svalue { font-size: 21px; font-weight: 600; margin-top: 2px; word-break: break-all; }
@@ -1979,17 +1981,21 @@ Bさん</textarea></div><div class="btnrow"><button class="btn" id="choreRun">�
 <div class="row3" id="ptMonthlyRow" hidden>
 <label class="field">月給（総支給・円）<span class="withunit"><input type="text" id="ptMonthly" value="250000" inputmode="numeric"><span class="unit">円</span></span></label>
 <label class="field">賞与の見込み（月給の何か月分）<span class="withunit"><input type="number" id="ptBonusMonths" value="0" min="0" step="0.5"><span class="unit">か月分</span></span></label>
-<label class="field">換算した年収（自動で計算されます）<span class="withunit"><input type="text" id="ptConverted" value="-" readonly><span class="unit">円</span></span><span style="display:block;font-size:12px;color:var(--ink-2);margin-top:4px;font-weight:400">入力は不要です。月給×12か月＋賞与の見込み（月給×賞与の月数）で年収に直した額で、この額をもとに社会保険料と税金を計算します</span></label>
 </div>
 <p class="note" id="ptMonthlyNote" hidden>月給からの計算は「月給×12か月＋賞与の見込み」で年収に換算し、年間の手取りと月平均の目安を出します。毎月の給与明細の手取りそのものではありません（住民税は前年の所得で決まるためです）。賞与が分からない場合は0か月分のままにしてください。その分、年収は低めに出ます。</p>
 <div class="row3">
 <label class="field" id="ptIncomeField">年収（万円）<span class="withunit"><input type="text" id="ptIncome" value="500" inputmode="numeric"><span class="unit">万円</span><span style="display:block;font-size:12px;color:var(--ink-2);margin-top:4px">カンマ付きや円表記（例：30,000,000円）でも入力できます</span></span></label>
 <label class="field">年齢<select id="ptAge"><option value="u40">40歳未満</option><option value="m40" selected>40〜64歳</option><option value="o65">65歳以上</option></select></label>
-<label class="field">扶養人数（配偶者を含む）<select id="ptDep"><option value="0" selected>0人</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option></select></label>
+<label class="field">扶養人数（配偶者を含む）<select id="ptDep"><option value="0" selected>0人</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option></select><span style="display:block;font-size:12px;color:var(--ink-2);margin-top:4px;font-weight:400">16歳未満の子は数に入れません</span></label>
 </div>
-<div class="statgrid">
+<p class="note" id="ptConvertedLine" hidden>年収に換算すると約<span id="ptConverted">-</span>です（月給×12か月＋賞与の見込み）。この額をもとに社会保険料と税金を計算します。</p>
+<div class="statgrid pt-main">
 <div class="stat"><span class="slabel">手取り（年額）</span><span class="sval" id="ptTake">-</span></div>
 <div class="stat"><span class="slabel">手取り（月平均）</span><span class="sval" id="ptMonth">-</span></div>
+<div class="stat"><span class="slabel">手取り率（年収に対する割合）</span><span class="sval" id="ptRate">-</span></div>
+</div>
+<p class="note">手取り（月平均）は年額を12で割った目安です。毎月の給与明細の手取りとは差が出ます。</p>
+<div class="statgrid">
 <div class="stat"><span class="slabel">社会保険料の合計</span><span class="sval" id="ptSocialTotal">-</span></div>
 <div class="stat"><span class="slabel">健康保険料</span><span class="sval" id="ptHealth">-</span></div>
 <div class="stat"><span class="slabel">介護保険料</span><span class="sval" id="ptKaigo">-</span></div>
@@ -5869,7 +5875,7 @@ function ptRun(){
     var monthly = parseMoneyInput($('ptMonthly').value) || 0;
     var bonusMonths = parseFloat($('ptBonusMonths').value) || 0;
     income = monthly * 12 + monthly * bonusMonths;
-    $('ptConverted').value = Math.round(income).toLocaleString('ja-JP');
+    $('ptConverted').textContent = yen(Math.round(income));
   } else {
     income = (parseMoneyInput($('ptIncome').value, true) || 0) * 10000;
   }
@@ -5878,7 +5884,8 @@ function ptRun(){
   $('ptMonth').textContent = yen(Math.round(r.take / 12));
   $('ptSocialTotal').textContent = yen(Math.round(r.social.total));
   $('ptHealth').textContent = yen(Math.round(r.social.health));
-  $('ptKaigo').textContent = yen(Math.round(r.social.kaigo));
+  $('ptRate').textContent = income > 0 ? (r.take / income * 100).toFixed(1) + '%' : '-';
+  $('ptKaigo').textContent = r.social.kaigo > 0 ? yen(Math.round(r.social.kaigo)) : '対象外';
   $('ptPension').textContent = yen(Math.round(r.social.pension));
   $('ptKoyo').textContent = yen(Math.round(r.social.koyo));
   $('ptSupport').textContent = yen(Math.round(r.social.support));
@@ -5886,7 +5893,7 @@ function ptRun(){
   $('ptRtax').textContent = yen(Math.round(r.rtax));
 }
 ['ptIncome', 'ptAge', 'ptDep', 'ptMonthly', 'ptBonusMonths'].forEach(function(id){ $(id).addEventListener('input', ptRun); $(id).addEventListener('change', ptRun); });
-segWire('ptInputSeg', 'data-mode', function(v){ ptInputMode = v; $('ptMonthlyRow').hidden = v !== 'monthly'; $('ptMonthlyNote').hidden = v !== 'monthly'; $('ptIncomeField').hidden = v === 'monthly'; ptRun(); });
+segWire('ptInputSeg', 'data-mode', function(v){ ptInputMode = v; $('ptMonthlyRow').hidden = v !== 'monthly'; $('ptMonthlyNote').hidden = v !== 'monthly'; $('ptConvertedLine').hidden = v !== 'monthly'; $('ptIncomeField').hidden = v === 'monthly'; ptRun(); });
 ptRun();
 function fsRun(){
   var income = (parseMoneyInput($('fsIncome').value, true) || 0) * 10000;
