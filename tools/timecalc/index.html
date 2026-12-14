@@ -63,6 +63,7 @@ footer a{color:var(--ink-2)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
 .seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}@media(max-width:640px){.seg.grid2{display:grid;grid-template-columns:1fr 1fr}.seg.grid2 button{min-width:0;padding-left:6px;padding-right:6px}.seg.grid2 button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 2px)}.seg.grid2-sm button{font-size:min(12.5px,3.2vw);padding-left:2px;padding-right:2px}.seg.grid3{display:grid;grid-template-columns:1fr 1fr 1fr}.seg.grid3 button{min-width:0;padding-left:2px;padding-right:2px;font-size:min(13px,3vw);white-space:nowrap}.seg.grid32{display:grid;grid-template-columns:repeat(6,1fr)}.seg.grid32 button{grid-column:span 2;min-width:0;font-size:min(14px,3.4vw);white-space:nowrap;padding-left:2px;padding-right:2px}.seg.grid32 button:nth-child(n+4){grid-column:span 3}.seg.grid7{display:grid;grid-template-columns:repeat(12,1fr)}.seg.grid7 button{grid-column:span 3;min-width:0;padding-left:2px;padding-right:2px}.seg.grid7 button:nth-child(n+5){grid-column:span 4}}
 .seg.wrap-fit button{flex:0 1 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
 .btn.ghost{background:transparent;color:var(--accent-strong)}
@@ -114,7 +115,7 @@ table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
 <h1>時間の計算</h1>
 <p class="sub">2つの時刻の差と、時刻への足し算・引き算、休憩を引いた勤務時間の計算ができます。日をまたぐ夜勤にも対応しています。</p>
 <p class="note">例：9時30分から17時45分までは、8時間15分です。</p>
-<div class="seg" id="tcMode">
+<div class="seg grid3" id="tcMode">
   <button data-tmode="diff" class="active">時刻の差</button>
   <button data-tmode="add">時刻の計算</button>
   <button data-tmode="work">勤務時間</button>

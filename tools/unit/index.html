@@ -63,6 +63,7 @@ footer a{color:var(--ink-2)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
 .seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}@media(max-width:640px){.seg.grid2{display:grid;grid-template-columns:1fr 1fr}.seg.grid2 button{min-width:0;padding-left:6px;padding-right:6px}.seg.grid2 button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 2px)}.seg.grid2-sm button{font-size:min(12.5px,3.2vw);padding-left:2px;padding-right:2px}.seg.grid3{display:grid;grid-template-columns:1fr 1fr 1fr}.seg.grid3 button{min-width:0;padding-left:2px;padding-right:2px;font-size:min(13px,3vw);white-space:nowrap}.seg.grid32{display:grid;grid-template-columns:repeat(6,1fr)}.seg.grid32 button{grid-column:span 2;min-width:0;font-size:min(14px,3.4vw);white-space:nowrap;padding-left:2px;padding-right:2px}.seg.grid32 button:nth-child(n+4){grid-column:span 3}.seg.grid7{display:grid;grid-template-columns:repeat(12,1fr)}.seg.grid7 button{grid-column:span 3;min-width:0;padding-left:2px;padding-right:2px}.seg.grid7 button:nth-child(n+5){grid-column:span 4}}
 .seg.wrap-fit button{flex:0 1 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
 .btn.ghost{background:transparent;color:var(--accent-strong)}
@@ -105,7 +106,7 @@ footer a{color:var(--ink-2)}
             <h1>単位変換</h1>
             <p class="sub">インチ・フィート・ポンド・坪・畳・尺・升・貫などの尺貫法にも対応し、長さ・重さ・温度・面積・速さ・データ量・体積を相互に変換します。数値を入れるだけで即座に計算します。</p>
 <p class="note">例：1km＝1,000m、30℃＝86°F、1升＝約1.804リットル、1坪＝約3.306平方メートルに変換できます。</p>
-            <div class="seg" id="unitCats" role="tablist" aria-label="単位の種類">
+            <div class="seg grid7" id="unitCats" role="tablist" aria-label="単位の種類">
               <button data-cat="length" class="active">長さ</button>
               <button data-cat="weight">重さ</button>
               <button data-cat="temp">温度</button>

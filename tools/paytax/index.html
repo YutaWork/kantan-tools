@@ -139,6 +139,15 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 <div class="stat"><span class="slabel">所得税</span><span class="sval" id="ptItax">-</span></div>
 <div class="stat"><span class="slabel">住民税</span><span class="sval" id="ptRtax">-</span></div>
 </div>
+<p class="note"><strong>給与明細と合わないときの確認リスト：</strong>この計算は年収から社会保険料と税金を概算する目安です。明細と違うときは、次の点を確認してください。</p>
+<ul class="note" style="margin-top:4px;padding-left:20px;line-height:1.7">
+<li><strong>入力の条件：</strong>年齢の区分（40歳以上は介護保険料がかかります）、扶養人数、賞与の月数が明細と合っているか。年収に残業代や賞与を含めたかでも変わります。</li>
+<li><strong>通勤手当：</strong>通勤手当は決められた範囲内なら所得税・住民税がかからないため、年収に含めるとこの目安より実際の手取りが多くなることがあります。</li>
+<li><strong>生命保険料などの控除：</strong>生命保険料控除・地震保険料控除・医療費控除があると、年末調整や確定申告で所得税・住民税が下がり、手取りはこの目安より多くなります。</li>
+<li><strong>iDeCo（個人型確定拠出年金）：</strong>掛金は全額が所得控除になるため、所得税・住民税が下がります。掛金そのものは手取りから出ていく点も合わせて見てください。</li>
+<li><strong>住宅ローン控除：</strong>所得税から直接引かれ、引ききれない分は住民税からも引かれる場合があります（上限があります）。</li>
+<li><strong>住民税の時期：</strong>住民税は前年の所得で決まり、6月から翌年5月まで引かれます。転職した年や収入が変わった直後は、月平均の目安と明細が合いません。入社1年目は住民税が引かれないこともあります。</li>
+</ul>
 </div>
 <div id="paytax-furusato" hidden>
 <div class="row3">
@@ -184,15 +193,25 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 
   <section class="panel" aria-label="年収別の手取り早見表">
     <h2>年収別の手取り早見表（2026年分の目安）</h2>
-    <p class="note">40〜64歳・扶養なしの場合の年間の手取りの目安です。上の計算と同じ条件で出しています。</p>
-    <div class="tablescroll"><table class="data">
-      <tr><th>年収</th><th>手取り（年額）</th><th>手取り（月平均）</th></tr>
-      <tr><td>300万円</td><td>約239万円</td><td>約19万9千円</td></tr>
-      <tr><td>400万円</td><td>約315万円</td><td>約26万2千円</td></tr>
-      <tr><td>500万円</td><td>約389万円</td><td>約32万5千円</td></tr>
-      <tr><td>600万円</td><td>約462万円</td><td>約38万5千円</td></tr>
-      <tr><td>700万円</td><td>約527万円</td><td>約43万9千円</td></tr>
-      <tr><td>1,000万円</td><td>約721万円</td><td>約60万1千円</td></tr>
+    <p class="note" id="ptTableNote">40〜64歳・扶養なし・賞与なしの場合の年間の目安です。上の計算と同じ条件で出しています。金額は万円単位（小数第1位まで）で、社会保険料・所得税・住民税・手取りを合わせると年収になります（丸めのため0.1万円ほどずれる場合があります）。手取り率は手取り÷年収です。表は横にスクロールできます。</p>
+    <p class="note" style="margin-bottom:4px"><strong>年齢</strong></p>
+    <div class="seg" id="ptTableAgeSeg" style="margin-bottom:8px">
+    <button type="button" data-age="u40" aria-pressed="false">40歳未満（介護保険料なし）</button><button type="button" data-age="m40" class="active" aria-pressed="true">40〜64歳（介護保険料あり）</button>
+    </div>
+    <p class="note" style="margin-bottom:4px"><strong>賞与</strong></p>
+    <div class="seg" id="ptTableBonusSeg" style="margin-bottom:8px">
+    <button type="button" data-bonus="none" class="active" aria-pressed="true">賞与なし</button><button type="button" data-bonus="four" aria-pressed="false">賞与あり（年4か月分）</button>
+    </div>
+    <div class="tablescroll"><table class="data" style="min-width:640px">
+      <thead><tr><th>年収</th><th>社会保険料</th><th>所得税</th><th>住民税</th><th>手取り（年額）</th><th>手取り率</th><th id="ptTableMonthHead">手取り（月平均）</th></tr></thead>
+      <tbody id="ptTableBody">
+      <tr><td>300万円</td><td>約46.6万円</td><td>約2.6万円</td><td>約11.7万円</td><td>約239.1万円</td><td>79.7%</td><td>約19.9万円</td></tr>
+      <tr><td>400万円</td><td>約62.1万円</td><td>約5.6万円</td><td>約17.6万円</td><td>約314.7万円</td><td>78.7%</td><td>約26.2万円</td></tr>
+      <tr><td>500万円</td><td>約77.6万円</td><td>約8.9万円</td><td>約24.0万円</td><td>約389.4万円</td><td>77.9%</td><td>約32.5万円</td></tr>
+      <tr><td>600万円</td><td>約93.2万円</td><td>約14.4万円</td><td>約30.5万円</td><td>約461.9万円</td><td>77.0%</td><td>約38.5万円</td></tr>
+      <tr><td>700万円</td><td>約108.7万円</td><td>約26.7万円</td><td>約37.3万円</td><td>約527.3万円</td><td>75.3%</td><td>約43.9万円</td></tr>
+      <tr><td>1,000万円</td><td>約135.1万円</td><td>約80.5万円</td><td>約63.2万円</td><td>約721.2万円</td><td>72.1%</td><td>約60.1万円</td></tr>
+      </tbody>
     </table></div>
     <p class="note"><strong>他のサイトや給与明細と金額が違う理由（年収500万円の例）：</strong>このページの約389万円は40〜64歳・扶養なしの目安で、介護保険料（年収500万円では年40,500円）が含まれます。40歳未満の条件では介護保険料がかからず、税金の増え分を差し引いても手取りは約393万円と約3万4千円多くなります。条件が同じでも、①社会保険料は月給と賞与の配分で決まる標準報酬月額の等級で計算されるため、等級のもとになる額が年換算で10万円違うと保険料は年1万5千円ほど変わります。②健康保険の料率は都道府県や健康保険組合で違い、本人負担の率が0.1ポイント違うごとに年収500万円では年5,000円変わります。③住民税の調整控除は反映しておらず、給与所得控除の4,000円刻みと端数処理の差は合わせて数百円規模です。通勤手当の非課税分や、生命保険料控除・iDeCo・住宅ローン控除がある場合は、給与明細の手取りがこの目安より多くなることがあります。</p>
   </section>
@@ -398,6 +417,42 @@ function bnRun(){
 }
 ['bnBonus', 'bnPrev', 'bnAge'].forEach(function(id){ $(id).addEventListener('input', bnRun); $(id).addEventListener('change', bnRun); });
 bnRun();
+/* 早見表の条件切り替え（W14-257）：計算は ptCalc のまま、表示だけ切り替える */
+var ptTableAge = 'm40';
+var ptTableBonus = false;
+function ptMan(n){ return '約' + (n / 10000).toFixed(1) + '万円'; }
+function ptTableRender(){
+  var rows = '';
+  [300, 400, 500, 600, 700, 1000].forEach(function(man){
+    var income = man * 10000;
+    var r = ptCalc(income, ptTableAge, 0);
+    var month = ptTableBonus ? r.take / 16 : r.take / 12;
+    rows += '<tr><td>' + man.toLocaleString('ja-JP') + '万円</td><td>' + ptMan(r.social.total) +
+      '</td><td>' + ptMan(r.itax) + '</td><td>' + ptMan(r.rtax) + '</td><td>' + ptMan(r.take) +
+      '</td><td>' + (r.take / income * 100).toFixed(1) + '%</td><td>' + ptMan(month) + '</td></tr>';
+  });
+  $('ptTableBody').innerHTML = rows;
+  $('ptTableMonthHead').textContent = ptTableBonus ? '毎月の給与の手取り目安' : '手取り（月平均）';
+  var ageText = ptTableAge === 'm40' ? '40〜64歳（介護保険料あり）' : '40歳未満（介護保険料なし）';
+  $('ptTableNote').textContent = ageText + '・扶養なし・' + (ptTableBonus ? '賞与あり（年4か月分）' : '賞与なし') +
+    'の場合の年間の目安です。上の計算と同じ条件で出しています。金額は万円単位（小数第1位まで）で、社会保険料・所得税・住民税・手取りを合わせると年収になります（丸めのため0.1万円ほどずれる場合があります）。手取り率は手取り÷年収です。表は横にスクロールできます。' +
+    (ptTableBonus ? '賞与ありは、年収のうち月給12か月分と賞与4か月分とみなした表示です。年額は賞与なしと同じ計算です（社会保険料は年収へ料率を掛ける近似のため、配分では年額は変わりません）。右端は年額の手取りを16で割った単純配分の目安で、住民税は賞与からは引かれないため、実際の毎月の給与の手取りはこの目安より少なく、賞与の手取りは多くなります。' : '');
+}
+function ptTableWire(id, attr, cb){
+  var box = $(id);
+  Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){
+        x.classList.remove('active'); x.setAttribute('aria-pressed', 'false');
+      });
+      b.classList.add('active'); b.setAttribute('aria-pressed', 'true');
+      cb(b.getAttribute(attr));
+      ptTableRender();
+    });
+  });
+}
+ptTableWire('ptTableAgeSeg', 'data-age', function(v){ ptTableAge = v; });
+ptTableWire('ptTableBonusSeg', 'data-bonus', function(v){ ptTableBonus = v === 'four'; });
 segWire('paytaxSeg', 'data-mode', function(v){
   ['tedori', 'furusato', 'zangyo', 'bonus'].forEach(function(k){ $('paytax-' + k).hidden = k !== v; });
 });

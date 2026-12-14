@@ -63,7 +63,7 @@ footer a{color:var(--ink-2)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
 .seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-.seg.wrap-fit button{flex:0 1 auto}@media(max-width:640px){.seg.grid2{display:grid;grid-template-columns:1fr 1fr}.seg.grid2 button{min-width:0;padding-left:6px;padding-right:6px}.seg.grid2 button:last-child:nth-child(odd){grid-column:1/-1}}
+.seg.wrap-fit button{flex:0 1 auto}@media(max-width:640px){.seg.grid2{display:grid;grid-template-columns:1fr 1fr}.seg.grid2 button{min-width:0;padding-left:6px;padding-right:6px}.seg.grid2 button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 2px)}.seg.grid2-sm button{font-size:min(12.5px,3.2vw);padding-left:2px;padding-right:2px}.seg.grid3{display:grid;grid-template-columns:1fr 1fr 1fr}.seg.grid3 button{min-width:0;padding-left:2px;padding-right:2px;font-size:min(13px,3vw);white-space:nowrap}.seg.grid32{display:grid;grid-template-columns:repeat(6,1fr)}.seg.grid32 button{grid-column:span 2;min-width:0;font-size:min(14px,3.4vw);white-space:nowrap;padding-left:2px;padding-right:2px}.seg.grid32 button:nth-child(n+4){grid-column:span 3}.seg.grid7{display:grid;grid-template-columns:repeat(12,1fr)}.seg.grid7 button{grid-column:span 3;min-width:0;padding-left:2px;padding-right:2px}.seg.grid7 button:nth-child(n+5){grid-column:span 4}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
 .btn.ghost{background:transparent;color:var(--accent-strong)}
 .btn.ghost:hover{background:var(--accent-soft)}
@@ -126,7 +126,7 @@ table.datatbl th{background:var(--surface-2)}
 <h1>タイマー</h1>
             <p class="sub">1分・3分・5分などの時間をワンタップで設定できるカウントダウンタイマーと、ラップ付きのストップウォッチ、作業25分・休憩5分を繰り返すポモドーロタイマーです。4回ごとに15分の長い休憩が入ります。作業・休憩・長い休憩の長さは自由に変えられ、終わった回数も表示します。終了すると音でお知らせします。</p>
             <p class="note">例：5分にすると、05:00から1秒ずつ減っていきます。</p>
-            <div class="seg grid2" id="timerMode">
+            <div class="seg grid3" id="timerMode">
               <button data-tmode="count" class="active">タイマー</button>
               <button data-tmode="watch">ストップウォッチ</button>
               <button data-tmode="pomo">ポモドーロ</button>

@@ -63,6 +63,7 @@ footer a{color:var(--ink-2)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
 .seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}@media(max-width:640px){.seg.grid2{display:grid;grid-template-columns:1fr 1fr}.seg.grid2 button{min-width:0;padding-left:6px;padding-right:6px}.seg.grid2 button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 2px)}.seg.grid2-sm button{font-size:min(12.5px,3.2vw);padding-left:2px;padding-right:2px}.seg.grid3{display:grid;grid-template-columns:1fr 1fr 1fr}.seg.grid3 button{min-width:0;padding-left:2px;padding-right:2px;font-size:min(13px,3vw);white-space:nowrap}.seg.grid32{display:grid;grid-template-columns:repeat(6,1fr)}.seg.grid32 button{grid-column:span 2;min-width:0;font-size:min(14px,3.4vw);white-space:nowrap;padding-left:2px;padding-right:2px}.seg.grid32 button:nth-child(n+4){grid-column:span 3}.seg.grid7{display:grid;grid-template-columns:repeat(12,1fr)}.seg.grid7 button{grid-column:span 3;min-width:0;padding-left:2px;padding-right:2px}.seg.grid7 button:nth-child(n+5){grid-column:span 4}}
 .seg.wrap-fit button{flex:0 1 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
 .btn.ghost{background:transparent;color:var(--accent-strong)}
@@ -105,7 +106,7 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 <h1>割合計算（パーセント計算）</h1>
 <p class="sub">「○○は△△の何％」「○○の△％はいくつ」「○○が△％にあたるときのもとの数」「前と比べて何％増えた・減った」「○○を△％増やす」の計算ができます。値引き後の価格は「消費税・割引計算」の道具で計算できます。</p>
 <p class="note">例：10,000円を10%増やすと11,000円になります。30は120の25%です。120が90になると、25%減ったことになります。10,000円の10%は1,000円です。30が25%にあたるとき、もとは120です。</p>
-<div class="seg" id="pctMode">
+<div class="seg grid32" id="pctMode">
 <button data-pmode="up" class="active">増やす</button>
 <button data-pmode="ratio">割合</button><button data-pmode="chg">前後を比べる</button><button data-pmode="of">○○の△％</button><button data-pmode="base">もとの数</button>
 </div>
