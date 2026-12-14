@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>文章比較｜修正前と修正後の違いを行ごとに色分け、テキスト差分チェック - Kantan Lab</title>
+<meta name="description" content="修正前と修正後の文章を貼って「比べる」を押すだけで、追加された行は緑、削除された行は赤で色分け表示されます。原稿の修正箇所の確認に使えます。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="文章比較｜修正前と修正後の違いを行ごとに色分け、テキスト差分チェック - Kantan Lab" />
+<meta property="og:description" content="修正前と修正後の文章を貼って「比べる」を押すだけで、追加された行は緑、削除された行は赤で色分け表示されます。原稿の修正箇所の確認に使えます。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/diff/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="文章比較｜修正前と修正後の違いを行ごとに色分け、テキスト差分チェック - Kantan Lab" />
+<meta name="twitter:description" content="修正前と修正後の文章を貼って「比べる」を押すだけで、追加された行は緑、削除された行は赤で色分け表示されます。原稿の修正箇所の確認に使えます。登録不要・無料で、入力は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/diff/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "文章比較はどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "「修正前の文章」と「修正後の文章」に、それぞれの文章を貼って「比べる」を押してください。行ごとに比べられ、追加された行は緑の「＋」、削除された行は赤の「−」で表示され、最後に追加と削除の行数が出ます。"}}, {"@type": "Question", "name": "1行の中で1文字だけ変わった場合はどう表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "比べる単位は行です。1文字だけ変わった行も、その行全体が削除（赤）と追加（緑）の2行として表示されます。文字ごとの色付けには対応していません。"}}, {"@type": "Question", "name": "行を入れ替えただけでも違いとして出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "出ることがあります。行の順番が変わると、移動した行が削除と追加として表示される場合があります。順番の変更そのものを示す表示はありません。"}}, {"@type": "Question", "name": "空の行や空白の違いも違いになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "なります。空の行の追加・削除や、行末の空白の有無も、行の内容の違いとして表示されます。見た目が同じでも違いとして出た場合は、空白が混ざっていないか確かめてください。"}}, {"@type": "Question", "name": "長い文章でも比べられますか？", "acceptedAnswer": {"@type": "Answer", "text": "比べられますが、行数が非常に多い文章では、結果の表示までに時間がかかることがあります。原稿の章ごとなど、区切って比べると見やすくなります。"}}, {"@type": "Question", "name": "入力した文章は保存・送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存も送信もされません。比べる処理はこの端末の中だけで行われ、ページを開き直すと入力は初期の例に戻ります。大切な文章は別に保管しておいてください。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+.diffadd{background:#e6f4ea;border-radius:4px}
+.diffdel{background:#fdecea;border-radius:4px}
+.diffrow{padding:2px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;white-space:pre-wrap;word-break:break-all}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 文章 › 文章比較</nav>
+
+<section class="panel" aria-label="文章比較">
+<h1>文章比較</h1>
+<p class="sub">修正前と修正後の文章を行ごとに比べて、変わった行に色を付けます。追加された行は緑の「＋」、削除された行は赤の「−」で表示され、原稿の修正箇所の確認に使えます。入力は外部に送られず、この端末の中だけで処理されます。</p>
+<p class="note">例：修正前が「明日も晴れでしょう。」、修正後が「明日は雨でしょう。」なら、その行だけ色が付いて分かります。</p>
+<div class="field"><label>修正前の文章</label><textarea class="ta" id="diffA" rows="5">今日は晴れです。
+明日も晴れでしょう。
+明後日は未定です。</textarea></div><div class="field"><label>修正後の文章</label><textarea class="ta" id="diffB" rows="5">今日は晴れです。
+明日は雨でしょう。
+明後日は未定です。</textarea></div><div class="btnrow"><button class="btn" id="diffRun">比べる</button><button class="btn plain sm" id="diffClear" type="button">入力をクリア</button></div><p class="note">緑の「＋」の行が追加、赤の「−」の行が削除です。</p><p class="note" id="diffNote" hidden></p><div id="diffOut" style="margin-top:10px"></div>
+</section>
+
+  <section class="panel" aria-label="表示の見方の早見表">
+    <h2>表示の見方の早見表</h2>
+    <div class="tablescroll"><table class="data">
+      <tr><th>表示</th><th>意味</th><th>例</th></tr>
+      <tr><td>色なしの行</td><td>修正前と修正後で同じ行</td><td>今日は晴れです。</td></tr>
+      <tr><td>赤の「−」の行</td><td>修正前にあって、修正後になくなった行（削除）</td><td>− 明日も晴れでしょう。</td></tr>
+      <tr><td>緑の「＋」の行</td><td>修正後で新しく増えた行（追加）</td><td>＋ 明日は雨でしょう。</td></tr>
+      <tr><td>行を書き換えた場合</td><td>削除（赤）と追加（緑）の2行で表示される</td><td>− 旧い行／＋ 新しい行</td></tr>
+      <tr><td>「変更はありません」</td><td>すべての行が同じ</td><td>追加 0行・削除 0行のとき</td></tr>
+    </table></div>
+    <p class="note">比べる単位は行です。1文字だけの変更でも、その行全体が削除と追加の2行で表示されます。保存機能はありません。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「修正前の文章」に、もとの文章を貼ります。</li>
+      <li>「修正後の文章」に、直したあとの文章を貼ります。</li>
+      <li>「比べる」を押すと、追加された行は緑、削除された行は赤で表示され、追加と削除の行数が出ます。</li>
+      <li>入れ直すときは「入力をクリア」を押すと、両方の欄と結果が消えます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">修正前「今日は晴れです。／明日も晴れでしょう。／明後日は未定です。」、修正後「今日は晴れです。／明日は雨でしょう。／明後日は未定です。」（／は改行）と入れると、2行目だけが削除と追加で表示され、「追加 1行 ／ 削除 1行」と出ます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>文章比較はどう使いますか？</dt>
+      <dd>「修正前の文章」と「修正後の文章」に、それぞれの文章を貼って「比べる」を押してください。行ごとに比べられ、追加された行は緑の「＋」、削除された行は赤の「−」で表示され、最後に追加と削除の行数が出ます。</dd>
+      <dt>1行の中で1文字だけ変わった場合はどう表示されますか？</dt>
+      <dd>比べる単位は行です。1文字だけ変わった行も、その行全体が削除（赤）と追加（緑）の2行として表示されます。文字ごとの色付けには対応していません。</dd>
+      <dt>行を入れ替えただけでも違いとして出ますか？</dt>
+      <dd>出ることがあります。行の順番が変わると、移動した行が削除と追加として表示される場合があります。順番の変更そのものを示す表示はありません。</dd>
+      <dt>空の行や空白の違いも違いになりますか？</dt>
+      <dd>なります。空の行の追加・削除や、行末の空白の有無も、行の内容の違いとして表示されます。見た目が同じでも違いとして出た場合は、空白が混ざっていないか確かめてください。</dd>
+      <dt>長い文章でも比べられますか？</dt>
+      <dd>比べられますが、行数が非常に多い文章では、結果の表示までに時間がかかることがあります。原稿の章ごとなど、区切って比べると見やすくなります。</dd>
+      <dt>入力した文章は保存・送信されますか？</dt>
+      <dd>保存も送信もされません。比べる処理はこの端末の中だけで行われ、ページを開き直すと入力は初期の例に戻ります。大切な文章は別に保管しておいてください。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../counter/">文字数カウント（空白を除く数）</a>
+      <a href="../textseiri/">テキスト整理（重複行の削除）</a>
+      <a href="../markdown/">Markdownプレビュー（表示確認）</a>
+      <a href="../mojihenkan/">文字変換（全角・半角）</a>
+      <a href="../../#diff">トップページで文章比較を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+/* --- 文章比較 --- */
+$('diffRun').addEventListener('click', () => {
+  const A = $('diffA').value.split('\n'), B = $('diffB').value.split('\n');
+  const m = A.length, n = B.length;
+  const dp = Array.from({length: m+1}, () => new Uint16Array(n+1));
+  for(let i = m-1; i >= 0; i--) for(let j = n-1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+  let html = '', i = 0, j = 0, add = 0, del = 0;
+  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  while(i < m && j < n){
+    if(A[i] === B[j]){ html += '<div class="diffrow">' + esc(A[i]) + '</div>'; i++; j++; }
+    else if(dp[i+1][j] >= dp[i][j+1]){ html += '<div class="diffrow diffdel">− ' + esc(A[i]) + '</div>'; i++; del++; }
+    else { html += '<div class="diffrow diffadd">＋ ' + esc(B[j]) + '</div>'; j++; add++; }
+  }
+  while(i < m){ html += '<div class="diffrow diffdel">− ' + esc(A[i]) + '</div>'; i++; del++; }
+  while(j < n){ html += '<div class="diffrow diffadd">＋ ' + esc(B[j]) + '</div>'; j++; add++; }
+  $('diffOut').innerHTML = html;
+  $('diffNote').hidden = false;
+  $('diffNote').textContent = (add === 0 && del === 0) ? '変更はありません' : '追加 ' + add + '行 ／ 削除 ' + del + '行';
+});
+$('diffClear').addEventListener('click', () => { $('diffA').value = ''; $('diffB').value = ''; $('diffOut').innerHTML = ''; $('diffNote').hidden = true; $('diffA').focus(); });
+</script>
+</body>
+</html>

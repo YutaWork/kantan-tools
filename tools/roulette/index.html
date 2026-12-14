@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ルーレット・抽選｜候補からランダムに1つ選ぶ、くじ引き・順番決め・サイコロ - Kantan Lab</title>
+<meta name="description" content="候補を1行に1つ書いて「抽選する」を押すだけで、ランダムに1つ選べます。順番決めやくじ引き、担当決めに使え、これまでの結果も残ります。1〜5個のサイコロも振れます。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="ルーレット・抽選｜候補からランダムに1つ選ぶ、くじ引き・順番決め・サイコロ - Kantan Lab" />
+<meta property="og:description" content="候補を1行に1つ書いて「抽選する」を押すだけで、ランダムに1つ選べます。順番決めやくじ引き、担当決めに使え、これまでの結果も残ります。1〜5個のサイコロも振れます。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/roulette/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ルーレット・抽選｜候補からランダムに1つ選ぶ、くじ引き・順番決め・サイコロ - Kantan Lab" />
+<meta name="twitter:description" content="候補を1行に1つ書いて「抽選する」を押すだけで、ランダムに1つ選べます。順番決めやくじ引き、担当決めに使え、これまでの結果も残ります。1〜5個のサイコロも振れます。登録不要・無料で、入力は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/roulette/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "候補はどう書けばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「候補」の欄に、1行に1つずつ書いてください。空の行は読み飛ばされ、行の前後の空白は取り除かれます。「抽選する」を押すと、書いた候補の中からランダムに1つが選ばれて表示されます。"}}, {"@type": "Question", "name": "順番決めやくじ引きに使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。たとえば「Aさん」「Bさん」「Cさん」「Dさん」と書いて抽選すると、1人が選ばれます。次の人を決めるときは、選ばれた人を候補から消して、もう一度抽選してください。同じ候補のまま何度も抽選すると、同じ人が続けて選ばれることもあります。"}}, {"@type": "Question", "name": "同じ候補を2行書くとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "2行分として数えられるため、その候補が選ばれる可能性が2倍になります。重みを付けたい場合に使えますが、公平に選びたい場合は、同じ候補を重複して書かないでください。"}}, {"@type": "Question", "name": "抽選は公平ですか？", "acceptedAnswer": {"@type": "Answer", "text": "候補は、端末の乱数の仕組みを使って、どの候補も同じ可能性になるように選ばれます。ただし、候補が少ない場合は、同じ候補が続けて選ばれることも普通に起こります。"}}, {"@type": "Question", "name": "これまでの結果はどこまで残りますか？", "acceptedAnswer": {"@type": "Answer", "text": "直近10回までの結果が「これまでの結果」に新しい順で表示されます。ページを開き直すと結果は消えます。保存機能はなく、入力した候補が外部に送信されることもありません。"}}, {"@type": "Question", "name": "サイコロはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "サイコロの数（1〜5個）を選んで「サイコロを振る」を押すと、出た目と合計が表示されます。1の目から6の目まで、どの目も同じ可能性で出ます。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 生活 › ルーレット・抽選</nav>
+
+<section class="panel" aria-label="ルーレット・抽選">
+<h1>ルーレット・抽選</h1>
+<p class="sub">候補を1行に1つ書いて、ランダムに1つ選びます。順番決めやくじ引き、担当決めに使え、これまでの結果は直近10回まで残ります。下では1〜5個のサイコロも振れます。入力は外部に送られず、この端末の中だけで処理されます。</p>
+<p class="note">例：Aさん・Bさん・Cさん・Dさんの中から、1人を無作為に選びます。</p>
+<div class="field">
+              <label for="rouletteList">候補（1行に1つ）</label>
+              <textarea id="rouletteList" rows="6">Aさん
+Bさん
+Cさん
+Dさん</textarea>
+            </div>
+            <div class="btnrow">
+              <button class="btn" id="rouletteGo">抽選する</button>
+            </div>
+            <div class="resultbox">
+              <div class="result-label">結果</div>
+              <div class="result-big" id="rouletteOut">まだ抽選していません</div>
+              <p class="note" id="rouletteCount"></p>
+            </div>
+            <h3>これまでの結果</h3>
+            <ul class="laplist" id="rouletteHistory"></ul>
+            <h3>サイコロ</h3>
+            <div class="row">
+              <div class="field">
+                <label for="diceCount">サイコロの数</label>
+                <select id="diceCount"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+              </div>
+            </div>
+            <div class="btnrow">
+              <button class="btn" id="diceGo">サイコロを振る</button>
+            </div>
+            <div class="resultbox">
+              <div class="result-label">結果</div>
+              <div class="result-big" id="diceOut">まだ振っていません</div>
+              <p class="note" id="diceNote"></p>
+            </div>
+</section>
+
+  <section class="panel" aria-label="候補の書き方の早見表">
+    <h2>候補の書き方の早見表</h2>
+    <div class="tablescroll"><table class="data">
+      <tr><th>書き方</th><th>例</th><th>扱い</th></tr>
+      <tr><td>1行に1つ</td><td>Aさん／Bさん／Cさん（改行で分ける）</td><td>3つの候補から1つを選ぶ</td></tr>
+      <tr><td>空の行がある</td><td>Aさん／（空の行）／Bさん</td><td>空の行は読み飛ばされ、候補は2つ</td></tr>
+      <tr><td>同じ候補を2行書く</td><td>Aさん／Aさん／Bさん</td><td>Aさんが選ばれる可能性が2倍になる</td></tr>
+      <tr><td>候補が1つだけ</td><td>Aさん</td><td>必ずAさんが選ばれる</td></tr>
+      <tr><td>候補が空</td><td>（何も書かない）</td><td>「候補が入力されていません」と表示される</td></tr>
+    </table></div>
+    <p class="note">保存機能はありません。次回も使いたい場合は、候補の一覧を別に保管しておいてください。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「候補」に、1行に1つずつ候補を書きます。</li>
+      <li>「抽選する」を押すと、候補の中からランダムに1つが表示されます。</li>
+      <li>順番を決める場合は、選ばれた人を候補から消して、もう一度抽選します。</li>
+      <li>サイコロは、数（1〜5個）を選んで「サイコロを振る」を押します。出た目と合計が表示されます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">「Aさん」「Bさん」「Cさん」「Dさん」と1行ずつ入れると、4人の中から1人が選ばれます。昼食の店や、今日の担当などを候補にしても同じように使えます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>候補はどう書けばよいですか？</dt>
+      <dd>「候補」の欄に、1行に1つずつ書いてください。空の行は読み飛ばされ、行の前後の空白は取り除かれます。「抽選する」を押すと、書いた候補の中からランダムに1つが選ばれて表示されます。</dd>
+      <dt>順番決めやくじ引きに使えますか？</dt>
+      <dd>使えます。たとえば「Aさん」「Bさん」「Cさん」「Dさん」と書いて抽選すると、1人が選ばれます。次の人を決めるときは、選ばれた人を候補から消して、もう一度抽選してください。同じ候補のまま何度も抽選すると、同じ人が続けて選ばれることもあります。</dd>
+      <dt>同じ候補を2行書くとどうなりますか？</dt>
+      <dd>2行分として数えられるため、その候補が選ばれる可能性が2倍になります。重みを付けたい場合に使えますが、公平に選びたい場合は、同じ候補を重複して書かないでください。</dd>
+      <dt>抽選は公平ですか？</dt>
+      <dd>候補は、端末の乱数の仕組みを使って、どの候補も同じ可能性になるように選ばれます。ただし、候補が少ない場合は、同じ候補が続けて選ばれることも普通に起こります。</dd>
+      <dt>これまでの結果はどこまで残りますか？</dt>
+      <dd>直近10回までの結果が「これまでの結果」に新しい順で表示されます。ページを開き直すと結果は消えます。保存機能はなく、入力した候補が外部に送信されることもありません。</dd>
+      <dt>サイコロはどう使いますか？</dt>
+      <dd>サイコロの数（1〜5個）を選んで「サイコロを振る」を押すと、出た目と合計が表示されます。1の目から6の目まで、どの目も同じ可能性で出ます。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../timer/">タイマー（カウントダウン）</a>
+      <a href="../flashcard/">暗記カード（単語帳）</a>
+      <a href="../password/">パスワード生成（ランダム作成）</a>
+      <a href="../warikan/">割り勘計算（1人あたり）</a>
+      <a href="../../#roulette">トップページでルーレット・抽選を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function randBelow(n) {
+      var arr = new Uint32Array(1);
+      var limit = Math.floor(4294967296 / n) * n;
+      do { crypto.getRandomValues(arr); } while (arr[0] >= limit);
+      return arr[0] % n;
+    }
+    /* ---------- ルーレット・抽選 ---------- */
+    var roulettePast = [];
+    $('rouletteGo').addEventListener('click', function(){
+      var items = $('rouletteList').value.split('\n').map(function(x){ return x.trim(); }).filter(function(x){ return x !== ''; });
+      if (items.length === 0) { $('rouletteOut').textContent = '候補が入力されていません'; return; }
+      var pick = items[randBelow(items.length)];
+      $('rouletteOut').textContent = pick;
+      $('rouletteCount').textContent = items.length + ' 件の候補から選びました。';
+      roulettePast.unshift(pick);
+      if (roulettePast.length > 10) roulettePast.pop();
+      $('rouletteHistory').innerHTML = roulettePast.map(function(x, i){
+        return '<li><span>' + (i + 1) + ' 回前</span><span></span></li>';
+      }).join('');
+      Array.prototype.forEach.call($('rouletteHistory').children, function(li, i){
+        li.lastElementChild.textContent = roulettePast[i];
+      });
+    });
+
+/* dice (inside roulette panel) */
+const DICE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+$('diceGo').addEventListener('click', () => {
+  const n = parseInt($('diceCount').value, 10) || 1;
+  const vals = [];
+  for(let i = 0; i < n; i++) vals.push(randBelow(6) + 1);
+  $('diceOut').textContent = vals.map(v => DICE_FACES[v - 1]).join(' ');
+  $('diceNote').textContent = '出た目：' + vals.join('、') + '／合計 ' + vals.reduce((a, b) => a + b, 0);
+});
+</script>
+</body>
+</html>

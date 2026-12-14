@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>画像からPDF作成｜写真・JPGをA4のPDFにまとめる無料ツール - Kantan Lab</title>
+<meta name="description" content="写真やスキャンした書類・レシートなどの画像（JPG・PNG・WebPなど）を複数選んで、A4縦のPDFに1枚ずつまとめて保存できます。登録不要で、画像は外部に送信されず端末の中だけで処理されます。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="画像からPDF作成｜写真・JPGをA4のPDFにまとめる無料ツール - Kantan Lab" />
+<meta property="og:description" content="写真やスキャンした書類・レシートなどの画像（JPG・PNG・WebPなど）を複数選んで、A4縦のPDFに1枚ずつまとめて保存できます。登録不要で、画像は外部に送信されず端末の中だけで処理されます。" />
+<meta property="og:url" content="https://kantanlab.com/tools/imgpdf/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="画像からPDF作成｜写真・JPGをA4のPDFにまとめる無料ツール - Kantan Lab" />
+<meta name="twitter:description" content="写真やスキャンした書類・レシートなどの画像（JPG・PNG・WebPなど）を複数選んで、A4縦のPDFに1枚ずつまとめて保存できます。登録不要で、画像は外部に送信されず端末の中だけで処理されます。" />
+<link rel="canonical" href="https://kantanlab.com/tools/imgpdf/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "選んだ画像が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。PDFの作成はすべてお使いの端末の中で行われ、選んだ画像が外部に送信されたり保存されたりすることはありません。"}}, {"@type": "Question", "name": "どの形式の画像を使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "JPG・PNG・WebPなどの一般的な画像形式に対応しています。お使いのブラウザで開けない形式の画像は読み込めない場合があります。その場合は、画像加工の道具などでJPGやPNGに変換してからお試しください。"}}, {"@type": "Question", "name": "ページの順番を変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "この道具では、選んだ順にページが並びます。作成後に順番を入れ替える機能はないため、並べたい順に画像を選び直してください。"}}, {"@type": "Question", "name": "用紙の大きさや向きを変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "用紙はA4縦に固定されています。横長の画像も、縦横の比率を保ったままA4縦のページの中に収まる大きさで中央に置かれます。"}}, {"@type": "Question", "name": "画質は変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "画像はJPEG形式に変換してPDFに入れるため、元の画像と比べて画質がわずかに変わる場合があります。透明な部分がある画像は、白い背景の上に置かれます。"}}, {"@type": "Question", "name": "何枚までまとめられますか？", "acceptedAnswer": {"@type": "Answer", "text": "決まった上限はありません。ただし、枚数が多い場合や1枚の容量が大きい場合は、作成に時間がかかったり、できあがるPDFの容量が大きくなったりします。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 画像・デザイン › 画像からPDF作成</nav>
+
+<section class="panel" aria-label="画像からPDF作成">
+<h1>画像からPDF作成</h1>
+<p class="sub">写真やスキャンした書類・レシートなどの画像を、A4縦のPDFに1枚ずつまとめて保存します。JPG・PNG・WebPなどの画像に対応し、選んだ順にページが並びます。画像は外部に送られず、この端末の中だけで処理されます。</p>
+<div class="field"><label>画像を選ぶ（複数選択できます）</label><input type="file" id="ipFile" accept="image/*" multiple></div><div class="btnrow"><button class="btn" id="ipRun">PDFを作る</button></div><p class="note" id="ipNote"></p><div class="btnrow" id="ipDlRow"></div>
+</section>
+
+  <section class="panel" aria-label="仕上がりの目安">
+    <h2>仕上がりの目安</h2>
+    <div class="tablescroll"><table class="data">
+      <tr><th>項目</th><th>仕上がり</th></tr>
+      <tr><td>用紙</td><td>A4縦（210 × 297ミリメートル）</td></tr>
+      <tr><td>ページ数</td><td>画像1枚につき1ページ</td></tr>
+      <tr><td>ページの順番</td><td>画像を選んだ順</td></tr>
+      <tr><td>余白</td><td>上下左右に約13ミリメートル</td></tr>
+      <tr><td>画像の置き方</td><td>縦横の比率を保ち、余白の中に収まる最大の大きさで中央に配置</td></tr>
+      <tr><td>保存するファイル名</td><td>images.pdf</td></tr>
+    </table></div>
+    <p class="note">画像はJPEG形式に変換してPDFに入れるため、画質がわずかに変わる場合があります。透明な部分がある画像は、白い背景の上に置かれます。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「画像を選ぶ」から、まとめたい画像を複数選びます。ページは選んだ順に並びます。</li>
+      <li>「PDFを作る」を押します。</li>
+      <li>表示された「PDFをダウンロード」から、できあがったPDFを保存します。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">写真を3枚選ぶと、3ページのPDF（images.pdf）にまとめられます。作成が終わると、枚数とできあがったPDFの容量が表示されます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>選んだ画像が外部に送られることはありますか？</dt>
+      <dd>ありません。PDFの作成はすべてお使いの端末の中で行われ、選んだ画像が外部に送信されたり保存されたりすることはありません。</dd>
+      <dt>どの形式の画像を使えますか？</dt>
+      <dd>JPG・PNG・WebPなどの一般的な画像形式に対応しています。お使いのブラウザで開けない形式の画像は読み込めない場合があります。その場合は、画像加工の道具などでJPGやPNGに変換してからお試しください。</dd>
+      <dt>ページの順番を変えられますか？</dt>
+      <dd>この道具では、選んだ順にページが並びます。作成後に順番を入れ替える機能はないため、並べたい順に画像を選び直してください。</dd>
+      <dt>用紙の大きさや向きを変えられますか？</dt>
+      <dd>用紙はA4縦に固定されています。横長の画像も、縦横の比率を保ったままA4縦のページの中に収まる大きさで中央に置かれます。</dd>
+      <dt>画質は変わりますか？</dt>
+      <dd>画像はJPEG形式に変換してPDFに入れるため、元の画像と比べて画質がわずかに変わる場合があります。透明な部分がある画像は、白い背景の上に置かれます。</dd>
+      <dt>何枚までまとめられますか？</dt>
+      <dd>決まった上限はありません。ただし、枚数が多い場合や1枚の容量が大きい場合は、作成に時間がかかったり、できあがるPDFの容量が大きくなったりします。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../image/">画像加工（圧縮・リサイズ）</a>
+      <a href="../colortools/">色ツール（色番号・配色）</a>
+      <a href="../invoice/">請求書・見積書（印刷できる書類）</a>
+      <a href="../qrcode/">QRコード作成（URL・文章）</a>
+      <a href="../../#imgpdf">トップページで画像からPDF作成を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function loadImageFile(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => res({img, url});
+    img.onerror = rej;
+    img.src = url;
+  });
+}
+function fmtBytes(n){ return n >= 1048576 ? (n/1048576).toFixed(2) + ' MB' : n >= 1024 ? (n/1024).toFixed(1) + ' KB' : n + ' バイト'; }
+function dlLink(containerId, blob, filename, label){
+  const row = $(containerId); row.innerHTML = '';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  a.className = 'btn'; a.textContent = label; a.style.textDecoration = 'none';
+  row.appendChild(a);
+}
+$('ipRun').addEventListener('click', async () => {
+  const files = Array.prototype.slice.call($('ipFile').files);
+  if(!files.length){ $('ipNote').textContent = '画像を選んでください'; return; }
+  $('ipNote').textContent = '作成中です…';
+  const enc = new TextEncoder();
+  const chunks = []; let len = 0;
+  const push = data => { const b = typeof data === 'string' ? enc.encode(data) : data; chunks.push(b); len += b.length; };
+  push('%PDF-1.4\n');
+  push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  const total = 2 + files.length * 3;
+  const objPos = new Array(total + 1).fill(0);
+  const writeObj = (num, content) => { objPos[num] = len; push(num + ' 0 obj\n'); push(content); push('\nendobj\n'); };
+  const pageNums = [];
+  for(let i=0;i<files.length;i++){
+    const {img} = await loadImageFile(files[i]);
+    const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+    const cx = cv.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img, 0, 0);
+    const jpgBlob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.9));
+    const jpg = new Uint8Array(await jpgBlob.arrayBuffer());
+    const pageObj = 3 + i * 3, contObj = 4 + i * 3, imgObj = 5 + i * 3;
+    pageNums.push(pageObj);
+    const A4W = 595, A4H = 842, margin = 36;
+    const sc = Math.min((A4W - margin*2) / cv.width, (A4H - margin*2) / cv.height);
+    const dw = cv.width * sc, dh = cv.height * sc;
+    const dx = (A4W - dw) / 2, dy = (A4H - dh) / 2;
+    writeObj(pageObj, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + A4W + ' ' + A4H + '] /Resources << /XObject << /Im0 ' + imgObj + ' 0 R >> >> /Contents ' + contObj + ' 0 R >>');
+    const stream = 'q ' + dw.toFixed(2) + ' 0 0 ' + dh.toFixed(2) + ' ' + dx.toFixed(2) + ' ' + dy.toFixed(2) + ' cm /Im0 Do Q';
+    writeObj(contObj, '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream');
+    objPos[imgObj] = len;
+    push(imgObj + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + cv.width + ' /Height ' + cv.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n');
+    push(jpg); push('\nendstream\nendobj\n');
+  }
+  objPos[1] = len; push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  objPos[2] = len; push('2 0 obj\n<< /Type /Pages /Kids [' + pageNums.map(n => n + ' 0 R').join(' ') + '] /Count ' + pageNums.length + ' >>\nendobj\n');
+  const xrefPos = len;
+  let xref = 'xref\n0 ' + (total + 1) + '\n0000000000 65535 f \n';
+  for(let i=1;i<=total;i++) xref += String(objPos[i]).padStart(10, '0') + ' 00000 n \n';
+  push(xref);
+  push('trailer\n<< /Size ' + (total + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+  const pdf = new Blob(chunks, {type: 'application/pdf'});
+  dlLink('ipDlRow', pdf, 'images.pdf', 'PDFをダウンロード（' + files.length + 'ページ）');
+  $('ipNote').textContent = files.length + '枚の画像からPDFを作りました（容量 ' + fmtBytes(pdf.size) + '）';
+});
+</script>
+</body>
+</html>

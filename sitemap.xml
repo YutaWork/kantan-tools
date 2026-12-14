@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kantanlab.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://kantanlab.com/tools/loan/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://kantanlab.com/privacy.html</loc>
@@ -18,22 +18,130 @@
   </url>
   <url>
     <loc>https://kantanlab.com/tools/unit/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://kantanlab.com/tools/pricetax/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://kantanlab.com/tools/counter/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://kantanlab.com/tools/warikan/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://kantanlab.com/tools/savings/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/qrcode/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/paytax/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/percent/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/age/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/stats/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/worldclock/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/invoice/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/fuel/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/calc/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/timer/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/health/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/denki/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/timecalc/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/base/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/image/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/mojihenkan/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/csvcheck/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/salary/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/password/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/imgpdf/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/textseiri/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/flashcard/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/roulette/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/diff/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/encode/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/markdown/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://kantanlab.com/tools/colortools/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

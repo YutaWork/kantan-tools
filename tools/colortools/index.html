@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>色ツール｜カラーピッカー・色番号変換（HEX・RGB・HSL）・配色・コントラスト判定 - Kantan Lab</title>
+<meta name="description" content="色を選ぶだけで色番号を16進数（HEX）・RGB・HSLに変換し、類似色・補色・3色配色・濃淡の配色、文字と背景のコントラスト比の判定、画像からよく使われている色の抽出までできます。登録不要・無料で、入力や画像は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="色ツール｜カラーピッカー・色番号変換（HEX・RGB・HSL）・配色・コントラスト判定 - Kantan Lab" />
+<meta property="og:description" content="色を選ぶだけで色番号を16進数（HEX）・RGB・HSLに変換し、類似色・補色・3色配色・濃淡の配色、文字と背景のコントラスト比の判定、画像からよく使われている色の抽出までできます。登録不要・無料で、入力や画像は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/colortools/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="色ツール｜カラーピッカー・色番号変換（HEX・RGB・HSL）・配色・コントラスト判定 - Kantan Lab" />
+<meta name="twitter:description" content="色を選ぶだけで色番号を16進数（HEX）・RGB・HSLに変換し、類似色・補色・3色配色・濃淡の配色、文字と背景のコントラスト比の判定、画像からよく使われている色の抽出までできます。登録不要・無料で、入力や画像は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/colortools/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "色ツールはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "「色を選ぶ」で色を選ぶか、「色番号（16進数）」に #2f6f5e のような色番号を入れてください。16進数・RGB・HSLの3つの書き方がその場で出て、下の配色も選んだ色に合わせて作り直されます。"}}, {"@type": "Question", "name": "RGBとHSLはどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "RGBは赤・緑・青の強さ（各0〜255）で色を表す書き方です。HSLは色合い（0〜360度）、鮮やかさ（％）、明るさ（％）で表す書き方で、似た色や濃淡を作るときに扱いやすくなります。同じ色でも書き方が違うだけで、色そのものは同じです。"}}, {"@type": "Question", "name": "配色の4種類はどう使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "類似色は色合いが近い色の集まりで、まとまりのある印象になります。補色は色合いの輪で反対側の色同士で、目立たせたいときに使います。3色配色は輪を3等分した色の集まり、濃淡は同じ色合いの明るさ違いです。"}}, {"@type": "Question", "name": "コントラスト比の判定はどう読めばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "文字の色と背景の色を選ぶと、明るさの差の比率と判定が出ます。比率4.5以上で通常の文字でも読みやすい（AA）、7以上で最も厳しい基準（AAA）を満たします。3以上4.5未満は大きな文字なら使える目安で、3未満は読みにくい組み合わせです。"}}, {"@type": "Question", "name": "画像から色を取り出すと、どの色が出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "画像を小さくして数え、よく使われている色の上位5色を、色の見本・色番号・RGBで出します。近い色はまとめて数え、透明な部分は数えません。代表色の目安としてお使いください。"}}, {"@type": "Question", "name": "色番号を入れても結果が変わらないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "色番号は # の後ろに16進数の文字（0〜9とa〜f）が6文字並ぶ形だけを受け付けます（例：#2f6f5e）。3文字の省略形（#fffなど）や、色の名前（redなど）は受け付けず、「形式が正しくありません」と出ます。"}}, {"@type": "Question", "name": "選んだ色や画像は保存・送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存も送信もされません。変換も画像からの色の取り出しもこの端末の中だけで行われ、ページを開き直すと初期の色に戻ります。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+.mdpreview{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.mdpreview h1,.mdpreview h2,.mdpreview h3{margin:.5em 0 .3em}
+.mdpreview code{background:#f1f3f4;border-radius:4px;padding:0 4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.mdpreview pre{background:#f7f8fa;border-radius:8px;padding:10px;overflow:auto}
+.mdpreview blockquote{border-left:3px solid var(--line);margin:.5em 0;padding-left:10px;color:var(--muted)}
+.swatch{display:flex;align-items:center;gap:10px;margin:8px 0}
+.chip{width:44px;height:44px;border-radius:8px;border:1px solid var(--line)}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 画像・デザイン › 色ツール</nav>
+
+<section class="panel" aria-label="色ツール">
+<h1>色ツール</h1>
+<p class="sub">色番号を16進数・RGB・HSLの3つの書き方で出し、類似色・補色・3色配色・濃淡の配色を作り、文字と背景のコントラスト比と読みやすさの判定（AA・AAA）を出し、画像でよく使われている色の上位5色を取り出す道具です。入力や画像は外部に送られず、この端末の中だけで処理されます。</p>
+<p class="note">例：#2f6f5e は、赤47・緑111・青94に分けられます。</p>
+<h3>色番号の変換</h3><div class="row"><div class="field"><label>色を選ぶ</label><input type="color" id="ctPicker" value="#2f6f5e"></div><div class="field"><label>色番号（16進数）</label><input type="text" id="ctHex" value="#2f6f5e"></div></div><div class="statgrid" id="ctGrid"></div><h3 style="margin-top:20px">配色を作る</h3><div class="seg" id="palMode"><button data-mode="analog" class="active">類似色</button><button data-mode="comp">補色</button><button data-mode="triad">3色配色</button><button data-mode="mono">濃淡</button></div><div id="palOut"></div><h3 style="margin-top:20px">コントラスト判定</h3><div class="row"><div class="field"><label>文字の色</label><input type="color" id="ccText" value="#333333"></div><div class="field"><label>背景の色</label><input type="color" id="ccBg" value="#ffffff"></div></div><div class="statgrid" id="ccGrid"></div><p class="note">判定の目安：比率4.5以上で通常の文字でも読みやすい（AA）、7以上で最も厳しい基準（AAA）を満たします。</p>
+<h3 style="margin-top:20px">画像から色を取り出す</h3>
+<div class="field"><label>画像を選ぶ</label><input type="file" id="cpFile" accept="image/*"></div><p class="note" id="cpNote"></p><div id="cpOut"></div>
+</section>
+
+  <section class="panel" aria-label="色の書き方の早見表">
+    <h2>色の書き方の早見表</h2>
+    <div class="tablescroll"><table class="data">
+      <tr><th>書き方</th><th>例（同じ緑）</th><th>意味</th></tr>
+      <tr><td>16進数（HEX）</td><td>#2f6f5e</td><td>赤・緑・青を2文字ずつ16進数で書く</td></tr>
+      <tr><td>RGB</td><td>47, 111, 94</td><td>赤・緑・青の強さ（各0〜255）</td></tr>
+      <tr><td>HSL</td><td>164, 41%, 31%</td><td>色合い（度）・鮮やかさ（％）・明るさ（％）</td></tr>
+    </table></div>
+    <p class="note">コントラスト比は4.5以上で通常の文字でも読みやすく（AA）、7以上で最も厳しい基準（AAA）を満たします。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「色を選ぶ」で色を選ぶか、色番号（例：#2f6f5e）を入れます。</li>
+      <li>16進数・RGB・HSLの3つの書き方がその場で出ます。</li>
+      <li>配色は「類似色・補色・3色配色・濃淡」を切り替えて比べます。</li>
+      <li>文字と背景の色を選ぶと、コントラスト比と判定が出ます。</li>
+      <li>画像を選ぶと、よく使われている色の上位5色が出ます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">色番号に「#ff0000」と入れると、RGBは「255, 0, 0」、HSLは「0, 100%, 50%」になります。補色に切り替えると、反対側の色「#00ffff」が出ます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>色ツールはどう使いますか？</dt>
+      <dd>「色を選ぶ」で色を選ぶか、「色番号（16進数）」に #2f6f5e のような色番号を入れてください。16進数・RGB・HSLの3つの書き方がその場で出て、下の配色も選んだ色に合わせて作り直されます。</dd>
+      <dt>RGBとHSLはどう違いますか？</dt>
+      <dd>RGBは赤・緑・青の強さ（各0〜255）で色を表す書き方です。HSLは色合い（0〜360度）、鮮やかさ（％）、明るさ（％）で表す書き方で、似た色や濃淡を作るときに扱いやすくなります。同じ色でも書き方が違うだけで、色そのものは同じです。</dd>
+      <dt>配色の4種類はどう使い分けますか？</dt>
+      <dd>類似色は色合いが近い色の集まりで、まとまりのある印象になります。補色は色合いの輪で反対側の色同士で、目立たせたいときに使います。3色配色は輪を3等分した色の集まり、濃淡は同じ色合いの明るさ違いです。</dd>
+      <dt>コントラスト比の判定はどう読めばよいですか？</dt>
+      <dd>文字の色と背景の色を選ぶと、明るさの差の比率と判定が出ます。比率4.5以上で通常の文字でも読みやすい（AA）、7以上で最も厳しい基準（AAA）を満たします。3以上4.5未満は大きな文字なら使える目安で、3未満は読みにくい組み合わせです。</dd>
+      <dt>画像から色を取り出すと、どの色が出ますか？</dt>
+      <dd>画像を小さくして数え、よく使われている色の上位5色を、色の見本・色番号・RGBで出します。近い色はまとめて数え、透明な部分は数えません。代表色の目安としてお使いください。</dd>
+      <dt>色番号を入れても結果が変わらないのはなぜですか？</dt>
+      <dd>色番号は # の後ろに16進数の文字（0〜9とa〜f）が6文字並ぶ形だけを受け付けます（例：#2f6f5e）。3文字の省略形（#fffなど）や、色の名前（redなど）は受け付けず、「形式が正しくありません」と出ます。</dd>
+      <dt>選んだ色や画像は保存・送信されますか？</dt>
+      <dd>保存も送信もされません。変換も画像からの色の取り出しもこの端末の中だけで行われ、ページを開き直すと初期の色に戻ります。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../image/">画像加工（圧縮・リサイズ）</a>
+      <a href="../imgpdf/">画像からPDF作成（写真をまとめる）</a>
+      <a href="../qrcode/">QRコード作成（URL・文章）</a>
+      <a href="../markdown/">Markdownプレビュー（表示確認）</a>
+      <a href="../../#colortools">トップページで色ツールを開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function segWire(id, attr, fn) {
+  var box = $(id);
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('button[' + attr + ']');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(function(x) { x.classList.toggle('active', x === b); });
+    fn(b.getAttribute(attr));
+  });
+}
+function loadImageFile(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => res({img, url});
+    img.onerror = rej;
+    img.src = url;
+  });
+}
+$('cpFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if(!f) return;
+  const {img} = await loadImageFile(f);
+  const scale = Math.min(1, 100 / img.naturalWidth);
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(img.naturalWidth * scale)); cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
+  const ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  const buckets = {};
+  for(let i=0;i<data.length;i+=4){
+    if(data[i+3] < 128) continue;
+    const key = ((data[i] >> 5) << 6) | ((data[i+1] >> 5) << 3) | (data[i+2] >> 5);
+    if(!buckets[key]) buckets[key] = {n:0, r:0, g:0, b:0};
+    const bk = buckets[key]; bk.n++; bk.r += data[i]; bk.g += data[i+1]; bk.b += data[i+2];
+  }
+  const top = Object.values(buckets).sort((a,b) => b.n - a.n).slice(0, 5);
+  const hex = v => Math.round(v).toString(16).padStart(2, '0');
+  $('cpOut').innerHTML = top.map(bk => {
+    const r = bk.r/bk.n, g = bk.g/bk.n, b = bk.b/bk.n;
+    const code = '#' + hex(r) + hex(g) + hex(b);
+    return '<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:' + code + '"></span><strong>' + code + '</strong><span class="note">RGB ' + Math.round(r) + ', ' + Math.round(g) + ', ' + Math.round(b) + '</span></div>';
+  }).join('');
+  $('cpNote').textContent = 'よく使われている色の上位5色です';
+});
+function hexToRgb(hex){
+const m = hex.replace('#','');
+if(!/^[0-9a-fA-F]{6}$/.test(m)) return null;
+return {r: parseInt(m.slice(0,2),16), g: parseInt(m.slice(2,4),16), b: parseInt(m.slice(4,6),16)};
+}
+function rgbToHex(r,g,b){ return '#' + [r,g,b].map(v => Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');}
+function rgbToHsl(r,g,b){
+r/=255; g/=255; b/=255;
+const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+let h = 0, sat = 0; const l = (mx+mn)/2;
+if(mx!== mn){
+const d = mx-mn;
+sat = l > 0.5? d/(2-mx-mn): d/(mx+mn);
+if(mx === r) h = ((g-b)/d + (g < b? 6: 0));
+else if(mx === g) h = (b-r)/d + 2;
+else h = (r-g)/d + 4;
+h *= 60;
+}
+return {h: Math.round(h), s: Math.round(sat*100), l: Math.round(l*100)};
+}
+function hslToRgb(h,s,l){
+h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+const c = (1 - Math.abs(2*l - 1)) * s, x = c * (1 - Math.abs(((h/60) % 2) - 1)), m = l - c/2;
+let r=0,g=0,b=0;
+if(h < 60){ r=c; g=x;} else if(h < 120){ r=x; g=c;} else if(h < 180){ g=c; b=x;}
+else if(h < 240){ g=x; b=c;} else if(h < 300){ r=x; b=c;} else { r=c; b=x;}
+return {r: Math.round((r+m)*255), g: Math.round((g+m)*255), b: Math.round((b+m)*255)};
+}
+let palMode = 'analog';
+segWire('palMode', 'data-mode', v => { palMode = v; renderPalette();});
+function renderColorInfo(){
+const rgb = hexToRgb($('ctHex').value);
+if(!rgb){ $('ctGrid').innerHTML = '<p class="note">色番号の形式が正しくありません（例：#2f6f5e）</p>'; return;}
+const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+$('ctGrid').innerHTML =
+'<div class="stat"><span>16進数</span><strong style="font-size:.95rem">' + rgbToHex(rgb.r, rgb.g, rgb.b) + '</strong></div>' +
+'<div class="stat"><span>RGB</span><strong style="font-size:.95rem">' + rgb.r + ', ' + rgb.g + ', ' + rgb.b + '</strong></div>' +
+'<div class="stat"><span>HSL</span><strong style="font-size:.95rem">' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%</strong></div>';
+renderPalette();
+}
+function renderPalette(){
+const rgb = hexToRgb($('ctHex').value); if(!rgb) return;
+const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+let hues = [];
+if(palMode === 'analog') hues = [-30, -15, 0, 15, 30].map(d => hsl.h + d);
+else if(palMode === 'comp') hues = [hsl.h, hsl.h + 180];
+else if(palMode === 'triad') hues = [hsl.h, hsl.h + 120, hsl.h + 240];
+let colors;
+if(palMode === 'mono') colors = [20, 35, 50, 65, 80].map(l => { const c = hslToRgb(hsl.h, hsl.s, l); return rgbToHex(c.r, c.g, c.b);});
+else colors = hues.map(h => { const c = hslToRgb(h, hsl.s, hsl.l); return rgbToHex(c.r, c.g, c.b);});
+$('palOut').innerHTML = colors.map(code =>
+'<div class="swatch"><span class="chip" style="background:' + code + '"></span><strong>' + code + '</strong></div>').join('');
+}
+$('ctPicker').addEventListener('input', () => { $('ctHex').value = $('ctPicker').value; renderColorInfo();});
+$('ctHex').addEventListener('input', () => {
+if(hexToRgb($('ctHex').value)){ $('ctPicker').value = $('ctHex').value;}
+renderColorInfo();
+});
+renderColorInfo();
+
+function luminance(r,g,b){
+const f = v => { v /= 255; return v <= 0.03928? v/12.92: Math.pow((v+0.055)/1.055, 2.4);};
+return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b);
+}
+function renderContrast(){
+const t = hexToRgb($('ccText').value), b = hexToRgb($('ccBg').value);
+if(!t ||!b) return;
+const l1 = luminance(t.r, t.g, t.b), l2 = luminance(b.r, b.g, b.b);
+const ratio = (Math.max(l1,l2) + 0.05) / (Math.min(l1,l2) + 0.05);
+const judge = ratio >= 7? 'AAA（最も厳しい基準を満たす）': ratio >= 4.5? 'AA（通常の文字で読みやすい）': ratio >= 3? '大きな文字なら可': '読みにくい組み合わせです';
+$('ccGrid').innerHTML =
+'<div class="stat"><span>コントラスト比</span><strong>' + ratio.toFixed(2) + ': 1</strong></div>' +
+'<div class="stat"><span>判定</span><strong style="font-size:.9rem">' + judge + '</strong></div>';
+}
+$('ccText').addEventListener('input', renderContrast);
+$('ccBg').addEventListener('input', renderContrast);
+renderContrast();
+</script>
+</body>
+</html>

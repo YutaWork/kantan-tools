@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>健康計算｜BMI・適正体重・基礎代謝・消費カロリー・睡眠サイクル - Kantan Lab</title>
+<meta name="description" content="身長と体重からBMIと適正体重（低体重・普通体重・肥満の判定つき）、年齢・性別・活動量から基礎代謝と1日の消費カロリー、起きる時刻から90分周期の睡眠サイクルを無料で計算できます。登録不要で、入力は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="健康計算｜BMI・適正体重・基礎代謝・消費カロリー・睡眠サイクル - Kantan Lab" />
+<meta property="og:description" content="身長と体重からBMIと適正体重（低体重・普通体重・肥満の判定つき）、年齢・性別・活動量から基礎代謝と1日の消費カロリー、起きる時刻から90分周期の睡眠サイクルを無料で計算できます。登録不要で、入力は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/health/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="健康計算｜BMI・適正体重・基礎代謝・消費カロリー・睡眠サイクル - Kantan Lab" />
+<meta name="twitter:description" content="身長と体重からBMIと適正体重（低体重・普通体重・肥満の判定つき）、年齢・性別・活動量から基礎代謝と1日の消費カロリー、起きる時刻から90分周期の睡眠サイクルを無料で計算できます。登録不要で、入力は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/health/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "身長170cm・体重65kgのBMIはいくつですか？", "acceptedAnswer": {"@type": "Answer", "text": "BMIは22.5で、判定は「普通体重」です。適正体重（BMI 22の体重）は63.6kgです。身長に170、体重に65を入れて「計算する」を押すと出ます。"}}, {"@type": "Question", "name": "BMIの判定はどう分かれていますか？", "acceptedAnswer": {"@type": "Answer", "text": "日本の基準では、BMI 18.5未満が「低体重」、18.5以上25未満が「普通体重」、25以上30未満が「肥満（1度）」、30以上35未満が「肥満（2度）」、35以上40未満が「肥満（3度）」、40以上が「肥満（4度）」です。適正体重はBMI 22になる体重です。"}}, {"@type": "Question", "name": "基礎代謝はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "ミフリン式（10×体重kg＋6.25×身長cm−5×年齢＋5（男性）／−161（女性））で計算しています。たとえば35歳・男性・身長170cm・体重65kgなら、基礎代謝は1日あたり約1,543kcalです。"}}, {"@type": "Question", "name": "1日の消費カロリーはどう出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "基礎代謝に、ふだんの活動量（ほぼ運動しない1.2、軽い運動1.375、中くらいの運動1.55、激しい運動1.725）を掛けて出します。35歳・男性・身長170cm・体重65kgで中くらいの運動なら、1日あたり約2,391kcalです。"}}, {"@type": "Question", "name": "朝7時に起きる場合、寝る時刻の目安はいつですか？", "acceptedAnswer": {"@type": "Answer", "text": "眠りの周期を約90分とし、寝つくまでの15分を見込んで計算しています。朝7時に起きる場合、6周期（9時間）なら前日の21時45分、5周期（7.5時間）なら23時15分、4周期（6時間）なら0時45分が目安です。あくまで目安です。"}}, {"@type": "Question", "name": "入力した身長や体重が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した内容が外部に送信されたり保存されたりすることはありません。なお、この計算は目安であり、医療の判断には使えません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 生活・健康 › 健康計算</nav>
+
+<section class="panel" aria-label="健康計算">
+<h1>健康計算</h1>
+<p class="sub">BMIと適正体重（低体重・普通体重・肥満の判定つき）、基礎代謝とふだんの活動量から1日の消費カロリー、起きる時刻から90分周期で寝る時刻の目安（睡眠サイクル）を計算します。医療の判断には使えません。</p>
+<p class="note">例：身長170cm・体重65kgなら、BMIは22.5で「普通体重」、適正体重は63.6kgです。</p>
+<div class="seg" id="heMode"><button data-mode="bmi" class="active">BMI・適正体重</button><button data-mode="bmr">基礎代謝・消費カロリー</button><button data-mode="sleep">睡眠サイクル</button></div><div id="heCalc"><div class="row"><div class="field"><label>身長（cm）</label><input type="number" id="heHeight" value="170" step="0.1"></div><div class="field"><label>体重（kg）</label><input type="number" id="heWeight" value="65" step="0.1"></div></div><div id="heBmrFields" hidden><div class="row"><div class="field"><label>年齢</label><input type="number" id="heAge" value="35"></div><div class="field"><label>性別</label><select id="heSex"><option value="m">男性</option><option value="f">女性</option></select></div></div><div class="field"><label>ふだんの活動量</label><select id="heAct"><option value="1.2">ほぼ運動しない</option><option value="1.375">軽い運動（週1〜3日）</option><option value="1.55" selected>中くらいの運動（週3〜5日）</option><option value="1.725">激しい運動（週6〜7日）</option></select></div></div><div class="btnrow"><button class="btn" id="heRun">計算する</button></div><div class="statgrid"><div class="stat"><span class="k" id="heK1">BMI</span><span class="v" id="heV1">-</span></div><div class="stat"><span class="k" id="heK2">判定・適正体重</span><span class="v" id="heV2" style="font-size:1rem">-</span></div></div><p class="note" id="heNote"></p></div>
+<div id="heSleep" hidden><div class="row"><div class="field"><label>起きる時刻</label><input type="time" id="slWake" value="07:00"></div></div><div class="btnrow"><button class="btn" id="slRun">寝る時刻の目安を出す</button></div><div class="tblwrap" id="slOut"></div><p class="note">眠りは約90分の周期で浅くなると言われます。寝つくまでの15分を見込んで計算しています。あくまで目安です。</p></div>
+</section>
+
+  <section class="panel" aria-label="身長別の適正体重の早見表">
+    <h2>身長別の適正体重の早見表</h2>
+    <p class="note">適正体重はBMI 22になる体重です。BMI 18.5未満は「低体重」、25以上は「肥満（1度）」の判定になります。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>身長</th><th>BMI 18.5の体重</th><th>適正体重（BMI 22）</th><th>BMI 25の体重</th></tr>
+      <tr><td>150cm</td><td>41.6kg</td><td>49.5kg</td><td>56.3kg</td></tr>
+      <tr><td>155cm</td><td>44.4kg</td><td>52.9kg</td><td>60.1kg</td></tr>
+      <tr><td>160cm</td><td>47.4kg</td><td>56.3kg</td><td>64.0kg</td></tr>
+      <tr><td>165cm</td><td>50.4kg</td><td>59.9kg</td><td>68.1kg</td></tr>
+      <tr><td>170cm</td><td>53.5kg</td><td>63.6kg</td><td>72.3kg</td></tr>
+      <tr><td>175cm</td><td>56.7kg</td><td>67.4kg</td><td>76.6kg</td></tr>
+      <tr><td>180cm</td><td>59.9kg</td><td>71.3kg</td><td>81.0kg</td></tr>
+    </table></div>
+    <p class="note">計算方法：BMI＝体重（kg）÷（身長（m）×身長（m））です。たとえば身長170cm・体重65kgなら、65÷（1.7×1.7）＝22.5です。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>調べたい計算を上のボタンで選びます（BMI・適正体重／基礎代謝・消費カロリー／睡眠サイクル）。</li>
+      <li>BMIは身長と体重を入れます。基礎代謝・消費カロリーは、年齢・性別・ふだんの活動量も入れます。「計算する」を押すと結果が出ます。</li>
+      <li>睡眠サイクルは起きる時刻を入れて「寝る時刻の目安を出す」を押すと、6周期・5周期・4周期の寝る時刻の目安が出ます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">身長170cm・体重65kgなら、BMIは22.5で「普通体重」、適正体重は63.6kgです。35歳・男性・中くらいの運動なら、基礎代謝は1日あたり約1,543kcal、消費カロリーは約2,391kcalです。朝7時に起きる場合、寝る時刻の目安は21時45分（6周期・9時間）、23時15分（5周期・7.5時間）、0時45分（4周期・6時間）です。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>身長170cm・体重65kgのBMIはいくつですか？</dt>
+      <dd>BMIは22.5で、判定は「普通体重」です。適正体重（BMI 22の体重）は63.6kgです。身長に170、体重に65を入れて「計算する」を押すと出ます。</dd>
+      <dt>BMIの判定はどう分かれていますか？</dt>
+      <dd>日本の基準では、BMI 18.5未満が「低体重」、18.5以上25未満が「普通体重」、25以上30未満が「肥満（1度）」、30以上35未満が「肥満（2度）」、35以上40未満が「肥満（3度）」、40以上が「肥満（4度）」です。適正体重はBMI 22になる体重です。</dd>
+      <dt>基礎代謝はどう計算していますか？</dt>
+      <dd>ミフリン式（10×体重kg＋6.25×身長cm−5×年齢＋5（男性）／−161（女性））で計算しています。たとえば35歳・男性・身長170cm・体重65kgなら、基礎代謝は1日あたり約1,543kcalです。</dd>
+      <dt>1日の消費カロリーはどう出ますか？</dt>
+      <dd>基礎代謝に、ふだんの活動量（ほぼ運動しない1.2、軽い運動1.375、中くらいの運動1.55、激しい運動1.725）を掛けて出します。35歳・男性・身長170cm・体重65kgで中くらいの運動なら、1日あたり約2,391kcalです。</dd>
+      <dt>朝7時に起きる場合、寝る時刻の目安はいつですか？</dt>
+      <dd>眠りの周期を約90分とし、寝つくまでの15分を見込んで計算しています。朝7時に起きる場合、6周期（9時間）なら前日の21時45分、5周期（7.5時間）なら23時15分、4周期（6時間）なら0時45分が目安です。あくまで目安です。</dd>
+      <dt>入力した身長や体重が外部に送られることはありますか？</dt>
+      <dd>ありません。計算はすべてお使いの端末の中で行われ、入力した内容が外部に送信されたり保存されたりすることはありません。なお、この計算は目安であり、医療の判断には使えません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="引用・リンクについて">
+    <h2>引用・リンクについて</h2>
+    <p>このページの身長別の適正体重の早見表は、ブログ・資料・職場や学校の文書などで引用・リンクして使えます。事前の連絡は要りません。</p>
+    <p>出典の書き方の例：出典：Kantan Lab「健康計算」（https://kantanlab.com/tools/health/、2026年12月14日確認）</p>
+    <p>数値を転載する場合は、目安であることと、体調や筋肉量などで適正な体重は人により異なることもあわせて書いてください。表の内容は更新される場合があるため、使うときはこのページで最新の内容と確認日を確かめてください。</p>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../age/">年齢計算（満年齢・干支）</a>
+      <a href="../timer/">タイマー（カウントダウン）</a>
+      <a href="../../#date">日付計算（◯日後・日数）</a>
+      <a href="../timecalc/">時間計算（勤務時間）</a>
+      <a href="../../#health">トップページで健康計算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function segWire(id, attr, fn) {
+  var box = $(id);
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('button[' + attr + ']');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(function(x) { x.classList.toggle('active', x === b); });
+    fn(b.getAttribute(attr));
+  });
+}
+/* ---------- 健康計算（トップページと同じ計算） ---------- */
+$('slRun').addEventListener('click', () => {
+  const t = $('slWake').value;
+  if(!t){ $('slOut').innerHTML = ''; return; }
+  const [h, m] = t.split(':').map(Number);
+  const wake = h * 60 + m;
+  let html = '<table class="datatbl"><thead><tr><th>眠りの周期</th><th>寝る時刻の目安</th><th>睡眠時間</th></tr></thead><tbody>';
+  [6, 5, 4].forEach(cyc => {
+    const bed = (wake - (cyc * 90 + 15) + 1440 * 2) % 1440;
+    const bh = String(Math.floor(bed / 60)).padStart(2, '0'), bm = String(bed % 60).padStart(2, '0');
+    html += '<tr><td>' + cyc + '周期</td><td>' + bh + ':' + bm + '</td><td>' + (cyc * 1.5) + '時間</td></tr>';
+  });
+  $('slOut').innerHTML = html + '</tbody></table>';
+});
+
+let heMode = 'bmi';
+segWire('heMode', 'data-mode', v => {
+  heMode = v;
+  $('heCalc').hidden = v === 'sleep';
+  $('heSleep').hidden = v !== 'sleep';
+  $('heBmrFields').hidden = v !== 'bmr';
+  $('heK1').textContent = v === 'bmi' ? 'BMI' : '基礎代謝（kcal/日）';
+  $('heK2').textContent = v === 'bmi' ? '判定・適正体重' : '消費カロリー（kcal/日）';
+});
+$('heRun').addEventListener('click', () => {
+  const h = parseFloat($('heHeight').value), w = parseFloat($('heWeight').value);
+  if(!(h > 0) || !(w > 0)){ $('heNote').textContent = '身長と体重を入れてください'; return; }
+  const hm = h / 100;
+  if(heMode === 'bmi'){
+    const bmi = w / (hm * hm);
+    const judge = bmi < 18.5 ? '低体重' : bmi < 25 ? '普通体重' : bmi < 30 ? '肥満（1度）' : bmi < 35 ? '肥満（2度）' : bmi < 40 ? '肥満（3度）' : '肥満（4度）';
+    const ideal = 22 * hm * hm;
+    $('heV1').textContent = (Math.round(bmi * 10) / 10).toFixed(1);
+    $('heV2').textContent = judge + '／適正 ' + (Math.round(ideal * 10) / 10) + 'kg';
+    $('heNote').textContent = 'BMIは日本の基準で判定しています。適正体重はBMI 22の体重です。';
+  } else {
+    const age = parseFloat($('heAge').value) || 0;
+    const bmr = 10 * w + 6.25 * h - 5 * age + ($('heSex').value === 'm' ? 5 : -161);
+    const tdee = bmr * parseFloat($('heAct').value);
+    $('heV1').textContent = String(Math.round(bmr));
+    $('heV2').textContent = String(Math.round(tdee));
+    $('heNote').textContent = '基礎代謝はミフリン式、消費カロリーは基礎代謝×活動量で計算した目安です。';
+  }
+});
+$('heRun').click();
+</script>
+</body>
+</html>

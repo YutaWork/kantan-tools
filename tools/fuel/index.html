@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>燃費・ガソリン代の計算｜往復の燃料代と1kmあたりの金額が分かる無料ツール - Kantan Lab</title>
+<meta name="description" content="走行距離と使った燃料から燃費（km/L）を計算し、片道の距離と燃費から往復のガソリン代の見込みも出せます。1kmあたりのガソリン代も表示します。登録不要・無料です。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="燃費・ガソリン代の計算｜往復の燃料代と1kmあたりの金額が分かる無料ツール - Kantan Lab" />
+<meta property="og:description" content="走行距離と使った燃料から燃費（km/L）を計算し、片道の距離と燃費から往復のガソリン代の見込みも出せます。1kmあたりのガソリン代も表示します。登録不要・無料です。" />
+<meta property="og:url" content="https://kantanlab.com/tools/fuel/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="燃費・ガソリン代の計算｜往復の燃料代と1kmあたりの金額が分かる無料ツール - Kantan Lab" />
+<meta name="twitter:description" content="走行距離と使った燃料から燃費（km/L）を計算し、片道の距離と燃費から往復のガソリン代の見込みも出せます。1kmあたりのガソリン代も表示します。登録不要・無料です。" />
+<link rel="canonical" href="https://kantanlab.com/tools/fuel/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "燃費はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "燃費は「走行距離 ÷ 使ったガソリン量」で計算します。たとえば300km走行して20L使った場合は、300 ÷ 20 = 15km/Lです。あわせて、この走行の燃料代と1kmあたりの金額も表示します。"}}, {"@type": "Question", "name": "往復のガソリン代はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "「往復の費用の見込み」を選び、片道の距離・燃費・ガソリン単価を入れると、「往復の距離 ÷ 燃費 × ガソリン単価」で計算します。たとえば片道120km・燃費15km/L・単価170円/Lなら、往復240kmで燃料16L、往復のガソリン代は2,720円です。"}}, {"@type": "Question", "name": "満タン法とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "給油した量を、その前に走った距離で使った燃料量とみなして燃費を出す方法です。満タンまで給油して走り、次に満タンまで給油したときの給油量と、その間の走行距離を入れると燃費が出ます。"}}, {"@type": "Question", "name": "ガソリン単価の最初の値170円は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "入力の例として最初から入っている値で、実際の価格ではありません。お使いの給油所の単価に書き換えてください。単価を変えると、燃料代と1kmあたりの金額も自動で変わります。"}}, {"@type": "Question", "name": "通勤の1か月のガソリン代は出せますか？", "acceptedAnswer": {"@type": "Answer", "text": "往復の距離に通う日数を掛けて1か月の走行距離を出し、それを片道の距離の半分として入れ直すか、往復のガソリン代に日数を掛けてください。たとえば片道15km・燃費15km/L・単価170円/Lで月20日通勤すると、1か月の走行距離は600km、ガソリン代は約6,800円です。"}}, {"@type": "Question", "name": "表示される金額は正確ですか？", "acceptedAnswer": {"@type": "Answer", "text": "概算です。実際の燃費は走り方や道の混み具合、エアコンの使用などで変わるため、往復の費用は目安としてお使いください。入力した内容はお使いの端末の中だけで使われ、外部に送られません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+table.datatbl{border-collapse:collapse;font-size:.85rem;width:100%}
+table.datatbl td,table.datatbl th{border:1px solid var(--line);padding:5px 9px;white-space:nowrap}
+table.datatbl th{background:var(--surface-2)}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › お金・家計 › 燃費・ガソリン代</nav>
+
+<section class="panel" aria-label="燃費・ガソリン代計算">
+<h1>燃費・ガソリン代の計算</h1>
+<p class="sub">走った距離と使った燃料から燃費を出すほか、片道の距離と燃費から往復のガソリン代の見込みも出せます。1kmあたりのガソリン代も表示します。</p>
+<p class="note" id="fuelExample">例：300km走行して20L使い、ガソリン単価が170円/Lなら、燃費は15km/L、ガソリン代は3,400円、1kmあたりは約11.3円です。</p>
+<div class="seg" id="fuelMode">
+              <button data-mode="after" class="active">走ったあとの確認</button>
+              <button data-mode="roundtrip">往復の費用の見込み</button>
+            </div>
+            <div class="field">
+              <label for="fuelPrice">ガソリン単価</label>
+              <div class="withunit"><input type="number" id="fuelPrice" value="170" min="0" step="1" inputmode="numeric" /><span class="unit">円/L</span></div>
+            </div>
+            <div id="fuelAfterBlock">
+              <div class="row2">
+                <div class="field">
+                  <label for="fuelDist">走行距離</label>
+                  <div class="withunit"><input type="number" id="fuelDist" value="300" min="0" step="1" inputmode="decimal" /><span class="unit">km</span></div>
+                </div>
+                <div class="field">
+                  <label for="fuelUsed">使った燃料</label>
+                  <div class="withunit"><input type="number" id="fuelUsed" value="20" min="0" step="0.1" inputmode="decimal" /><span class="unit">L</span></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">燃費</div><div class="svalue mono" id="fuelEff">—</div></div>
+                <div class="stat"><div class="slabel">この走行の燃料代</div><div class="svalue mono" id="fuelCost">—</div></div>
+                <div class="stat"><div class="slabel">1kmあたり</div><div class="svalue mono" id="fuelPerKm">—</div></div>
+              </div>
+              <p class="note">満タン法（給油量＝使った燃料量とみなす方法）を前提にした概算です。</p>
+              <p class="note">計算方法：燃費は「走行距離 ÷ 使ったガソリン量」です。ガソリン代は「走行距離 ÷ 燃費 × ガソリン単価」で計算します。</p>
+            </div>
+            <div id="fuelRoundtripBlock" hidden>
+              <div class="row2">
+                <div class="field">
+                  <label for="fuelOneWay">片道の距離</label>
+                  <div class="withunit"><input type="number" id="fuelOneWay" value="120" min="0" step="1" inputmode="decimal" /><span class="unit">km</span></div>
+                </div>
+                <div class="field">
+                  <label for="fuelEffIn">燃費</label>
+                  <div class="withunit"><input type="number" id="fuelEffIn" value="15" min="0" step="0.1" inputmode="decimal" /><span class="unit">km/L</span></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">往復のガソリン代</div><div class="svalue mono" id="fuelRtCost">—</div></div>
+                <div class="stat"><div class="slabel">片道のガソリン代</div><div class="svalue mono" id="fuelOneCost">—</div></div>
+                <div class="stat"><div class="slabel">使う燃料</div><div class="svalue mono" id="fuelRtUsed">—</div></div>
+              </div>
+              <p class="note" id="fuelRtLine">往復240kmで、1kmあたり11.3円です。</p>
+              <p class="note">表示される金額は概算です。燃費は走り方や道の混み具合で変わります。通勤の1か月のガソリン代は、往復の距離に通う日数を掛けた1か月の走行距離から、燃費とガソリン単価で出せます。ガソリン代を友達と分けるときは、下の関連ツールにある割り勘計算で分けられます。例：片道15km・燃費15km/L・ガソリン単価170円/Lで、月20日通勤すると、1か月の走行距離は600kmで、ガソリン代は約6,800円です。</p>
+              <p class="note">計算方法：往復の距離は「片道の距離 × 2」です。使う燃料は「往復の距離 ÷ 燃費」、ガソリン代は「使う燃料 × ガソリン単価」で計算します。</p>
+</section>
+
+  <section class="panel" aria-label="燃費別の早見表">
+    <h2>燃費別の早見表（100km走った場合）</h2>
+    <p class="note">ガソリン単価が170円/Lの場合の例です。単価が違う場合は、上の道具に実際の単価を入れてください。使う燃料は「100km ÷ 燃費」、ガソリン代は「使う燃料 × 170円」で計算し、金額は1円単位に丸めています。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>燃費</th><th>100kmで使う燃料</th><th>100kmのガソリン代</th><th>1kmあたり</th></tr>
+      <tr><td>10km/L</td><td>10L</td><td>1,700円</td><td>17円</td></tr>
+      <tr><td>12km/L</td><td>約8.33L</td><td>約1,417円</td><td>約14.2円</td></tr>
+      <tr><td>15km/L</td><td>約6.67L</td><td>約1,133円</td><td>約11.3円</td></tr>
+      <tr><td>18km/L</td><td>約5.56L</td><td>約944円</td><td>約9.4円</td></tr>
+      <tr><td>20km/L</td><td>5L</td><td>850円</td><td>8.5円</td></tr>
+      <tr><td>25km/L</td><td>4L</td><td>680円</td><td>6.8円</td></tr>
+    </table></div>
+    <p class="note">たとえば往復300kmの旅行で燃費が15km/L・単価170円/Lなら、使う燃料は20L、ガソリン代は3,400円です。上の「往復の費用の見込み」に片道150kmと入れても同じ結果になります。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>走ったあとの燃費を知りたいときは「走ったあとの確認」を選び、ガソリン単価・走行距離・使った燃料を入れます。燃費・この走行の燃料代・1kmあたりの金額が自動で出ます。</li>
+      <li>これから行く往復の費用を知りたいときは「往復の費用の見込み」を選び、ガソリン単価・片道の距離・燃費を入れます。往復と片道のガソリン代、使う燃料が自動で出ます。</li>
+      <li>ガソリン単価の最初の値170円は入力の例です。お使いの給油所の単価に書き換えてください。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">片道120km・燃費15km/L・ガソリン単価170円/Lの場合、往復240kmで使う燃料は16L、往復のガソリン代は2,720円、片道は1,360円、1kmあたりは11.3円です。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>燃費はどう計算していますか？</dt>
+      <dd>燃費は「走行距離 ÷ 使ったガソリン量」で計算します。たとえば300km走行して20L使った場合は、300 ÷ 20 = 15km/Lです。あわせて、この走行の燃料代と1kmあたりの金額も表示します。</dd>
+      <dt>往復のガソリン代はどう計算していますか？</dt>
+      <dd>「往復の費用の見込み」を選び、片道の距離・燃費・ガソリン単価を入れると、「往復の距離 ÷ 燃費 × ガソリン単価」で計算します。たとえば片道120km・燃費15km/L・単価170円/Lなら、往復240kmで燃料16L、往復のガソリン代は2,720円です。</dd>
+      <dt>満タン法とは何ですか？</dt>
+      <dd>給油した量を、その前に走った距離で使った燃料量とみなして燃費を出す方法です。満タンまで給油して走り、次に満タンまで給油したときの給油量と、その間の走行距離を入れると燃費が出ます。</dd>
+      <dt>ガソリン単価の最初の値170円は何ですか？</dt>
+      <dd>入力の例として最初から入っている値で、実際の価格ではありません。お使いの給油所の単価に書き換えてください。単価を変えると、燃料代と1kmあたりの金額も自動で変わります。</dd>
+      <dt>通勤の1か月のガソリン代は出せますか？</dt>
+      <dd>往復の距離に通う日数を掛けて1か月の走行距離を出し、それを片道の距離の半分として入れ直すか、往復のガソリン代に日数を掛けてください。たとえば片道15km・燃費15km/L・単価170円/Lで月20日通勤すると、1か月の走行距離は600km、ガソリン代は約6,800円です。</dd>
+      <dt>表示される金額は正確ですか？</dt>
+      <dd>概算です。実際の燃費は走り方や道の混み具合、エアコンの使用などで変わるため、往復の費用は目安としてお使いください。入力した内容はお使いの端末の中だけで使われ、外部に送られません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../denki/">電気料金計算（月の電気代）</a>
+      <a href="../timecalc/">時間計算（勤務時間）</a>
+      <a href="../warikan/">割り勘計算（1人あたり）</a>
+      <a href="../unit/">単位変換（長さ・重さ・体積）</a>
+      <a href="../percent/">割合計算（増減率・もとの数）</a>
+      <a href="../../#fuel">トップページで燃費・ガソリン代を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+function segWire(id, attr, cb) {
+      var box = $(id);
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          cb(b.getAttribute(attr));
+        });
+      });
+    }
+/* ---------- 燃費・ガソリン代（トップページと同じ計算） ---------- */
+var fuelMode = 'after';
+    var fuelExamples = {
+      after: '例：300km走行して20L使い、ガソリン単価が170円/Lなら、燃費は15km/L、ガソリン代は3,400円、1kmあたりは約11.3円です。',
+      roundtrip: '例：片道120km・燃費15km/L・ガソリン単価170円/Lなら、往復240km・使う燃料16L・往復のガソリン代は2,720円です。'
+    };
+    // 往復の費用の見込みの計算（表示に頼らない純粋な計算。Nodeでの照合用にこの形を保つ）
+    // 戻り値: {ok, rtDist, used, rtCost, oneCost, perKm}（ok=falseのとき各値は0）
+    function computeFuelRoundtrip(oneWay, eff, price) {
+      if (isNaN(oneWay) || isNaN(eff) || isNaN(price) || oneWay <= 0 || eff <= 0 || price <= 0) return { ok: false, rtDist: 0, used: 0, rtCost: 0, oneCost: 0, perKm: 0 };
+      var rtDist = oneWay * 2;
+      var used = rtDist / eff;
+      var rtCost = Math.round(used * price);
+      var oneCost = Math.round(oneWay / eff * price);
+      var perKm = Math.round(used * price / rtDist * 10) / 10;
+      return { ok: true, rtDist: rtDist, used: Math.round(used * 100) / 100, rtCost: rtCost, oneCost: oneCost, perKm: perKm };
+    }
+    function updateFuel() {
+      var p = parseFloat($('fuelPrice').value);
+      if (fuelMode === 'roundtrip') {
+        var r = computeFuelRoundtrip(parseFloat($('fuelOneWay').value), parseFloat($('fuelEffIn').value), p);
+        if (!r.ok) { $('fuelRtCost').textContent = '—'; $('fuelOneCost').textContent = '—'; $('fuelRtUsed').textContent = '—'; $('fuelRtLine').textContent = '—'; return; }
+        $('fuelRtCost').textContent = yen(r.rtCost);
+        $('fuelOneCost').textContent = yen(r.oneCost);
+        $('fuelRtUsed').textContent = r.used.toLocaleString('ja-JP') + ' L';
+        $('fuelRtLine').textContent = '往復' + r.rtDist.toLocaleString('ja-JP') + 'kmで、1kmあたり' + r.perKm.toLocaleString('ja-JP') + '円です。';
+        return;
+      }
+      var d = parseFloat($('fuelDist').value), u = parseFloat($('fuelUsed').value);
+      if (isNaN(d) || isNaN(u) || u === 0) { $('fuelEff').textContent = '—'; $('fuelCost').textContent = '—'; $('fuelPerKm').textContent = '—'; return; }
+      var eff = d / u;
+      $('fuelEff').textContent = (Math.round(eff * 100) / 100).toLocaleString('ja-JP') + ' km/L';
+      if (!isNaN(p)) {
+        $('fuelCost').textContent = yen(u * p);
+        $('fuelPerKm').textContent = d > 0 ? (Math.round(u * p / d * 10) / 10).toLocaleString('ja-JP') + ' 円' : '—';
+      }
+    }
+    segWire('fuelMode', 'data-mode', function(m){
+      fuelMode = m;
+      $('fuelAfterBlock').hidden = m !== 'after';
+      $('fuelRoundtripBlock').hidden = m !== 'roundtrip';
+      $('fuelExample').textContent = fuelExamples[m];
+      updateFuel();
+    });
+    ['fuelDist','fuelUsed','fuelPrice','fuelOneWay','fuelEffIn'].forEach(function(id){ $(id).addEventListener('input', updateFuel); });
+    updateFuel();
+</script>
+</body>
+</html>

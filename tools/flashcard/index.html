@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>暗記カード｜英単語・資格用語の単語帳、めくって覚える学習とテスト - Kantan Lab</title>
+<meta name="description" content="問題と答えを1行に1組入れるだけで単語帳を作り、カードをめくって覚える学習と、答えを書いて判定するテストができます。英単語や資格の用語の暗記に使え、並びを混ぜることもできます。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="暗記カード｜英単語・資格用語の単語帳、めくって覚える学習とテスト - Kantan Lab" />
+<meta property="og:description" content="問題と答えを1行に1組入れるだけで単語帳を作り、カードをめくって覚える学習と、答えを書いて判定するテストができます。英単語や資格の用語の暗記に使え、並びを混ぜることもできます。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/flashcard/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="暗記カード｜英単語・資格用語の単語帳、めくって覚える学習とテスト - Kantan Lab" />
+<meta name="twitter:description" content="問題と答えを1行に1組入れるだけで単語帳を作り、カードをめくって覚える学習と、答えを書いて判定するテストができます。英単語や資格の用語の暗記に使え、並びを混ぜることもできます。登録不要・無料で、入力は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/flashcard/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "問題と答えはどう書けばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "1行に1組ずつ、「問題,答え」の形で書いてください。カンマの代わりにタブで区切ることもできます。最初のカンマより前が問題、後ろが答えになるため、答えの中にカンマがあってもそのまま答えとして扱われます。区切りがない行や、問題・答えのどちらかが空の行は読み飛ばされます。入力欄を変更したら、欄の外を押して確定するとカードが読み直されます。"}}, {"@type": "Question", "name": "英単語の単語帳に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。たとえば「apple,りんご」「book,本」のように書くと、英単語を見て意味を思い出す練習ができます。日本語から英語を思い出す練習にしたい場合は、「りんご,apple」のように問題と答えを入れ替えてください。資格の用語や年号、公式などにも同じ形で使えます。"}}, {"@type": "Question", "name": "学習とテストの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "学習はカードの問題を見て、カードか「答えを見る」を押すと答えが出る形です。「前へ」「次へ」で移動でき、最後のカードの次は最初のカードに戻ります。テストは答えを書いて「判定する」を押す形で、正解・不正解と正しい答えが表示され、解いた数と正解の数が数えられます。"}}, {"@type": "Question", "name": "カードの並びを混ぜられますか？", "acceptedAnswer": {"@type": "Answer", "text": "学習では「並びを混ぜる」を押すと、カードの順番が入れ替わり、最初のカードから表示されます。テストは入力した順番で出題されます。"}}, {"@type": "Question", "name": "テストの答えはどのように判定されますか？", "acceptedAnswer": {"@type": "Answer", "text": "入力した答えの前後の空白を取り除いたうえで、登録した答えと完全に同じかどうかで判定します。漢字とひらがなの違い、英字の大文字・小文字の違いなど、表記が違う場合は不正解になります。「飛ばす」を押すと次の問題へ進み、解いた数には入りません。"}}, {"@type": "Question", "name": "入力した問題と答えは保存されますか？外部に送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存機能はなく、入力した問題と答えが外部に送信されることもありません。学習やテストはお使いの端末の中で行われます。次回も使いたい場合は、問題と答えの一覧を別に保管しておいてください。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+.flashcard{border:2px solid var(--accent);border-radius:14px;padding:26px 18px;text-align:center;font-size:1.15rem;font-weight:700;min-height:110px;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 仕事・学習 › 暗記カード</nav>
+
+<section class="panel" aria-label="暗記カード">
+<h1>暗記カード</h1>
+<p class="sub">英単語や資格の用語を「問題,答え」の組で単語帳にして、めくって覚える学習と、答えを書くテストができます。並びを混ぜて覚え直すこともでき、テストでは解いた数と正解の数を数えます。入力は外部に送られず、この端末の中だけで処理されます。</p>
+<p class="note">例：「日本の首都は？,東京」の組を作ると、表と裏をめくって覚えられます。</p>
+<div class="field"><label>問題と答え（1行に1組。「問題,答え」またはタブ区切り）</label><textarea class="ta" id="fcDeck" rows="6">日本の首都は？,東京
+水の化学式は？,H2O
+富士山の高さは？,3776m</textarea></div><div class="seg" id="fcMode"><button data-mode="learn" class="active">学習（めくる）</button><button data-mode="test">テスト（書く）</button></div><div id="fcLearn"><div class="flashcard" id="fcCard">カードを押すと答えが出ます</div><p class="note" id="fcPos"></p><div class="btnrow"><button class="btn ghost" id="fcPrev">前へ</button><button class="btn" id="fcFlip">答えを見る</button><button class="btn ghost" id="fcNext">次へ</button><button class="btn ghost" id="fcShuffle">並びを混ぜる</button></div></div><div id="fcTest" hidden><p class="note" id="fcQ"></p><div class="field"><label>答えを書く</label><input type="text" id="fcAns"></div><div class="btnrow"><button class="btn" id="fcJudge">判定する</button><button class="btn ghost" id="fcSkip">飛ばす</button></div><div class="statgrid"><div class="stat"><span class="k">解いた数</span><span class="v" id="fcDone">0</span></div><div class="stat"><span class="k">正解</span><span class="v" id="fcOk">0</span></div></div><p class="note" id="fcTestNote"></p></div>
+</section>
+
+  <section class="panel" aria-label="入力の早見表">
+    <h2>入力の早見表</h2>
+    <p class="note">問題と答えは、1行に1組ずつ書きます。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>書き方</th><th>例</th><th>読み取り方</th></tr>
+      <tr><td>カンマ区切り</td><td>日本の首都は？,東京</td><td>問題は「日本の首都は？」、答えは「東京」</td></tr>
+      <tr><td>タブ区切り</td><td>apple（タブ）りんご</td><td>問題は「apple」、答えは「りんご」</td></tr>
+      <tr><td>答えにカンマを含む</td><td>「りんご、みかん」を英語で？,apple, orange</td><td>最初のカンマで分け、答えは「apple, orange」</td></tr>
+      <tr><td>区切りがない、または問題・答えが空</td><td>日本の首都は？</td><td>その行は読み飛ばされます</td></tr>
+    </table></div>
+    <p class="note">保存機能はありません。次回も使いたい場合は、問題と答えの一覧を別に保管しておいてください。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「問題と答え」に、1行に1組ずつ「問題,答え」の形で入れ、欄の外を押して確定します。</li>
+      <li>学習では、問題を思い出してからカードか「答えを見る」を押し、「前へ」「次へ」で移動します。順番を変えたいときは「並びを混ぜる」を押します。</li>
+      <li>テストでは、答えを書いて「判定する」を押します。分からない問題は「飛ばす」で次へ進めます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">「apple,りんご」「book,本」「school,学校」と1行ずつ入れると、英単語のカードが3枚できます。日本語から英語を思い出す練習にしたい場合は、問題と答えを入れ替えます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>問題と答えはどう書けばよいですか？</dt>
+      <dd>1行に1組ずつ、「問題,答え」の形で書いてください。カンマの代わりにタブで区切ることもできます。最初のカンマより前が問題、後ろが答えになるため、答えの中にカンマがあってもそのまま答えとして扱われます。区切りがない行や、問題・答えのどちらかが空の行は読み飛ばされます。入力欄を変更したら、欄の外を押して確定するとカードが読み直されます。</dd>
+      <dt>英単語の単語帳に使えますか？</dt>
+      <dd>使えます。たとえば「apple,りんご」「book,本」のように書くと、英単語を見て意味を思い出す練習ができます。日本語から英語を思い出す練習にしたい場合は、「りんご,apple」のように問題と答えを入れ替えてください。資格の用語や年号、公式などにも同じ形で使えます。</dd>
+      <dt>学習とテストの違いは何ですか？</dt>
+      <dd>学習はカードの問題を見て、カードか「答えを見る」を押すと答えが出る形です。「前へ」「次へ」で移動でき、最後のカードの次は最初のカードに戻ります。テストは答えを書いて「判定する」を押す形で、正解・不正解と正しい答えが表示され、解いた数と正解の数が数えられます。</dd>
+      <dt>カードの並びを混ぜられますか？</dt>
+      <dd>学習では「並びを混ぜる」を押すと、カードの順番が入れ替わり、最初のカードから表示されます。テストは入力した順番で出題されます。</dd>
+      <dt>テストの答えはどのように判定されますか？</dt>
+      <dd>入力した答えの前後の空白を取り除いたうえで、登録した答えと完全に同じかどうかで判定します。漢字とひらがなの違い、英字の大文字・小文字の違いなど、表記が違う場合は不正解になります。「飛ばす」を押すと次の問題へ進み、解いた数には入りません。</dd>
+      <dt>入力した問題と答えは保存されますか？外部に送られますか？</dt>
+      <dd>保存機能はなく、入力した問題と答えが外部に送信されることもありません。学習やテストはお使いの端末の中で行われます。次回も使いたい場合は、問題と答えの一覧を別に保管しておいてください。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../timer/">タイマー（カウントダウン）</a>
+      <a href="../textseiri/">テキスト整理（重複行の削除）</a>
+      <a href="../counter/">文字数カウント（空白を除く数）</a>
+      <a href="../roulette/">ルーレット・抽選（順番決め）</a>
+      <a href="../../#flashcard">トップページで暗記カードを開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function segWire(id, attr, fn) {
+  var box = $(id);
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('button[' + attr + ']');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(function(x) { x.classList.toggle('active', x === b); });
+    fn(b.getAttribute(attr));
+  });
+}
+function randBelow(n) {
+      var arr = new Uint32Array(1);
+      var limit = Math.floor(4294967296 / n) * n;
+      do { crypto.getRandomValues(arr); } while (arr[0] >= limit);
+      return arr[0] % n;
+    }
+/* ---------- 暗記カード（トップページと同じ処理） ---------- */
+function parseDeck(){
+  return $('fcDeck').value.split('\n').map(l => {
+    const i = l.search(/[,\t]/);
+    if(i < 0) return null;
+    return {q: l.slice(0, i).trim(), a: l.slice(i + 1).trim()};
+  }).filter(x => x && x.q && x.a);
+}
+let fcCards = [], fcIdx = 0, fcFlipped = false;
+function fcShow(){
+  if(!fcCards.length){ $('fcCard').textContent = '問題と答えを入れてください'; $('fcPos').textContent = ''; return; }
+  const c = fcCards[fcIdx];
+  $('fcCard').textContent = fcFlipped ? c.q + '\n→ ' + c.a : c.q;
+  $('fcPos').textContent = (fcIdx + 1) + ' / ' + fcCards.length + ' 枚目';
+}
+function fcInit(){ fcCards = parseDeck(); fcIdx = 0; fcFlipped = false; fcShow(); fcTestReset(); }
+$('fcCard').addEventListener('click', () => { fcFlipped = !fcFlipped; fcShow(); });
+$('fcFlip').addEventListener('click', () => { fcFlipped = !fcFlipped; fcShow(); });
+$('fcNext').addEventListener('click', () => { if(fcCards.length){ fcIdx = (fcIdx + 1) % fcCards.length; fcFlipped = false; fcShow(); } });
+$('fcPrev').addEventListener('click', () => { if(fcCards.length){ fcIdx = (fcIdx - 1 + fcCards.length) % fcCards.length; fcFlipped = false; fcShow(); } });
+$('fcShuffle').addEventListener('click', () => {
+  for(let i = fcCards.length - 1; i > 0; i--){ const j = randBelow(i + 1); const t = fcCards[i]; fcCards[i] = fcCards[j]; fcCards[j] = t; }
+  fcIdx = 0; fcFlipped = false; fcShow();
+});
+$('fcDeck').addEventListener('change', fcInit);
+let fcTestIdx = 0, fcTestDone = 0, fcTestOk = 0;
+function fcTestReset(){
+  fcTestIdx = 0; fcTestDone = 0; fcTestOk = 0;
+  $('fcDone').textContent = '0'; $('fcOk').textContent = '0';
+  fcTestShow();
+}
+function fcTestShow(){
+  if(!fcCards.length){ $('fcQ').textContent = '問題と答えを入れてください'; return; }
+  if(fcTestIdx >= fcCards.length){ $('fcQ').textContent = '全部終わりました。解いた数 ' + fcTestDone + '、正解 ' + fcTestOk + ' です'; return; }
+  $('fcQ').textContent = '問題：' + fcCards[fcTestIdx].q;
+  $('fcAns').value = '';
+}
+$('fcJudge').addEventListener('click', () => {
+  if(fcTestIdx >= fcCards.length) return;
+  const ok = $('fcAns').value.trim() === fcCards[fcTestIdx].a;
+  fcTestDone++; if(ok) fcTestOk++;
+  $('fcDone').textContent = String(fcTestDone);
+  $('fcOk').textContent = String(fcTestOk);
+  $('fcTestNote').textContent = ok ? '正解です' : '不正解です。正しい答えは「' + fcCards[fcTestIdx].a + '」です';
+  fcTestIdx++; fcTestShow();
+});
+$('fcSkip').addEventListener('click', () => { fcTestIdx++; fcTestShow(); });
+segWire('fcMode', 'data-mode', v => {
+  $('fcLearn').hidden = v !== 'learn';
+  $('fcTest').hidden = v !== 'test';
+  if(v === 'test'){ fcCards = parseDeck(); fcTestReset(); }
+});
+fcInit();
+</script>
+</body>
+</html>

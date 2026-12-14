@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>年収・時給換算｜時給から月収・年収、月給から時給を計算 - Kantan Lab</title>
+<meta name="description" content="時給・1日の労働時間・月の労働日数から日給・月収・年収を、月給から時給と年収を無料で換算できます。登録不要で、入力は外部に送られません。残業代・ボーナス・税金・社会保険料は含みません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="年収・時給換算｜時給から月収・年収、月給から時給を計算 - Kantan Lab" />
+<meta property="og:description" content="時給・1日の労働時間・月の労働日数から日給・月収・年収を、月給から時給と年収を無料で換算できます。登録不要で、入力は外部に送られません。残業代・ボーナス・税金・社会保険料は含みません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/salary/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="年収・時給換算｜時給から月収・年収、月給から時給を計算 - Kantan Lab" />
+<meta name="twitter:description" content="時給・1日の労働時間・月の労働日数から日給・月収・年収を、月給から時給と年収を無料で換算できます。登録不要で、入力は外部に送られません。残業代・ボーナス・税金・社会保険料は含みません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/salary/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "時給1,200円で1日8時間・月20日働くと、月収と年収はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "日給は9,600円、月収は192,000円、年収は2,304,000円です（時給 × 1日の労働時間 × 月の労働日数 × 12か月）。残業代・ボーナス・税金・社会保険料は含みません。"}}, {"@type": "Question", "name": "月給250,000円を時給に直すといくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "月の労働日数20日・1日の労働時間8時間なら、250,000円 ÷（20日 × 8時間）＝1,562.5円で、表示は四捨五入して1,563円です。年収は250,000円 × 12か月＝3,000,000円です。働く日数や時間が違う場合は、その数字に変えてください。"}}, {"@type": "Question", "name": "計算方法を教えてください。", "acceptedAnswer": {"@type": "Answer", "text": "「時給から」は、日給＝時給 × 1日の労働時間、月収＝日給 × 月の労働日数、年収＝月収 × 12か月で計算します。「月給から」は、時給＝月給 ÷（月の労働日数 × 1日の労働時間）、年収＝月給 × 12か月です。表示は円単位に四捨五入します。"}}, {"@type": "Question", "name": "残業代やボーナス、税金は含まれますか？", "acceptedAnswer": {"@type": "Answer", "text": "含まれません。単純な掛け算・割り算による概算で、残業代・ボーナス（賞与）・税金・社会保険料などは含みません。手取りの目安を知りたい場合は、関連ツールの給与・税金計算を使ってください。"}}, {"@type": "Question", "name": "働く日数や時間を変えて試算できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。1日の労働時間と月の労働日数を変えると、その場で日給・月収・年収が変わります。週の勤務日数が決まっている場合は、月の労働日数を目安の数字に変えて試してください。月の日数によって実際の月収は変わります。"}}, {"@type": "Question", "name": "入力した金額が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した時給や月給が外部に送信されたり保存されたりすることはありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › お金・家計 › 年収・時給換算</nav>
+
+<section class="panel" aria-label="年収・時給換算">
+<h1>年収・時給換算</h1>
+<p class="sub">時給から日給・月収・年収、月給から時給への換算ができます。</p>
+<p class="note">例：時給1,200円で1日8時間・月20日働くと、月収192,000円、年収2,304,000円です。</p>
+            <div class="seg" id="salMode">
+              <button data-smode="hourly" class="active">時給から</button>
+              <button data-smode="monthly">月給から</button>
+            </div>
+
+            <div id="salHourlyBlock">
+              <div class="row3">
+                <div class="field">
+                  <label for="salHourly">時給</label>
+                  <div class="withunit"><input type="text" id="salHourly" value="1200" inputmode="numeric" /><span class="unit">円</span></div>
+                </div>
+                <div class="field">
+                  <label for="salHoursDay">1日の労働時間</label>
+                  <div class="withunit"><input type="number" id="salHoursDay" value="8" min="0" step="0.5" inputmode="decimal" /><span class="unit">時間</span></div>
+                </div>
+                <div class="field">
+                  <label for="salDaysMonth">月の労働日数</label>
+                  <div class="withunit"><input type="number" id="salDaysMonth" value="20" min="0" step="1" inputmode="numeric" /><span class="unit">日</span></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">日給</div><div class="svalue mono" id="salDayOut">—</div></div>
+                <div class="stat"><div class="slabel">月収</div><div class="svalue mono" id="salMonthOut">—</div></div>
+                <div class="stat"><div class="slabel">年収</div><div class="svalue mono" id="salYearOut">—</div></div>
+              </div>
+            </div>
+
+            <div id="salMonthlyBlock" hidden>
+              <div class="row3">
+                <div class="field">
+                  <label for="salMonthly">月給</label>
+                  <div class="withunit"><input type="text" id="salMonthly" value="250000" inputmode="numeric" /><span class="unit">円</span><span style="display:block;font-size:12px;color:var(--ink-2);margin-top:4px">カンマ付き（例：10,000）や「3万円」の書き方でも入力できます</span></div>
+                </div>
+                <div class="field">
+                  <label for="salMDays">月の労働日数</label>
+                  <div class="withunit"><input type="number" id="salMDays" value="20" min="0" step="1" inputmode="numeric" /><span class="unit">日</span></div>
+                </div>
+                <div class="field">
+                  <label for="salMHours">1日の労働時間</label>
+                  <div class="withunit"><input type="number" id="salMHours" value="8" min="0" step="0.5" inputmode="decimal" /><span class="unit">時間</span></div>
+                </div>
+              </div>
+              <div class="statgrid">
+                <div class="stat"><div class="slabel">時給に直すと</div><div class="svalue mono" id="salHourlyOut">—</div></div>
+                <div class="stat"><div class="slabel">年収</div><div class="svalue mono" id="salMYearOut">—</div></div>
+              </div>
+            </div>
+            <p class="note"><strong>ご注意：</strong>単純な掛け算・割り算による概算です。残業代、ボーナス、税金、社会保険料などは含みません。</p>
+          
+<p class="note">計算方法：時給から年収は「時給 × 1日の勤務時間 × 年間の勤務日数」、年収から時給はその逆の割り算です。月収は年収 ÷ 12 の目安で、賞与は分けずに計算しています。</p>
+</section>
+
+  <section class="panel" aria-label="時給別の月収・年収の早見表">
+    <h2>時給別の月収・年収の早見表</h2>
+    <p class="note">1日8時間・月20日働いた場合の目安です（残業代・ボーナス・税金・社会保険料は含みません）。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>時給</th><th>日給</th><th>月収</th><th>年収</th></tr>
+      <tr><td>1,000円</td><td>8,000円</td><td>160,000円</td><td>1,920,000円</td></tr>
+      <tr><td>1,100円</td><td>8,800円</td><td>176,000円</td><td>2,112,000円</td></tr>
+      <tr><td>1,200円</td><td>9,600円</td><td>192,000円</td><td>2,304,000円</td></tr>
+      <tr><td>1,300円</td><td>10,400円</td><td>208,000円</td><td>2,496,000円</td></tr>
+      <tr><td>1,500円</td><td>12,000円</td><td>240,000円</td><td>2,880,000円</td></tr>
+      <tr><td>2,000円</td><td>16,000円</td><td>320,000円</td><td>3,840,000円</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「時給から」か「月給から」を選びます。</li>
+      <li>「時給から」は時給・1日の労働時間・月の労働日数を入れると、日給・月収・年収がその場で表示されます。</li>
+      <li>「月給から」は月給・月の労働日数・1日の労働時間を入れると、時給に直した金額と年収が表示されます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">時給1,200円・1日8時間・月20日なら、日給9,600円・月収192,000円・年収2,304,000円です。月給250,000円・月20日・1日8時間なら、時給に直すと1,563円（四捨五入）・年収3,000,000円です。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>時給1,200円で1日8時間・月20日働くと、月収と年収はいくらですか？</dt>
+      <dd>日給は9,600円、月収は192,000円、年収は2,304,000円です（時給 × 1日の労働時間 × 月の労働日数 × 12か月）。残業代・ボーナス・税金・社会保険料は含みません。</dd>
+      <dt>月給250,000円を時給に直すといくらですか？</dt>
+      <dd>月の労働日数20日・1日の労働時間8時間なら、250,000円 ÷（20日 × 8時間）＝1,562.5円で、表示は四捨五入して1,563円です。年収は250,000円 × 12か月＝3,000,000円です。働く日数や時間が違う場合は、その数字に変えてください。</dd>
+      <dt>計算方法を教えてください。</dt>
+      <dd>「時給から」は、日給＝時給 × 1日の労働時間、月収＝日給 × 月の労働日数、年収＝月収 × 12か月で計算します。「月給から」は、時給＝月給 ÷（月の労働日数 × 1日の労働時間）、年収＝月給 × 12か月です。表示は円単位に四捨五入します。</dd>
+      <dt>残業代やボーナス、税金は含まれますか？</dt>
+      <dd>含まれません。単純な掛け算・割り算による概算で、残業代・ボーナス（賞与）・税金・社会保険料などは含みません。手取りの目安を知りたい場合は、関連ツールの給与・税金計算を使ってください。</dd>
+      <dt>働く日数や時間を変えて試算できますか？</dt>
+      <dd>できます。1日の労働時間と月の労働日数を変えると、その場で日給・月収・年収が変わります。週の勤務日数が決まっている場合は、月の労働日数を目安の数字に変えて試してください。月の日数によって実際の月収は変わります。</dd>
+      <dt>入力した金額が外部に送られることはありますか？</dt>
+      <dd>ありません。計算はすべてお使いの端末の中で行われ、入力した時給や月給が外部に送信されたり保存されたりすることはありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="引用・リンクについて">
+    <h2>引用・リンクについて</h2>
+    <p>このページの時給別の月収・年収の早見表は、ブログ・資料・職場や学校の文書などで引用・リンクして使えます。事前の連絡は要りません。</p>
+    <p>出典の書き方の例：出典：Kantan Lab「年収・時給換算」（https://kantanlab.com/tools/salary/、2026年12月14日確認）</p>
+    <p>数値を転載する場合は、1日の労働時間・月の労働日数・賞与の前提もあわせて書いてください。表の内容は更新される場合があるため、使うときはこのページで最新の内容と確認日を確かめてください。</p>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../paytax/">給与・税金計算（手取りの目安）</a>
+      <a href="../percent/">割合計算（増減率・もとの数）</a>
+      <a href="../loan/">ローン計算（毎月の返済額）</a>
+      <a href="../savings/">積立シミュレーション（将来の金額）</a>
+      <a href="../../#salary">トップページで年収・時給換算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+    function parseMoneyInput(v, manUnit) {
+      if (v === null || v === undefined) return NaN;
+      var s = String(v).trim();
+      if (s === '') return NaN;
+      s = s.replace(/[０-９]/g, function(c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+      s = s.replace(/，/g, ',').replace(/．/g, '.').replace(/[¥￥\s　]/g, '');
+      var man = false, yen = false;
+      if (/万円$/.test(s)) { man = true; s = s.slice(0, -2); }
+      else if (/万$/.test(s)) { man = true; s = s.slice(0, -1); }
+      else if (/円$/.test(s)) { yen = true; s = s.slice(0, -1); }
+      s = s.replace(/,/g, '');
+      if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+      var n = parseFloat(s);
+      if (manUnit) return man ? n : (yen ? n / 10000 : n);
+      return man ? n * 10000 : n;
+    }
+    
+function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+function segWire(id, attr, cb) {
+  var box = $(id);
+  Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      cb(b.getAttribute(attr));
+    });
+  });
+}
+/* ---------- 年収・時給換算 ---------- */
+function updateSalHourly() {
+  var h = parseMoneyInput($('salHourly').value), hd = parseFloat($('salHoursDay').value), dm = parseFloat($('salDaysMonth').value);
+  if (isNaN(h) || isNaN(hd) || isNaN(dm)) { $('salDayOut').textContent = '—'; $('salMonthOut').textContent = '—'; $('salYearOut').textContent = '—'; return; }
+  var day = h * hd, month = day * dm;
+  $('salDayOut').textContent = yen(day);
+  $('salMonthOut').textContent = yen(month);
+  $('salYearOut').textContent = yen(month * 12);
+}
+function updateSalMonthly() {
+  var m = parseMoneyInput($('salMonthly').value), dm = parseFloat($('salMDays').value), hd = parseFloat($('salMHours').value);
+  if (isNaN(m) || isNaN(dm) || isNaN(hd) || dm * hd === 0) { $('salHourlyOut').textContent = '—'; $('salMYearOut').textContent = '—'; return; }
+  $('salHourlyOut').textContent = yen(m / (dm * hd));
+  $('salMYearOut').textContent = yen(m * 12);
+}
+segWire('salMode', 'data-smode', function(m){
+  $('salHourlyBlock').hidden = m !== 'hourly';
+  $('salMonthlyBlock').hidden = m !== 'monthly';
+});
+['salHourly','salHoursDay','salDaysMonth'].forEach(function(id){ $(id).addEventListener('input', updateSalHourly); });
+['salMonthly','salMDays','salMHours'].forEach(function(id){ $(id).addEventListener('input', updateSalMonthly); });
+updateSalHourly(); updateSalMonthly();
+</script>
+</body>
+</html>

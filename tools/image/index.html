@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>画像加工｜圧縮・リサイズ・形式変換・切り抜き・モザイク・証明写真 - Kantan Lab</title>
+<meta name="description" content="画像の圧縮・大きさ変更（リサイズ）・JPEG・PNG・WebPへの形式変換・切り抜き・モザイク・証明写真（35×45ミリ）作成・記録情報の確認・複数画像の連結ができます。画像は外部に送られず、登録不要・無料です。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="画像加工｜圧縮・リサイズ・形式変換・切り抜き・モザイク・証明写真 - Kantan Lab" />
+<meta property="og:description" content="画像の圧縮・大きさ変更（リサイズ）・JPEG・PNG・WebPへの形式変換・切り抜き・モザイク・証明写真（35×45ミリ）作成・記録情報の確認・複数画像の連結ができます。画像は外部に送られず、登録不要・無料です。" />
+<meta property="og:url" content="https://kantanlab.com/tools/image/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="画像加工｜圧縮・リサイズ・形式変換・切り抜き・モザイク・証明写真 - Kantan Lab" />
+<meta name="twitter:description" content="画像の圧縮・大きさ変更（リサイズ）・JPEG・PNG・WebPへの形式変換・切り抜き・モザイク・証明写真（35×45ミリ）作成・記録情報の確認・複数画像の連結ができます。画像は外部に送られず、登録不要・無料です。" />
+<link rel="canonical" href="https://kantanlab.com/tools/image/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "画像を圧縮して容量を小さくするにはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "画像を選んで「変換（大きさ・形式・圧縮）」を選び、最大の幅（例：1200ピクセル）と画質（例：85）を決めてJPEGかWebPで実行してください。元の容量と変換後の容量が表示され、変換した画像をダウンロードできます。幅を小さくするほど、画質を下げるほど容量は小さくなりますが、画質も下がります。"}}, {"@type": "Question", "name": "画像の大きさ（リサイズ）を変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。「変換（大きさ・形式・圧縮）」で最大の幅をピクセルで指定すると、縦横の比を保ったままその幅まで縮小します。空欄の場合は原寸のままです。元の幅より大きい値を入れても拡大はしません。"}}, {"@type": "Question", "name": "JPEG・PNG・WebPの形式変換はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。「変換（大きさ・形式・圧縮）」でJPEG・PNG・WebPのいずれかを選んで実行すると、その形式で保存できます。写真はJPEGやWebP、文字や図形の多い画像はPNGが向いています。画質の指定はJPEGとWebPのみに効きます。"}}, {"@type": "Question", "name": "顔やナンバーにモザイクをかけられますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。「モザイク」を選び、粗さ（ピクセル）と、必要に応じて範囲（左・上・幅・高さ）を指定して実行してください。範囲を空欄にすると画像全体にモザイクがかかります。"}}, {"@type": "Question", "name": "証明写真を作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。「証明写真」を選んで実行すると、35×45ミリ（413×531ピクセル）の大きさに中央で切り抜いて保存します。顔が中央に来る写真を使ってください。背景の色の変更や顔の位置の調整はできません。"}}, {"@type": "Question", "name": "写真の撮影場所などの記録情報を確認・消去できますか？", "acceptedAnswer": {"@type": "Answer", "text": "「記録情報」を選ぶと、JPEG写真に記録されたメーカー・機種・撮影日時と、位置情報が記録されているかどうかを表示します。記録を消したい場合は「変換（大きさ・形式・圧縮）」で保存し直してください。これらの記録は消えます。"}}, {"@type": "Question", "name": "選んだ画像が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。変換・切り抜き・モザイク・証明写真・記録情報の確認・連結はすべてお使いの端末の中で行われ、画像が外部に送信されたり保存されたりすることはありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 画像・デザイン › 画像加工</nav>
+
+<section class="panel" aria-label="画像加工">
+<h1>画像加工</h1>
+<p class="sub">写真の大きさや容量、形式（JPEG・PNG・WebP）の変換と、必要な部分の切り抜きができます。モザイク、証明写真（35×45ミリ）の作成、記録情報（撮影場所など）の確認、複数の画像の連結もできます。画像は外部に送られません。</p>
+<div class="field"><label>画像を選ぶ</label><input type="file" id="icFile" accept="image/*"></div><p class="note" id="icSize"></p><div class="seg" id="icMode"><button data-mode="conv" class="active">変換（大きさ・形式・圧縮）</button><button data-mode="crop">切り抜き</button><button data-mode="mosaic">モザイク</button><button data-mode="photo">証明写真</button><button data-mode="exif">記録情報</button><button data-mode="join">連結</button></div><div id="icOptConv"><div class="row"><div class="field"><label>最大の幅（ピクセル、空欄は原寸）</label><input type="number" id="icWidth" placeholder="例：1200"></div><div class="field"><label>画質（JPEG・WebPのみ、10〜100）</label><input type="number" id="icQuality" value="85" min="10" max="100"></div></div><div class="seg" id="icFmt"><button data-mode="jpeg" class="active">JPEG</button><button data-mode="png">PNG</button><button data-mode="webp">WebP</button></div></div><div id="icOptCrop" hidden><div class="row"><div class="field"><label>左からの位置</label><input type="number" id="crX" value="0"></div><div class="field"><label>上からの位置</label><input type="number" id="crY" value="0"></div></div><div class="row"><div class="field"><label>幅</label><input type="number" id="crW" value="300"></div><div class="field"><label>高さ</label><input type="number" id="crH" value="300"></div></div></div><div id="icOptMosaic" hidden><div class="row"><div class="field"><label>モザイクの粗さ（ピクセル）</label><input type="number" id="mzBlock" value="14" min="2" max="100"></div><div class="field"><label>範囲（空欄なら全体）左・上・幅・高さ</label><div style="display:flex;gap:6px"><input type="number" id="mzX" placeholder="左"><input type="number" id="mzY" placeholder="上"><input type="number" id="mzW" placeholder="幅"><input type="number" id="mzH" placeholder="高さ"></div></div></div><p class="note">顔や車のナンバーなど、見せたくない部分にモザイクをかけます。</p></div>
+<div id="icOptPhoto" hidden><p class="note">証明写真の大きさ（35×45ミリ、413×531ピクセル）に、中央で切り抜いて保存します。顔が中央に来る写真を使ってください。</p></div>
+<div id="icOptExif" hidden><div id="exOut"><p class="note">画像を選ぶと、記録されている情報を表示します。</p></div><p class="note">写真には、撮影した日時や場所（位置情報）が記録されていることがあります。変換（大きさ・形式・圧縮）で保存し直すと、これらの記録は消えます。</p></div>
+<div id="icOptJoin" hidden><div class="field"><label>連結する画像（複数選択できます）</label><input type="file" id="jnFile" accept="image/*" multiple></div><div class="seg" id="jnDir"><button data-mode="h" class="active">横に並べる</button><button data-mode="v">縦に並べる</button></div><div class="btnrow"><button class="btn" id="jnRun">連結する</button></div><p class="note" id="jnNote"></p><div id="jnPreview"></div><div class="btnrow" id="jnDlRow"></div></div>
+<div class="btnrow"><button class="btn" id="icRun">実行する</button></div><p class="note" id="icNote"></p><div id="icPreview"></div><div class="btnrow" id="icDlRow"></div>
+</section>
+
+  <section class="panel" aria-label="用途別のおすすめ設定">
+    <h2>用途別のおすすめ設定</h2>
+    <p class="note">「変換（大きさ・形式・圧縮）」で使う目安です。元の画像によって容量の減り方は変わるため、変換後の容量の表示で確かめてください。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>用途</th><th>最大の幅</th><th>形式</th><th>画質</th></tr>
+      <tr><td>メールやチャットで送る写真</td><td>1200ピクセル</td><td>JPEG</td><td>85</td></tr>
+      <tr><td>容量をできるだけ小さくしたい写真</td><td>800ピクセル</td><td>WebP</td><td>75</td></tr>
+      <tr><td>文字や図形の多い画像</td><td>原寸（空欄）</td><td>PNG</td><td>指定なし</td></tr>
+      <tr><td>証明写真（35×45ミリ）</td><td>「証明写真」を使う</td><td>JPEG</td><td>自動（413×531ピクセル）</td></tr>
+    </table></div>
+    <p class="note">切り抜き・モザイク・連結の保存形式はPNGです。記録情報（撮影場所など）は、変換で保存し直すと消えます。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「画像を選ぶ」で加工したい画像を選びます。元の大きさと容量が表示されます。</li>
+      <li>やりたいこと（変換・切り抜き・モザイク・証明写真・記録情報・連結）を選び、必要な設定を入れます。</li>
+      <li>「実行する」を押すと結果が表示され、ダウンロードできます。連結は「連結する」ボタンを使います。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">大きな写真を軽くしたい場合は、最大の幅に1200、画質に85を入れてJPEGを選んで実行します。元の容量と変換後の容量が並べて表示されるので、どれだけ小さくなったか確かめられます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>画像を圧縮して容量を小さくするにはどうすればよいですか？</dt>
+      <dd>画像を選んで「変換（大きさ・形式・圧縮）」を選び、最大の幅（例：1200ピクセル）と画質（例：85）を決めてJPEGかWebPで実行してください。元の容量と変換後の容量が表示され、変換した画像をダウンロードできます。幅を小さくするほど、画質を下げるほど容量は小さくなりますが、画質も下がります。</dd>
+      <dt>画像の大きさ（リサイズ）を変えられますか？</dt>
+      <dd>はい。「変換（大きさ・形式・圧縮）」で最大の幅をピクセルで指定すると、縦横の比を保ったままその幅まで縮小します。空欄の場合は原寸のままです。元の幅より大きい値を入れても拡大はしません。</dd>
+      <dt>JPEG・PNG・WebPの形式変換はできますか？</dt>
+      <dd>はい。「変換（大きさ・形式・圧縮）」でJPEG・PNG・WebPのいずれかを選んで実行すると、その形式で保存できます。写真はJPEGやWebP、文字や図形の多い画像はPNGが向いています。画質の指定はJPEGとWebPのみに効きます。</dd>
+      <dt>顔やナンバーにモザイクをかけられますか？</dt>
+      <dd>はい。「モザイク」を選び、粗さ（ピクセル）と、必要に応じて範囲（左・上・幅・高さ）を指定して実行してください。範囲を空欄にすると画像全体にモザイクがかかります。</dd>
+      <dt>証明写真を作れますか？</dt>
+      <dd>はい。「証明写真」を選んで実行すると、35×45ミリ（413×531ピクセル）の大きさに中央で切り抜いて保存します。顔が中央に来る写真を使ってください。背景の色の変更や顔の位置の調整はできません。</dd>
+      <dt>写真の撮影場所などの記録情報を確認・消去できますか？</dt>
+      <dd>「記録情報」を選ぶと、JPEG写真に記録されたメーカー・機種・撮影日時と、位置情報が記録されているかどうかを表示します。記録を消したい場合は「変換（大きさ・形式・圧縮）」で保存し直してください。これらの記録は消えます。</dd>
+      <dt>選んだ画像が外部に送られることはありますか？</dt>
+      <dd>ありません。変換・切り抜き・モザイク・証明写真・記録情報の確認・連結はすべてお使いの端末の中で行われ、画像が外部に送信されたり保存されたりすることはありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../colortools/">色ツール（色番号・配色）</a>
+      <a href="../imgpdf/">画像からPDF作成（写真をまとめる）</a>
+      <a href="../qrcode/">QRコード作成（URL・文章）</a>
+      <a href="../markdown/">Markdownプレビュー（表示確認）</a>
+      <a href="../../#imageconv">トップページで画像加工を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function segWire(id, attr, fn) {
+  var box = $(id);
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('button[' + attr + ']');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(function(x) { x.classList.toggle('active', x === b); });
+    fn(b.getAttribute(attr));
+  });
+}
+function escHtml(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function loadImageFile(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => res({img, url});
+    img.onerror = rej;
+    img.src = url;
+  });
+}
+function fmtBytes(n){ return n >= 1048576 ? (n/1048576).toFixed(2) + ' MB' : n >= 1024 ? (n/1024).toFixed(1) + ' KB' : n + ' バイト'; }
+function dlLink(containerId, blob, filename, label){
+  const row = $(containerId); row.innerHTML = '';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  a.className = 'btn'; a.textContent = label; a.style.textDecoration = 'none';
+  row.appendChild(a);
+}
+function showPreview(containerId, blob){
+  const box = $(containerId); box.innerHTML = '';
+  const im = document.createElement('img'); im.src = URL.createObjectURL(blob); im.style.maxWidth = '100%'; im.style.borderRadius = '10px';
+  box.appendChild(im);
+}
+let icMode = 'conv', icFmt = 'jpeg', icImg = null, icFileObj = null;
+segWire('icMode', 'data-mode', v => { icMode = v; $('icOptConv').hidden = v !== 'conv'; $('icOptCrop').hidden = v !== 'crop'; $('icOptMosaic').hidden = v !== 'mosaic'; $('icOptPhoto').hidden = v !== 'photo'; $('icOptExif').hidden = v !== 'exif'; $('icOptJoin').hidden = v !== 'join'; });
+segWire('icFmt', 'data-mode', v => { icFmt = v; });
+$('icFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if(!f) return;
+  icFileObj = f;
+  const {img} = await loadImageFile(f); icImg = img;
+  $('icSize').textContent = '元の大きさ：' + img.naturalWidth + ' × ' + img.naturalHeight + 'ピクセル／容量 ' + fmtBytes(f.size);
+  $('crW').value = Math.min(300, img.naturalWidth); $('crH').value = Math.min(300, img.naturalHeight);
+});
+$('icRun').addEventListener('click', () => {
+  if(!icImg){ $('icNote').textContent = '画像を選んでください'; return; }
+  if(icMode === 'conv'){
+    const maxW = parseInt($('icWidth').value, 10);
+    const scale = maxW && icImg.naturalWidth > maxW ? maxW / icImg.naturalWidth : 1;
+    const w = Math.round(icImg.naturalWidth * scale), h = Math.round(icImg.naturalHeight * scale);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(icImg, 0, 0, w, h);
+    const q = Math.min(100, Math.max(10, parseInt($('icQuality').value, 10) || 85)) / 100;
+    cv.toBlob(blob => {
+      const ext = icFmt === 'jpeg' ? 'jpg' : icFmt;
+      dlLink('icDlRow', blob, 'converted.' + ext, '変換した画像をダウンロード');
+      $('icNote').textContent = '元の容量 ' + fmtBytes(icFileObj.size) + ' → 変換後 ' + fmtBytes(blob.size) + '（' + w + ' × ' + h + 'ピクセル）';
+      showPreview('icPreview', blob);
+    }, 'image/' + icFmt, q);
+  } else if(icMode === 'crop') {
+    const x = Math.max(0, parseInt($('crX').value, 10) || 0), y = Math.max(0, parseInt($('crY').value, 10) || 0);
+    const w = Math.min(icImg.naturalWidth - x, parseInt($('crW').value, 10) || 0), h = Math.min(icImg.naturalHeight - y, parseInt($('crH').value, 10) || 0);
+    if(w <= 0 || h <= 0){ $('icNote').textContent = '位置と大きさを確認してください'; return; }
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(icImg, x, y, w, h, 0, 0, w, h);
+    cv.toBlob(blob => {
+      dlLink('icDlRow', blob, 'cropped.png', '切り抜いた画像をダウンロード');
+      $('icNote').textContent = w + ' × ' + h + 'ピクセルで切り抜きました';
+      showPreview('icPreview', blob);
+    }, 'image/png');
+  } else if(icMode === 'mosaic') {
+    const W = icImg.naturalWidth, H = icImg.naturalHeight;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'); ctx.drawImage(icImg, 0, 0);
+    let rx = parseInt($('mzX').value, 10), ry = parseInt($('mzY').value, 10), rw = parseInt($('mzW').value, 10), rh = parseInt($('mzH').value, 10);
+    if(isNaN(rx) || isNaN(ry) || isNaN(rw) || isNaN(rh) || rw <= 0 || rh <= 0){ rx = 0; ry = 0; rw = W; rh = H; }
+    rx = Math.max(0, Math.min(rx, W - 1)); ry = Math.max(0, Math.min(ry, H - 1));
+    rw = Math.min(rw, W - rx); rh = Math.min(rh, H - ry);
+    const bs = Math.max(2, parseInt($('mzBlock').value, 10) || 14);
+    const data = ctx.getImageData(rx, ry, rw, rh).data;
+    for(let by = 0; by < rh; by += bs){
+      for(let bx = 0; bx < rw; bx += bs){
+        const cxp = Math.min(rw - 1, bx + Math.floor(bs / 2)), cyp = Math.min(rh - 1, by + Math.floor(bs / 2));
+        const idx = (cyp * rw + cxp) * 4;
+        ctx.fillStyle = 'rgb(' + data[idx] + ',' + data[idx + 1] + ',' + data[idx + 2] + ')';
+        ctx.fillRect(rx + bx, ry + by, Math.min(bs, rw - bx), Math.min(bs, rh - by));
+      }
+    }
+    cv.toBlob(blob => {
+      dlLink('icDlRow', blob, 'mosaic.png', 'モザイクをかけた画像をダウンロード');
+      $('icNote').textContent = 'モザイクをかけました（範囲：左' + rx + '・上' + ry + '・幅' + rw + '・高さ' + rh + '）';
+      showPreview('icPreview', blob);
+    }, 'image/png');
+  } else if(icMode === 'photo') {
+    const W = icImg.naturalWidth, H = icImg.naturalHeight, ratio = 35 / 45;
+    let cw = W, ch = Math.round(W / ratio);
+    if(ch > H){ ch = H; cw = Math.round(H * ratio); }
+    const sx = Math.round((W - cw) / 2), sy = Math.round((H - ch) / 2);
+    const cv = document.createElement('canvas'); cv.width = 413; cv.height = 531;
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 413, 531);
+    ctx.drawImage(icImg, sx, sy, cw, ch, 0, 0, 413, 531);
+    cv.toBlob(blob => {
+      dlLink('icDlRow', blob, 'id-photo.jpg', '証明写真をダウンロード');
+      $('icNote').textContent = '証明写真の大きさ（413 × 531ピクセル）で保存しました';
+      showPreview('icPreview', blob);
+    }, 'image/jpeg', 0.92);
+  } else if(icMode === 'exif') {
+    $('icNote').textContent = '記録情報は「記録情報」の欄に表示しています';
+  } else if(icMode === 'join') {
+    $('icNote').textContent = '連結は「連結する」ボタンから実行してください';
+  }
+});
+
+/* ---------- 画像加工の追加（連結・記録情報） ---------- */
+var jnDirState = 'h';
+segWire('jnDir', 'data-mode', function(v){ jnDirState = v; });
+$('jnRun').addEventListener('click', async () => {
+  const files = Array.prototype.slice.call($('jnFile').files);
+  if(files.length < 2){ $('jnNote').textContent = '画像を2枚以上選んでください'; return; }
+  const imgs = [];
+  for(const f of files){ const {img} = await loadImageFile(f); imgs.push(img); }
+  const cv = document.createElement('canvas');
+  if(jnDirState === 'h'){
+    const h = Math.min.apply(null, imgs.map(i => i.naturalHeight));
+    let w = 0; const ws = imgs.map(i => { const ww = Math.round(i.naturalWidth * h / i.naturalHeight); w += ww; return ww; });
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'); let x = 0;
+    imgs.forEach((img, i) => { ctx.drawImage(img, x, 0, ws[i], h); x += ws[i]; });
+  } else {
+    const w = Math.min.apply(null, imgs.map(i => i.naturalWidth));
+    let h = 0; const hs = imgs.map(i => { const hh = Math.round(i.naturalHeight * w / i.naturalWidth); h += hh; return hh; });
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'); let y = 0;
+    imgs.forEach((img, i) => { ctx.drawImage(img, 0, y, w, hs[i]); y += hs[i]; });
+  }
+  cv.toBlob(blob => {
+    dlLink('jnDlRow', blob, 'joined.png', '連結した画像をダウンロード');
+    $('jnNote').textContent = imgs.length + '枚を連結しました（' + cv.width + ' × ' + cv.height + 'ピクセル）';
+    showPreview('jnPreview', blob);
+  }, 'image/png');
+});
+function parseExifText(buf){
+  const dv = new DataView(buf);
+  if(dv.byteLength < 4 || dv.getUint16(0) !== 0xFFD8) return null;
+  let off = 2;
+  while(off + 4 <= dv.byteLength){
+    const marker = dv.getUint16(off);
+    if(marker === 0xFFDA) break;
+    const len = dv.getUint16(off + 2);
+    if(marker === 0xFFE1 && dv.getUint32(off + 4) === 0x45786966){
+      const tiff = off + 10;
+      const little = dv.getUint16(tiff) === 0x4949;
+      const u16 = o => dv.getUint16(o, little), u32 = o => dv.getUint32(o, little);
+      const ascii = (o, n) => { let t = ''; for(let i = 0; i < n; i++){ const c = dv.getUint8(o + i); if(!c) break; t += String.fromCharCode(c); } return t; };
+      const readIfd = (rel) => {
+        const base = tiff + rel, count = u16(base), tags = {};
+        for(let i = 0; i < count; i++){
+          const e = base + 2 + i * 12, tag = u16(e), type = u16(e + 2), cnt = u32(e + 4);
+          let val = null;
+          if(type === 2){ const size = cnt; const vo = size <= 4 ? e + 8 : tiff + u32(e + 8); val = ascii(vo, size); }
+          else if(type === 4){ val = u32(e + 8); }
+          else if(type === 3){ val = u16(e + 8); }
+          tags[tag] = val;
+        }
+        return tags;
+      };
+      const ifd0 = readIfd(u32(tiff + 4));
+      const out = {};
+      if(ifd0[0x010F]) out['メーカー'] = ifd0[0x010F];
+      if(ifd0[0x0110]) out['機種'] = ifd0[0x0110];
+      if(ifd0[0x0132]) out['撮影日時'] = ifd0[0x0132];
+      if(ifd0[0x013B]) out['ソフト'] = ifd0[0x013B];
+      if(ifd0[0x8769]){ const ex = readIfd(ifd0[0x8769]); if(ex[0x9003]) out['撮影日時（詳細）'] = ex[0x9003]; }
+      out['位置情報'] = ifd0[0x8825] ? '記録されています' : '記録されていません';
+      return out;
+    }
+    off += 2 + len;
+  }
+  return null;
+}
+$('icFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if(!f) return;
+  if(!/jpe?g/i.test(f.type) && !/\.jpe?g$/i.test(f.name)){ $('exOut').innerHTML = '<p class="note">記録情報の読み取りはJPEG形式の写真に対応しています</p>'; return; }
+  try {
+    const info = parseExifText(await f.arrayBuffer());
+    if(!info){ $('exOut').innerHTML = '<p class="note">記録情報は見つかりませんでした</p>'; return; }
+    $('exOut').innerHTML = '<div class="tblwrap"><table class="datatbl"><tbody>' + Object.keys(info).map(k => '<tr><th>' + escHtml(k) + '</th><td>' + escHtml(String(info[k])) + '</td></tr>').join('') + '</tbody></table></div>';
+  } catch(err){ $('exOut').innerHTML = '<p class="note">記録情報を読み取れませんでした</p>'; }
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>テキスト整理｜空白・空行の削除、重複行の削除、行の並べ替え - Kantan Lab</title>
+<meta name="description" content="文章の余分な空白・空行・改行の整理、重なった行の削除、行の並べ替え（昇順・降順・数値順）、行番号付け、文字列の置換（正規表現も使えます）ができます。登録不要・無料で、文章は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="テキスト整理｜空白・空行の削除、重複行の削除、行の並べ替え - Kantan Lab" />
+<meta property="og:description" content="文章の余分な空白・空行・改行の整理、重なった行の削除、行の並べ替え（昇順・降順・数値順）、行番号付け、文字列の置換（正規表現も使えます）ができます。登録不要・無料で、文章は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/textseiri/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="テキスト整理｜空白・空行の削除、重複行の削除、行の並べ替え - Kantan Lab" />
+<meta name="twitter:description" content="文章の余分な空白・空行・改行の整理、重なった行の削除、行の並べ替え（昇順・降順・数値順）、行番号付け、文字列の置換（正規表現も使えます）ができます。登録不要・無料で、文章は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/textseiri/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "余分な空白や空行を取り除くにはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「空白・改行の整理」を選んでください。連続する空白を1つにする、行の先頭と末尾の空白を取り除く、空行を取り除く、の3つを組み合わせて使えます。たとえば行頭に空白があり、途中に空白が2つある行と空行を含む文章は、空白が整えられ、空行が取り除かれます。「改行をすべて取り除く」を選ぶと、行が間隔を空けずにそのままつながります。"}}, {"@type": "Question", "name": "重なった行を削除できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「重複行の削除」を選ぶと、まったく同じ内容の行は最初に現れた1行だけを残し、順番はそのまま保たれます。空白の有無など、内容が少しでも違う行は別の行として残ります。取り除いた行数も表示されます。"}}, {"@type": "Question", "name": "行を順番に並べ替えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「行の並べ替え」で昇順と降順を選べます。数字の一覧は「数値として並べる」に印を付けると、たとえば「10・2・30」は「2・10・30」の順になります。並べ替えのとき、空行は取り除かれます。"}}, {"@type": "Question", "name": "行番号を付けるにはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「行番号付け」を選び、開始番号と区切り文字を決めてください。たとえば開始番号1・区切り文字「. 」では、各行の先頭に「1. 」「2. 」と付きます。最後の番号が2桁以上になる場合は、番号の桁がそろうように0で埋められます。"}}, {"@type": "Question", "name": "文字列の置換や正規表現は使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。「文字列の置換」で探す文字列と置き換える文字列を入れると、すべての場所が置き換わり、置き換えた数が表示されます。英字の大文字・小文字を区別しない設定や、正規表現を使う設定も選べます。正規表現に誤りがある場合は、その旨が表示され、文章はそのまま残ります。"}}, {"@type": "Question", "name": "入力した文章が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。整理はすべてお使いの端末の中で行われ、入力した文章が外部に送信されたり保存されたりすることはありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 文章・テキスト › テキスト整理</nav>
+
+<section class="panel" aria-label="テキスト整理">
+<h1>テキスト整理</h1>
+<p class="sub">文章の整理作業をまとめた道具です。空白・空行・改行の整理、重なった行の削除、行の並べ替え、行番号付け、文字列の置換（正規表現も使えます）ができます。文章は外部に送られず、この端末の中だけで処理されます。</p>
+<div class="seg" id="seiriMode"><button data-mode="clean" class="active">空白・改行の整理</button><button data-mode="dedupe">重複行の削除</button><button data-mode="sort">行の並べ替え</button><button data-mode="linenum">行番号付け</button><button data-mode="replace">文字列の置換</button></div><p class="note" id="seiriExample">例：コピーした文章の余分な空白や空行を整えます。</p><div id="seiriOptClean"><label class="chk"><input type="checkbox" id="cleanSpace" checked> 連続する空白を1つにする</label><label class="chk"><input type="checkbox" id="cleanTrim" checked> 行の先頭と末尾の空白を取り除く</label><label class="chk"><input type="checkbox" id="cleanEmpty" checked> 空行を取り除く</label><label class="chk"><input type="checkbox" id="cleanJoin"> 改行をすべて取り除く</label></div><div id="seiriOptSort" hidden><div class="seg" id="sortMode"><button data-mode="asc" class="active">昇順</button><button data-mode="desc">降順</button></div><label class="chk"><input type="checkbox" id="sortNum"> 数値として並べる</label></div><div id="seiriOptLine" hidden><div class="row"><div class="field"><label>開始番号</label><input type="number" id="lnStart" value="1"></div><div class="field"><label>区切り文字</label><input type="text" id="lnSep" value=". "></div></div></div><div id="seiriOptRep" hidden><div class="row"><div class="field"><label>探す文字列</label><input type="text" id="repFrom" value="猫"></div><div class="field"><label>置き換える文字列</label><input type="text" id="repTo" value="犬"></div></div><label class="chk"><input type="checkbox" id="repCase"> 大文字・小文字を区別しない（英字）</label><label class="chk"><input type="checkbox" id="repRegex"> 正規表現を使う</label></div><div class="field"><label>文章</label><textarea class="ta" id="seiriIn" rows="6">猫が好きです。
+  空白の  ある行です。
+
+猫はかわいいです。</textarea></div><div class="btnrow"><button class="btn" id="seiriRun">実行する</button></div><div class="field"><label>結果</label><textarea class="ta" id="seiriOut" rows="6" readonly></textarea></div><div class="btnrow"><button class="btn ghost" data-copy="seiriOut">結果をコピー</button></div><p class="note" id="seiriOutNote"></p>
+</section>
+
+  <section class="panel" aria-label="整理の早見表">
+    <h2>整理の早見表</h2>
+    <p class="note">5つの整理の例です。改行は「／」で表しています。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>整理の種類</th><th>整理前</th><th>整理後</th></tr>
+      <tr><td>空白・改行の整理</td><td>　猫が　好きです。／（空行）／犬です。</td><td>猫が 好きです。／犬です。</td></tr>
+      <tr><td>重複行の削除</td><td>りんご／みかん／りんご</td><td>りんご／みかん</td></tr>
+      <tr><td>行の並べ替え（数値・昇順）</td><td>10／2／30</td><td>2／10／30</td></tr>
+      <tr><td>行番号付け</td><td>りんご／みかん</td><td>1. りんご／2. みかん</td></tr>
+      <tr><td>文字列の置換</td><td>猫が好きです。猫はかわいいです。</td><td>犬が好きです。犬はかわいいです。</td></tr>
+    </table></div>
+    <p class="note">「改行をすべて取り除く」を選ぶと、行は間隔を空けずにそのままつながります。重複行の削除では、空白の有無など内容が少しでも違う行は別の行として残ります。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>整理の種類を選びます（空白・改行の整理、重複行の削除、行の並べ替え、行番号付け、文字列の置換）。</li>
+      <li>必要な設定を決めて、「文章」に整理したい文章を入れます。</li>
+      <li>「実行する」を押すと結果が表示され、「結果をコピー」でコピーできます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">「りんご／みかん／りんご」と1行ずつ入れて「重複行の削除」を実行すると、「りんご／みかん」になり、1行を取り除いたことが表示されます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>余分な空白や空行を取り除くにはどうすればよいですか？</dt>
+      <dd>「空白・改行の整理」を選んでください。連続する空白を1つにする、行の先頭と末尾の空白を取り除く、空行を取り除く、の3つを組み合わせて使えます。たとえば行頭に空白があり、途中に空白が2つある行と空行を含む文章は、空白が整えられ、空行が取り除かれます。「改行をすべて取り除く」を選ぶと、行が間隔を空けずにそのままつながります。</dd>
+      <dt>重なった行を削除できますか？</dt>
+      <dd>できます。「重複行の削除」を選ぶと、まったく同じ内容の行は最初に現れた1行だけを残し、順番はそのまま保たれます。空白の有無など、内容が少しでも違う行は別の行として残ります。取り除いた行数も表示されます。</dd>
+      <dt>行を順番に並べ替えられますか？</dt>
+      <dd>できます。「行の並べ替え」で昇順と降順を選べます。数字の一覧は「数値として並べる」に印を付けると、たとえば「10・2・30」は「2・10・30」の順になります。並べ替えのとき、空行は取り除かれます。</dd>
+      <dt>行番号を付けるにはどうすればよいですか？</dt>
+      <dd>「行番号付け」を選び、開始番号と区切り文字を決めてください。たとえば開始番号1・区切り文字「. 」では、各行の先頭に「1. 」「2. 」と付きます。最後の番号が2桁以上になる場合は、番号の桁がそろうように0で埋められます。</dd>
+      <dt>文字列の置換や正規表現は使えますか？</dt>
+      <dd>使えます。「文字列の置換」で探す文字列と置き換える文字列を入れると、すべての場所が置き換わり、置き換えた数が表示されます。英字の大文字・小文字を区別しない設定や、正規表現を使う設定も選べます。正規表現に誤りがある場合は、その旨が表示され、文章はそのまま残ります。</dd>
+      <dt>入力した文章が外部に送られることはありますか？</dt>
+      <dd>ありません。整理はすべてお使いの端末の中で行われ、入力した文章が外部に送信されたり保存されたりすることはありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../counter/">文字数カウント（空白を除く数）</a>
+      <a href="../mojihenkan/">文字変換（全角・半角）</a>
+      <a href="../diff/">文章比較（修正前後の違い）</a>
+      <a href="../flashcard/">暗記カード（単語帳）</a>
+      <a href="../../#textseiri">トップページでテキスト整理を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function segWire(id, attr, fn) {
+  var box = $(id);
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('button[' + attr + ']');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(function(x) { x.classList.toggle('active', x === b); });
+    fn(b.getAttribute(attr));
+  });
+}
+function setOut(id, txt, note) { $(id).value = txt; if (note !== undefined) $(id + 'Note').textContent = note; }
+function copyText(text, btn) {
+  function flash(label) {
+    if (!btn) return;
+    if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+    btn.textContent = label;
+    setTimeout(function() { btn.textContent = btn._copyOrig; }, 1500);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); flash('コピーしました ✓'); } catch (e) { flash('コピーできませんでした'); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { flash('コピーしました ✓'); }, fallback);
+  } else fallback();
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(b) {
+  b.addEventListener('click', function() {
+    var el = $(b.getAttribute('data-copy'));
+    copyText(el ? el.value : '', b);
+  });
+});
+/* ---------- テキスト整理（トップページと同じ処理） ---------- */
+/* --- テキスト整理 --- */
+let seiriMode = 'clean', sortMode = 'asc';
+var seiriExamples = {clean:'例：コピーした文章の余分な空白や空行を整えます。', dedupe:'例：同じ商品名が並んだ一覧の重なりを消します。', sort:'例：商品名や数字の一覧を順番に並べます。', linenum:'例：箇条書きの先頭に「1. 」「2. 」と番号を付けます。', replace:'例：文章の中の「猫」をすべて「犬」に変えます。'};
+segWire('seiriMode', 'data-mode', v => {
+  seiriMode = v;
+  $('seiriExample').textContent = seiriExamples[v];
+  $('seiriOptClean').hidden = v !== 'clean';
+  $('seiriOptSort').hidden = v !== 'sort';
+  $('seiriOptLine').hidden = v !== 'linenum';
+  $('seiriOptRep').hidden = v !== 'replace';
+});
+segWire('sortMode', 'data-mode', v => { sortMode = v; });
+$('seiriRun').addEventListener('click', () => {
+  const src = $('seiriIn').value;
+  if(seiriMode === 'clean'){
+    let lines = src.split('\n');
+    if($('cleanTrim').checked) lines = lines.map(l => l.replace(/^[ \t　]+|[ \t　]+$/g, ''));
+    if($('cleanSpace').checked) lines = lines.map(l => l.replace(/[ \t　]{2,}/g, ' '));
+    if($('cleanEmpty').checked) lines = lines.filter(l => l.trim() !== '');
+    let r = lines.join('\n');
+    if($('cleanJoin').checked) r = r.replace(/\n/g, '');
+    setOut('seiriOut', r, '整理前 ' + src.length + '文字 → 整理後 ' + r.length + '文字');
+  } else if(seiriMode === 'dedupe'){
+    const lines = src.split('\n'); const seen = new Set(); const out = [];
+    for(const l of lines){ if(!seen.has(l)){ seen.add(l); out.push(l); } }
+    setOut('seiriOut', out.join('\n'), lines.length + '行 → ' + out.length + '行（' + (lines.length - out.length) + '行を取り除きました）');
+  } else if(seiriMode === 'sort'){
+    const lines = src.split('\n').filter(l => l !== '');
+    const numeric = $('sortNum').checked;
+    lines.sort((a,b) => numeric ? (parseFloat(a) - parseFloat(b)) : a.localeCompare(b, 'ja'));
+    if(sortMode === 'desc') lines.reverse();
+    setOut('seiriOut', lines.join('\n'), lines.length + '行を並べ替えました');
+  } else if(seiriMode === 'linenum'){
+    const start = parseInt($('lnStart').value, 10) || 1;
+    const sep = $('lnSep').value;
+    const lines = src.split('\n');
+    const width = String(start + lines.length - 1).length;
+    setOut('seiriOut', lines.map((l,i) => String(start + i).padStart(width, '0') + sep + l).join('\n'), lines.length + '行に番号を付けました');
+  } else if(seiriMode === 'replace'){
+    const from = $('repFrom').value, to = $('repTo').value;
+    if(from === ''){ setOut('seiriOut', src, '探す文字列が空です'); return; }
+    try {
+      let count = 0, r;
+      if($('repRegex').checked){
+        const re = new RegExp(from, 'g' + ($('repCase').checked ? 'i' : ''));
+        r = src.replace(re, () => { count++; return to; });
+      } else if($('repCase').checked){
+        const re = new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        r = src.replace(re, () => { count++; return to; });
+      } else {
+        const parts = src.split(from); count = parts.length - 1; r = parts.join(to);
+      }
+      setOut('seiriOut', r, count + 'か所を置き換えました');
+    } catch(e){ setOut('seiriOut', src, '正規表現に誤りがあります'); }
+  }
+});
+</script>
+</body>
+</html>

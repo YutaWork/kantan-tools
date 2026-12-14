@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>エンコード・デコード｜URL・HTML・Base64変換と復元、日本語対応 - Kantan Lab</title>
+<meta name="description" content="URLエンコード・デコード、HTMLの文字の置き換え、Base64変換・復元を1ページでまとめて使えます。日本語にも対応し、入力するとその場で結果が出ます。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="エンコード・デコード｜URL・HTML・Base64変換と復元、日本語対応 - Kantan Lab" />
+<meta property="og:description" content="URLエンコード・デコード、HTMLの文字の置き換え、Base64変換・復元を1ページでまとめて使えます。日本語にも対応し、入力するとその場で結果が出ます。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/encode/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="エンコード・デコード｜URL・HTML・Base64変換と復元、日本語対応 - Kantan Lab" />
+<meta name="twitter:description" content="URLエンコード・デコード、HTMLの文字の置き換え、Base64変換・復元を1ページでまとめて使えます。日本語にも対応し、入力するとその場で結果が出ます。登録不要・無料で、入力は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/encode/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "エンコード・デコードはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "上段で種類（URL・HTML・Base64）、下段で向き（変換する・元に戻す）を選んで、「変換したい文字列」に入れてください。入力や切り替えのたびに結果がその場で出ます。結果は「結果をコピー」で写せます。"}}, {"@type": "Question", "name": "URLの変換で、アドレス全体を入れるとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "「:」「/」「?」「=」なども含めて文字列全体が変換されます（例：https:// は https%3A%2F%2F になります）。アドレスの形を保ったまま日本語の部分だけ変えたい場合は、日本語の部分だけを入れて変換し、元のアドレスへ戻してください。"}}, {"@type": "Question", "name": "「+」は空白に戻りますか？", "acceptedAnswer": {"@type": "Answer", "text": "戻りません。URLの「元に戻す」は「%」の形だけを元の文字に戻し、「+」はそのまま「+」として出ます。空白が「+」で表された文字列は、この道具では空白に戻せません。"}}, {"@type": "Question", "name": "HTMLの変換では、どの文字が置き換わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "「&」「<」「>」「\"」「'」の5文字だけです（それぞれ &amp;・&lt;・&gt;・&quot;・&#39; になります）。日本語やほかの記号はそのまま出ます。"}}, {"@type": "Question", "name": "Base64は暗号化ですか？", "acceptedAnswer": {"@type": "Answer", "text": "違います。Base64は、決まりを知っていれば誰でも元に戻せる書き換えです。秘密を守るためには使えません。日本語は文字の並び（UTF-8）として変換するので、元に戻すときも日本語がそのまま出ます。"}}, {"@type": "Question", "name": "「変換できませんでした」と出るのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "元に戻す側の文字列が、その種類の決まりに合っていないときです。URLでは「%」の後ろの形が正しくない場合、Base64では使えない文字が混ざっている場合などに出ます。余分な空白や改行が混ざっていないか確かめてください。"}}, {"@type": "Question", "name": "入力した文字列は保存・送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存も送信もされません。変換はこの端末の中だけで行われ、ページを開き直すと入力は初期の例に戻ります。大切な文字列は別に保管しておいてください。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 文章 › エンコード・デコード</nav>
+
+<section class="panel" aria-label="エンコード・デコード">
+<h1>エンコード・デコード</h1>
+<p class="sub">URL、HTML、Base64の3種類の変換と復元をまとめた道具です。日本語にも対応し、入力するとその場で結果が出ます。入力は外部に送られず、この端末の中だけで処理されます。</p>
+<p class="note">例：「あ」をURLの形にすると「%E3%81%82」になります。</p>
+<div class="seg" id="encKind"><button data-mode="url" class="active">URL</button><button data-mode="html">HTML</button><button data-mode="b64">Base64</button></div><div class="seg" id="encDir"><button data-mode="enc" class="active">変換する</button><button data-mode="dec">元に戻す</button></div><div class="field"><label>変換したい文字列</label><textarea class="ta" id="encIn" rows="4">https://example.com/検索?q=りんご</textarea></div><div class="field"><label>結果</label><textarea class="ta" id="encOut" rows="4" readonly></textarea></div><div class="btnrow"><button class="btn ghost" data-copy="encOut">結果をコピー</button></div><p class="note" id="encOutNote"></p>
+</section>
+
+  <section class="panel" aria-label="変換の早見表">
+    <h2>変換の早見表</h2>
+    <div class="tablescroll"><table class="data">
+      <tr><th>種類</th><th>変換する（例）</th><th>元に戻す（例）</th><th>使う場面</th></tr>
+      <tr><td>URL</td><td>あ → %E3%81%82</td><td>%E3%81%82 → あ</td><td>アドレスや検索の言葉に日本語を入れる</td></tr>
+      <tr><td>HTML</td><td>&lt;p&gt; → &amp;lt;p&amp;gt;</td><td>&amp;lt;p&amp;gt; → &lt;p&gt;</td><td>文章の中に「&lt;」「&gt;」を文字として出す</td></tr>
+      <tr><td>Base64</td><td>Hello → SGVsbG8=</td><td>SGVsbG8= → Hello</td><td>文字でないデータを英数字と記号だけで表す</td></tr>
+    </table></div>
+    <p class="note">どれも暗号化ではありません。決まりを知っていれば誰でも元に戻せるため、秘密を守るためには使えません。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>上段で種類（URL・HTML・Base64）を選びます。</li>
+      <li>下段で向き（変換する・元に戻す）を選びます。</li>
+      <li>「変換したい文字列」に入れると、結果がその場で出ます。</li>
+      <li>「結果をコピー」を押すと、結果を写せます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">種類を「URL」、向きを「変換する」にして「りんご」と入れると「%E3%82%8A%E3%82%93%E3%81%94」になります。向きを「元に戻す」に切り替えてその結果を入れると、「りんご」に戻ります。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>エンコード・デコードはどう使いますか？</dt>
+      <dd>上段で種類（URL・HTML・Base64）、下段で向き（変換する・元に戻す）を選んで、「変換したい文字列」に入れてください。入力や切り替えのたびに結果がその場で出ます。結果は「結果をコピー」で写せます。</dd>
+      <dt>URLの変換で、アドレス全体を入れるとどうなりますか？</dt>
+      <dd>「:」「/」「?」「=」なども含めて文字列全体が変換されます（例：https:// は https%3A%2F%2F になります）。アドレスの形を保ったまま日本語の部分だけ変えたい場合は、日本語の部分だけを入れて変換し、元のアドレスへ戻してください。</dd>
+      <dt>「+」は空白に戻りますか？</dt>
+      <dd>戻りません。URLの「元に戻す」は「%」の形だけを元の文字に戻し、「+」はそのまま「+」として出ます。空白が「+」で表された文字列は、この道具では空白に戻せません。</dd>
+      <dt>HTMLの変換では、どの文字が置き換わりますか？</dt>
+      <dd>「&amp;」「&lt;」「&gt;」「&quot;」「&#x27;」の5文字だけです（それぞれ &amp;amp;・&amp;lt;・&amp;gt;・&amp;quot;・&amp;#39; になります）。日本語やほかの記号はそのまま出ます。</dd>
+      <dt>Base64は暗号化ですか？</dt>
+      <dd>違います。Base64は、決まりを知っていれば誰でも元に戻せる書き換えです。秘密を守るためには使えません。日本語は文字の並び（UTF-8）として変換するので、元に戻すときも日本語がそのまま出ます。</dd>
+      <dt>「変換できませんでした」と出るのはなぜですか？</dt>
+      <dd>元に戻す側の文字列が、その種類の決まりに合っていないときです。URLでは「%」の後ろの形が正しくない場合、Base64では使えない文字が混ざっている場合などに出ます。余分な空白や改行が混ざっていないか確かめてください。</dd>
+      <dt>入力した文字列は保存・送信されますか？</dt>
+      <dd>保存も送信もされません。変換はこの端末の中だけで行われ、ページを開き直すと入力は初期の例に戻ります。大切な文字列は別に保管しておいてください。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../mojihenkan/">文字変換（全角・半角）</a>
+      <a href="../counter/">文字数カウント（空白を除く数）</a>
+      <a href="../base/">進数変換（2進数・16進数）</a>
+      <a href="../csvcheck/">CSV一括検査（列ずれ・文字化け）</a>
+      <a href="../../#encode">トップページでエンコード・デコードを開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function segWire(id, attr, fn) {
+  var box = $(id);
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('button[' + attr + ']');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(function(x) { x.classList.toggle('active', x === b); });
+    fn(b.getAttribute(attr));
+  });
+}
+function setOut(id, txt, note) { $(id).value = txt; if (note !== undefined) $(id + 'Note').textContent = note; }
+function copyText(text, btn) {
+  function flash(label) {
+    if (!btn) return;
+    if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+    btn.textContent = label;
+    setTimeout(function() { btn.textContent = btn._copyOrig; }, 1500);
+  }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); flash('コピーしました ✓'); } catch (e) { flash('コピーできませんでした'); }
+    document.body.removeChild(ta);
+  }
+  if (!text) { flash('コピーする内容がありません'); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { flash('コピーしました ✓'); }, fallback);
+  } else fallback();
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(b) {
+  b.addEventListener('click', function() {
+    var el = $(b.getAttribute('data-copy'));
+    copyText(el ? el.value : '', b);
+  });
+});
+/* --- エンコード・デコード --- */
+let encKind = 'url', encDir = 'enc';
+segWire('encKind', 'data-mode', v => { encKind = v; runEnc(); });
+segWire('encDir', 'data-mode', v => { encDir = v; runEnc(); });
+function runEnc(){
+  const t = $('encIn').value;
+  try {
+    let r;
+    if(encKind === 'url') r = encDir === 'enc' ? encodeURIComponent(t) : decodeURIComponent(t);
+    else if(encKind === 'html') r = encDir === 'enc'
+      ? t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
+      : t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+    else {
+      if(encDir === 'enc'){
+        const bytes = new TextEncoder().encode(t);
+        let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
+        r = btoa(bin);
+      } else {
+        const bin = atob(t.trim());
+        r = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+      }
+    }
+    setOut('encOut', r, '');
+  } catch(e){ setOut('encOut', '', '変換できませんでした'); }
+}
+$('encIn').addEventListener('input', runEnc); runEnc();
+</script>
+</body>
+</html>

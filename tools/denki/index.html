@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>電気料金計算｜月の電気代と家電の電気代の試算 - Kantan Lab</title>
+<meta name="description" content="使用量（kWh）・基本料金・1kWhあたりの単価・再生可能エネルギーの賦課金から月の電気料金の目安を計算できます。エアコンなど家電の消費電力（W）と使用時間から、その家電の電気代も試算できます。登録不要・無料です。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="電気料金計算｜月の電気代と家電の電気代の試算 - Kantan Lab" />
+<meta property="og:description" content="使用量（kWh）・基本料金・1kWhあたりの単価・再生可能エネルギーの賦課金から月の電気料金の目安を計算できます。エアコンなど家電の消費電力（W）と使用時間から、その家電の電気代も試算できます。登録不要・無料です。" />
+<meta property="og:url" content="https://kantanlab.com/tools/denki/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="電気料金計算｜月の電気代と家電の電気代の試算 - Kantan Lab" />
+<meta name="twitter:description" content="使用量（kWh）・基本料金・1kWhあたりの単価・再生可能エネルギーの賦課金から月の電気料金の目安を計算できます。エアコンなど家電の消費電力（W）と使用時間から、その家電の電気代も試算できます。登録不要・無料です。" />
+<link rel="canonical" href="https://kantanlab.com/tools/denki/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "月の電気料金はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "基本料金＋（1kWhあたりの単価＋再生可能エネルギーの賦課金）×使用量（kWh）で計算しています。たとえば使用量300kWh・基本料金950円・単価31円・賦課金4.18円なら、950＋（31＋4.18）×300＝11,504円です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は含まれません。"}}, {"@type": "Question", "name": "家電の電気代はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "消費電力（W）÷1000×1日の使用時間×1か月の使用日数で使用量（kWh）を出し、1kWhあたりの単価を掛けています。たとえば1,000Wの家電を1日3時間・30日使うと使用量は90kWhで、単価31円なら電気代は2,790円です。"}}, {"@type": "Question", "name": "1kWhあたりの単価31円は何の目安ですか？", "acceptedAnswer": {"@type": "Answer", "text": "家電の電気代の目安として使われている単価（家電公取協の目安単価31円/kWh、税込）を初期値にしています。実際の単価は契約する電力会社や料金の段階で変わるため、検針票や契約内容に合わせて単価の欄を変えてください。"}}, {"@type": "Question", "name": "再生可能エネルギーの賦課金とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "再生可能エネルギーの買い取り費用を、電気の使用量に応じて負担する金額で、使用量1kWhごとに加算されます。初期値の4.18円/kWhは2026年度の単価です。年度で変わるため、検針票の金額に合わせて変えてください。"}}, {"@type": "Question", "name": "エアコンの電気代を計算するにはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「家電の電気代」に切り替え、エアコンの消費電力（W）・1日の使用時間・1か月の使用日数を入れてください。たとえば消費電力800Wを1日8時間・30日使うと使用量は192kWhで、単価31円なら電気代は5,952円です。エアコンは運転の強さで消費電力が変わるため、目安としてご覧ください。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した内容が外部に送信されたり保存されたりすることはありません。金額は契約内容によって変わるため、あくまで目安です。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › お金・家計 › 電気料金の試算</nav>
+
+<section class="panel" aria-label="電気料金の試算">
+<h1>電気料金の試算</h1>
+<p class="sub">月の電気料金の目安と、エアコンや冷蔵庫など家電ごとの電気代を計算します。自分の基本料金・1kWhあたりの単価・再エネ賦課金を入れて試算できます。金額は契約内容によって変わるため目安です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は計算に含まれません。</p>
+<p class="note">例：1,000Wの家電を1日3時間・30日使うと、使用量は90kWh、単価31円なら電気代は2,790円です。</p>
+<div class="seg" id="dkMode"><button data-mode="bill" class="active">月の電気料金</button><button data-mode="appliance">家電の電気代</button></div><div id="dkBill"><div class="row"><div class="field"><label>使用量（kWh）</label><input type="number" id="dkKwh" value="300" step="1"></div><div class="field"><label>基本料金（円）</label><input type="number" id="dkBase" value="950"></div></div><div class="row"><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="dkUnit" value="31" step="0.01"></div><div class="field"><label>再生可能エネルギーの賦課金（円/kWh）</label><input type="number" id="dkLevy" value="4.18" step="0.01"></div></div><div class="btnrow"><button class="btn" id="dkRun">計算する</button></div></div><div id="dkAppliance" hidden><div class="row"><div class="field"><label>消費電力（W）</label><input type="number" id="daW" value="1000"></div><div class="field"><label>1日の使用時間</label><input type="number" id="daH" value="3" step="0.1"></div></div><div class="row"><div class="field"><label>1か月の使用日数</label><input type="number" id="daDays" value="30"></div><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="daUnit" value="31" step="0.01"></div></div><div class="btnrow"><button class="btn" id="daRun">計算する</button></div></div><div class="statgrid"><div class="stat"><span class="k">電気代の目安</span><span class="v" id="dkCost">-</span></div><div class="stat"><span class="k">使用量</span><span class="v" id="dkUse">-</span></div></div><p class="note" id="dkNote"></p>
+</section>
+
+  <section class="panel" aria-label="使用量別の電気料金の早見表">
+    <h2>使用量別の電気料金の早見表</h2>
+    <p class="note">基本料金950円・単価31円・賦課金4.18円（合計35.18円/kWh）の場合の目安です。実際の単価は契約で変わります。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>使用量</th><th>電気料金の目安</th></tr>
+      <tr><td>100kWh</td><td>4,468円</td></tr>
+      <tr><td>200kWh</td><td>7,986円</td></tr>
+      <tr><td>300kWh</td><td>11,504円</td></tr>
+      <tr><td>400kWh</td><td>15,022円</td></tr>
+      <tr><td>500kWh</td><td>18,540円</td></tr>
+    </table></div>
+    <p class="note">家電の例：100Wの家電を1日24時間・30日使うと使用量は72kWhで、単価31円なら電気代は2,232円です。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>月の電気料金は、使用量（kWh）・基本料金・1kWhあたりの単価・再生可能エネルギーの賦課金を入れて「計算する」を押します。検針票の数字に合わせると目安が近くなります。</li>
+      <li>家電の電気代は「家電の電気代」に切り替え、消費電力（W）・1日の使用時間・1か月の使用日数・単価を入れて「計算する」を押します。</li>
+      <li>単価の初期値31円と賦課金の初期値4.18円は目安です。契約内容に合わせて変えてください。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">使用量300kWh・基本料金950円・単価31円・賦課金4.18円なら、月の電気料金の目安は11,504円です。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>月の電気料金はどう計算していますか？</dt>
+      <dd>基本料金＋（1kWhあたりの単価＋再生可能エネルギーの賦課金）×使用量（kWh）で計算しています。たとえば使用量300kWh・基本料金950円・単価31円・賦課金4.18円なら、950＋（31＋4.18）×300＝11,504円です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は含まれません。</dd>
+      <dt>家電の電気代はどう計算していますか？</dt>
+      <dd>消費電力（W）÷1000×1日の使用時間×1か月の使用日数で使用量（kWh）を出し、1kWhあたりの単価を掛けています。たとえば1,000Wの家電を1日3時間・30日使うと使用量は90kWhで、単価31円なら電気代は2,790円です。</dd>
+      <dt>1kWhあたりの単価31円は何の目安ですか？</dt>
+      <dd>家電の電気代の目安として使われている単価（家電公取協の目安単価31円/kWh、税込）を初期値にしています。実際の単価は契約する電力会社や料金の段階で変わるため、検針票や契約内容に合わせて単価の欄を変えてください。</dd>
+      <dt>再生可能エネルギーの賦課金とは何ですか？</dt>
+      <dd>再生可能エネルギーの買い取り費用を、電気の使用量に応じて負担する金額で、使用量1kWhごとに加算されます。初期値の4.18円/kWhは2026年度の単価です。年度で変わるため、検針票の金額に合わせて変えてください。</dd>
+      <dt>エアコンの電気代を計算するにはどうすればよいですか？</dt>
+      <dd>「家電の電気代」に切り替え、エアコンの消費電力（W）・1日の使用時間・1か月の使用日数を入れてください。たとえば消費電力800Wを1日8時間・30日使うと使用量は192kWhで、単価31円なら電気代は5,952円です。エアコンは運転の強さで消費電力が変わるため、目安としてご覧ください。</dd>
+      <dt>入力した内容が外部に送られることはありますか？</dt>
+      <dd>ありません。計算はすべてお使いの端末の中で行われ、入力した内容が外部に送信されたり保存されたりすることはありません。金額は契約内容によって変わるため、あくまで目安です。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../fuel/">燃費・ガソリン代（往復の燃料代）</a>
+      <a href="../calc/">電卓・分数計算（約分）</a>
+      <a href="../percent/">割合計算（増減率・もとの数）</a>
+      <a href="../pricetax/">消費税・割引計算（税込・税抜）</a>
+      <a href="../../#denki">トップページで電気料金の試算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+function segWire(id, attr, fn) {
+  var box = $(id);
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('button[' + attr + ']');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(function(x) { x.classList.toggle('active', x === b); });
+    fn(b.getAttribute(attr));
+  });
+}
+/* ---------- 電気料金の試算（トップページと同じ計算） ---------- */
+segWire('dkMode', 'data-mode', v => {
+  $('dkBill').hidden = v !== 'bill';
+  $('dkAppliance').hidden = v !== 'appliance';
+});
+$('dkRun').addEventListener('click', () => {
+  const kwh = parseFloat($('dkKwh').value) || 0;
+  const total = (parseFloat($('dkBase').value) || 0) + ((parseFloat($('dkUnit').value) || 0) + (parseFloat($('dkLevy').value) || 0)) * kwh;
+  $('dkCost').textContent = yen(Math.round(total));
+  $('dkUse').textContent = kwh + ' kWh';
+  $('dkNote').textContent = '基本料金＋（単価＋賦課金）×使用量で計算した目安です。燃料費の調整などは含みません。';
+});
+$('daRun').addEventListener('click', () => {
+  const kwh = (parseFloat($('daW').value) || 0) / 1000 * (parseFloat($('daH').value) || 0) * (parseFloat($('daDays').value) || 0);
+  $('dkCost').textContent = yen(Math.round(kwh * (parseFloat($('daUnit').value) || 0)));
+  $('dkUse').textContent = (Math.round(kwh * 10) / 10) + ' kWh';
+  $('dkNote').textContent = '消費電力÷1000×時間×日数で使用量を出し、単価を掛けた目安です。';
+});
+</script>
+</body>
+</html>

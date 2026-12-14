@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>タイマー｜カウントダウン・ストップウォッチ・ポモドーロ無料ツール - Kantan Lab</title>
+<meta name="description" content="ブラウザでそのまま使える無料タイマーです。3分・5分などのカウントダウン、ラップ付きストップウォッチ、作業25分・休憩5分のポモドーロタイマーが使えます。登録不要です。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="タイマー｜カウントダウン・ストップウォッチ・ポモドーロ無料ツール - Kantan Lab" />
+<meta property="og:description" content="ブラウザでそのまま使える無料タイマーです。3分・5分などのカウントダウン、ラップ付きストップウォッチ、作業25分・休憩5分のポモドーロタイマーが使えます。登録不要です。" />
+<meta property="og:url" content="https://kantanlab.com/tools/timer/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="タイマー｜カウントダウン・ストップウォッチ・ポモドーロ無料ツール - Kantan Lab" />
+<meta name="twitter:description" content="ブラウザでそのまま使える無料タイマーです。3分・5分などのカウントダウン、ラップ付きストップウォッチ、作業25分・休憩5分のポモドーロタイマーが使えます。登録不要です。" />
+<link rel="canonical" href="https://kantanlab.com/tools/timer/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "タイマーはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "「タイマー」の画面で、1分・3分・5分などのボタンを押すか、分と秒を入れて「スタート」を押してください。残り時間が1秒ずつ減り、終わると音でお知らせします。途中で止めたいときは「一時停止」を押し、再開もできます。"}}, {"@type": "Question", "name": "ストップウォッチのラップとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "計測の途中で区切りの時間を記録することです。「ストップウォッチ」の画面で計測中に「ラップ」を押すと、その区間の時間と合計時間が一覧に残ります。周回や作業の区切りごとの時間を比べるのに使えます。"}}, {"@type": "Question", "name": "ポモドーロタイマーとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "作業と休憩を繰り返して集中する方法のためのタイマーです。この道具では作業25分・休憩5分が最初から入っており、4回ごとに15分の長い休憩が入ります。作業・休憩・長い休憩の長さは自由に変えられ、終わった作業の回数も表示します。"}}, {"@type": "Question", "name": "画面を閉じても音は鳴りますか？", "acceptedAnswer": {"@type": "Answer", "text": "画面を開いたまま使う想定です。画面を閉じたり、スマホがスリープしたりすると、音が鳴らない場合があります。タイマーの間はこの画面を開いたままにしてください。"}}, {"@type": "Question", "name": "音は出ますか？音量は変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "タイマーとポモドーロは、終わったときに音でお知らせします。音量はお使いの端末の音量に従います。静かな場所では、始める前に端末の音量を下げてください。音が出ない環境では無音で終了します。"}}, {"@type": "Question", "name": "登録やアプリのインストールは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "必要ありません。ブラウザでこのページを開けばそのまま使えます。入力した時間はお使いの端末の中だけで使われ、外部に送られません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+table.datatbl{border-collapse:collapse;font-size:.85rem;width:100%}
+table.datatbl td,table.datatbl th{border:1px solid var(--line);padding:5px 9px;white-space:nowrap}
+table.datatbl th{background:var(--surface-2)}
+.chip{min-height:42px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:14px;font-weight:700}
+.meter{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:10px}
+.meter>div{height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.timerface{text-align:center;padding:8px 0 4px}
+.ringwrap{position:relative;width:220px;height:220px;margin:0 auto}
+.ringwrap svg{transform:rotate(-90deg);display:block;width:100%;height:100%}
+.ringtime{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ringtime .t{font-size:44px;font-weight:600;line-height:1}
+.ringtime .s{font-size:13px;color:var(--ink-2);font-weight:700}
+.presetrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.laplist{list-style:none;margin:10px 0 0;padding:0}
+.laplist li{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.laplist li span:first-child{color:var(--ink-2);font-weight:700;font-size:13px}
+.pomodisp{text-align:center;padding:10px 0 2px}
+.pomodisp .t{font-size:52px;font-weight:600;line-height:1.1}
+.pomodisp .s{font-size:14px;color:var(--ink-2);font-weight:700}
+@media(max-width:640px){.ringwrap{width:200px;height:200px}.ringtime .t{font-size:38px}}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 生活・健康 › タイマー</nav>
+
+<section class="panel" aria-label="タイマー">
+<h1>タイマー</h1>
+            <p class="sub">1分・3分・5分などの時間をワンタップで設定できるカウントダウンタイマーと、ラップ付きのストップウォッチ、作業25分・休憩5分を繰り返すポモドーロタイマーです。4回ごとに15分の長い休憩が入ります。作業・休憩・長い休憩の長さは自由に変えられ、終わった回数も表示します。終了すると音でお知らせします。</p>
+            <p class="note">例：5分にすると、05:00から1秒ずつ減っていきます。</p>
+            <div class="seg" id="timerMode">
+              <button data-tmode="count" class="active">タイマー</button>
+              <button data-tmode="watch">ストップウォッチ</button>
+              <button data-tmode="pomo">ポモドーロ</button>
+            </div>
+
+            <div id="countBlock">
+              <div class="timerface">
+                <div class="ringwrap">
+                  <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+                    <circle cx="110" cy="110" r="100" fill="none" stroke="var(--surface-2)" stroke-width="10"/>
+                    <circle id="ringProg" cx="110" cy="110" r="100" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0"/>
+                  </svg>
+                  <div class="ringtime">
+                    <div class="t mono" id="timerDisp">05:00</div>
+                    <div class="s" id="timerState">待機中</div>
+                  </div>
+                </div>
+              </div>
+              <div class="presetrow" id="timerPresets">
+                <button class="chip" data-min="1">1分</button>
+                <button class="chip" data-min="3">3分</button>
+                <button class="chip" data-min="5">5分</button>
+                <button class="chip" data-min="10">10分</button>
+                <button class="chip" data-min="15">15分</button>
+                <button class="chip" data-min="30">30分</button>
+                <button class="chip" data-min="60">60分</button>
+              </div>
+              <div class="row2" style="max-width:420px;margin:10px auto 0">
+                <div class="field">
+                  <label for="timerMin">分</label>
+                  <input type="number" id="timerMin" value="5" min="0" max="999" step="1" inputmode="numeric" />
+                </div>
+                <div class="field">
+                  <label for="timerSec">秒</label>
+                  <input type="number" id="timerSec" value="0" min="0" max="59" step="1" inputmode="numeric" />
+                </div>
+              </div>
+              <div class="btnrow" style="justify-content:center">
+                <button class="btn" id="timerStart">スタート</button>
+                <button class="btn plain" id="timerReset">リセット</button>
+              </div>
+              <p class="note" style="text-align:center">終了すると音が鳴ります。音量にご注意ください。画面を開いたままにしてお使いください。</p>
+            </div>
+
+            <div id="watchBlock" hidden>
+              <div class="timerface">
+                <div class="result-big mono" id="watchDisp" style="font-size:48px">00:00.00</div>
+              </div>
+              <div class="btnrow" style="justify-content:center">
+                <button class="btn" id="watchStart">スタート</button>
+                <button class="btn ghost" id="watchLap" disabled>ラップ</button>
+                <button class="btn plain" id="watchReset">リセット</button>
+              </div>
+              <ul class="laplist" id="lapList" aria-label="ラップタイム"></ul>
+            </div>
+          <div id="pomoBlock" hidden>
+<div class="pomodisp">
+              <div class="t mono" id="pomoDisp">25:00</div>
+              <div class="s" id="pomoPhase">作業の時間です</div>
+            </div>
+            <div class="meter" aria-hidden="true"><div id="pomoBar" style="width:100%"></div></div>
+            <div class="row3" style="margin-top:16px">
+              <div class="field">
+                <label for="pomoWork">作業の長さ</label>
+                <div class="withunit"><input type="number" id="pomoWork" value="25" min="1" max="180" step="1" inputmode="numeric" /><span class="unit">分</span></div>
+              </div>
+              <div class="field">
+                <label for="pomoBreak">休憩の長さ</label>
+                <div class="withunit"><input type="number" id="pomoBreak" value="5" min="1" max="60" step="1" inputmode="numeric" /><span class="unit">分</span></div>
+              </div>
+              <div class="field">
+                <label for="pomoLongBreak">長い休憩の長さ</label>
+                <div class="withunit"><input type="number" id="pomoLongBreak" value="15" min="1" max="60" step="1" inputmode="numeric" /><span class="unit">分</span></div>
+              </div>
+            </div>
+            <div class="statgrid">
+              <div class="stat"><div class="slabel">完了した作業の回数</div><div class="svalue mono" id="pomoRound">0 回</div></div>
+              <div class="stat"><div class="slabel">次の長い休憩まで</div><div class="svalue mono" id="pomoNextLong">あと4回</div></div>
+            </div>
+            <div class="btnrow">
+              <button class="btn" id="pomoStart">スタート</button>
+              <button class="btn plain" id="pomoReset">リセット</button>
+            </div>
+            <p class="note">例：作業25分・休憩5分・長い休憩15分の場合、4回で2時間10分（作業100分・短い休憩15分・長い休憩15分）です。</p>
+            <p class="note">画面を開いたまま使う想定です。画面を閉じたり、スマホがスリープしたりすると、音が鳴らない場合があります。</p>
+          </div>
+</section>
+
+  <section class="panel" aria-label="時間の早見表">
+    <h2>時間の早見表</h2>
+    <p class="note">分と秒の換算と、ポモドーロの1周分の目安です。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>時間</th><th>秒</th><th>時間</th><th>秒</th></tr>
+      <tr><td>1分</td><td>60秒</td><td>3分</td><td>180秒</td></tr>
+      <tr><td>5分</td><td>300秒</td><td>10分</td><td>600秒</td></tr>
+      <tr><td>15分</td><td>900秒</td><td>30分</td><td>1,800秒</td></tr>
+      <tr><td>60分</td><td>3,600秒</td><td>25分（作業1回）</td><td>1,500秒</td></tr>
+    </table></div>
+    <p class="note">ポモドーロは作業25分・休憩5分・長い休憩15分の場合、4回で2時間10分（作業100分・短い休憩15分・長い休憩15分）です。料理では、3分はカップ麺、5分はゆで卵の半熟の目安など、決まった分で計る場面で上のボタンが使えます。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>タイマーは、1分・3分・5分・10分・15分・30分・60分のボタンを押すか、分と秒を入れて「スタート」を押します。終わると音でお知らせします。</li>
+      <li>ストップウォッチは「スタート」で計測を始め、途中で「ラップ」を押すと区間の時間が残ります。「ストップ」で止め、「リセット」で最初に戻ります。</li>
+      <li>ポモドーロは作業・休憩・長い休憩の長さを入れて「スタート」を押します。作業と休憩が自動で切り替わり、4回ごとに長い休憩が入ります。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">勉強では作業25分・休憩5分のまま「ポモドーロ」を使うと、4回（2時間10分）で長い休憩に入ります。料理では「3分」のボタンを押してスタートすると、03:00から1秒ずつ減っていきます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>タイマーはどう使いますか？</dt>
+      <dd>「タイマー」の画面で、1分・3分・5分などのボタンを押すか、分と秒を入れて「スタート」を押してください。残り時間が1秒ずつ減り、終わると音でお知らせします。途中で止めたいときは「一時停止」を押し、再開もできます。</dd>
+      <dt>ストップウォッチのラップとは何ですか？</dt>
+      <dd>計測の途中で区切りの時間を記録することです。「ストップウォッチ」の画面で計測中に「ラップ」を押すと、その区間の時間と合計時間が一覧に残ります。周回や作業の区切りごとの時間を比べるのに使えます。</dd>
+      <dt>ポモドーロタイマーとは何ですか？</dt>
+      <dd>作業と休憩を繰り返して集中する方法のためのタイマーです。この道具では作業25分・休憩5分が最初から入っており、4回ごとに15分の長い休憩が入ります。作業・休憩・長い休憩の長さは自由に変えられ、終わった作業の回数も表示します。</dd>
+      <dt>画面を閉じても音は鳴りますか？</dt>
+      <dd>画面を開いたまま使う想定です。画面を閉じたり、スマホがスリープしたりすると、音が鳴らない場合があります。タイマーの間はこの画面を開いたままにしてください。</dd>
+      <dt>音は出ますか？音量は変えられますか？</dt>
+      <dd>タイマーとポモドーロは、終わったときに音でお知らせします。音量はお使いの端末の音量に従います。静かな場所では、始める前に端末の音量を下げてください。音が出ない環境では無音で終了します。</dd>
+      <dt>登録やアプリのインストールは必要ですか？</dt>
+      <dd>必要ありません。ブラウザでこのページを開けばそのまま使えます。入力した時間はお使いの端末の中だけで使われ、外部に送られません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../timecalc/">時間計算（勤務時間）</a>
+      <a href="../worldclock/">世界時計（都市の現在時刻）</a>
+      <a href="../age/">年齢計算（満年齢・干支）</a>
+      <a href="../flashcard/">暗記カード（単語帳）</a>
+      <a href="../../#timer">トップページでタイマーを開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+    function segWire(id, attr, cb) {
+      var box = $(id);
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          cb(b.getAttribute(attr));
+        });
+      });
+    }
+    /* ---------- タイマー ---------- */
+    segWire('timerMode', 'data-tmode', function(m){
+      $('countBlock').hidden = m !== 'count';
+      $('watchBlock').hidden = m !== 'watch';
+      $('pomoBlock').hidden = m !== 'pomo';
+    });
+    var CIRC = 628.3;
+    var timerTotal = 300, timerRemain = 300, timerEndAt = 0, timerRunning = false, timerInt = null;
+    var audioCtx = null;
+    function fmtClock(sec) {
+      sec = Math.max(0, Math.ceil(sec));
+      var m = Math.floor(sec / 60), s = sec % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function drawTimer() {
+      $('timerDisp').textContent = fmtClock(timerRemain);
+      var frac = timerTotal > 0 ? timerRemain / timerTotal : 0;
+      $('ringProg').style.strokeDashoffset = String(CIRC * (1 - frac));
+    }
+    function setTimerFromInputs() {
+      var m = parseInt($('timerMin').value, 10) || 0;
+      var s = parseInt($('timerSec').value, 10) || 0;
+      timerTotal = Math.max(0, m * 60 + s);
+      timerRemain = timerTotal;
+      drawTimer();
+    }
+    function beep() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var t0 = audioCtx.currentTime;
+        [0, 0.35, 0.7].forEach(function(off){
+          var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.0001, t0 + off);
+          gain.gain.exponentialRampToValueAtTime(0.25, t0 + off + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + off + 0.3);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t0 + off); osc.stop(t0 + off + 0.32);
+        });
+      } catch (e) { /* 音が出ない環境では無音で終了 */ }
+    }
+    function stopTimerInt() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
+    $('timerStart').addEventListener('click', function(){
+      if (timerRunning) {
+        timerRunning = false; stopTimerInt();
+        timerRemain = Math.max(0, (timerEndAt - Date.now()) / 1000);
+        this.textContent = '再開';
+        $('timerState').textContent = '一時停止中';
+        drawTimer();
+        return;
+      }
+      if (timerRemain <= 0) setTimerFromInputs();
+      if (timerTotal <= 0) { $('timerState').textContent = '時間を設定してください'; return; }
+      timerRunning = true;
+      timerEndAt = Date.now() + timerRemain * 1000;
+      this.textContent = '一時停止';
+      $('timerState').textContent = '計測中';
+      drawTimer();
+      stopTimerInt();
+      timerInt = setInterval(function(){
+        timerRemain = Math.max(0, (timerEndAt - Date.now()) / 1000);
+        drawTimer();
+        if (timerRemain <= 0) {
+          stopTimerInt(); timerRunning = false;
+          $('timerStart').textContent = 'スタート';
+          $('timerState').textContent = '終了しました';
+          beep();
+        }
+      }, 200);
+    });
+    $('timerReset').addEventListener('click', function(){
+      stopTimerInt(); timerRunning = false;
+      $('timerStart').textContent = 'スタート';
+      $('timerState').textContent = '待機中';
+      setTimerFromInputs();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#timerPresets .chip'), function(chip){
+      chip.addEventListener('click', function(){
+        stopTimerInt(); timerRunning = false;
+        $('timerStart').textContent = 'スタート';
+        $('timerState').textContent = '待機中';
+        $('timerMin').value = chip.getAttribute('data-min');
+        $('timerSec').value = '0';
+        setTimerFromInputs();
+      });
+    });
+    $('timerMin').addEventListener('input', function(){ if (!timerRunning) setTimerFromInputs(); });
+    $('timerSec').addEventListener('input', function(){ if (!timerRunning) setTimerFromInputs(); });
+    setTimerFromInputs();
+
+    /* ---------- ストップウォッチ ---------- */
+    var watchRunning = false, watchStartAt = 0, watchElapsed = 0, watchInt = null, lapCount = 0, lastLap = 0;
+    function fmtWatch(ms) {
+      var cs = Math.floor(ms / 10) % 100;
+      var s = Math.floor(ms / 1000) % 60;
+      var m = Math.floor(ms / 60000);
+      function p(n) { return (n < 10 ? '0' : '') + n; }
+      return p(m) + ':' + p(s) + '.' + p(cs);
+    }
+    function drawWatch() { $('watchDisp').textContent = fmtWatch(watchElapsed + (watchRunning ? Date.now() - watchStartAt : 0)); }
+    $('watchStart').addEventListener('click', function(){
+      if (watchRunning) {
+        watchRunning = false;
+        watchElapsed += Date.now() - watchStartAt;
+        if (watchInt) { clearInterval(watchInt); watchInt = null; }
+        this.textContent = '再開';
+        $('watchLap').disabled = true;
+      } else {
+        watchRunning = true;
+        watchStartAt = Date.now();
+        watchInt = setInterval(drawWatch, 31);
+        this.textContent = 'ストップ';
+        $('watchLap').disabled = false;
+      }
+      drawWatch();
+    });
+    $('watchLap').addEventListener('click', function(){
+      if (!watchRunning) return;
+      var now = watchElapsed + (Date.now() - watchStartAt);
+      lapCount++;
+      var li = document.createElement('li');
+      var left = document.createElement('span'); left.textContent = 'ラップ ' + lapCount;
+      var right = document.createElement('span'); right.className = 'mono';
+      right.textContent = fmtWatch(now - lastLap) + '（合計 ' + fmtWatch(now) + '）';
+      li.appendChild(left); li.appendChild(right);
+      $('lapList').insertBefore(li, $('lapList').firstChild);
+      lastLap = now;
+    });
+    $('watchReset').addEventListener('click', function(){
+      watchRunning = false; watchElapsed = 0; lapCount = 0; lastLap = 0;
+      if (watchInt) { clearInterval(watchInt); watchInt = null; }
+      $('watchStart').textContent = 'スタート';
+      $('watchLap').disabled = true;
+      $('lapList').innerHTML = '';
+      drawWatch();
+    });
+    drawWatch();
+
+    /* ---------- ポモドーロ ---------- */
+    var pomoPhaseState = 'work', pomoRunning = false, pomoEnd = 0, pomoInt = null, pomoDone = 0, pomoRemainSec = 25 * 60;
+    function pomoPhaseSec() {
+      var w = parseInt($('pomoWork').value, 10), b = parseInt($('pomoBreak').value, 10), l = parseInt($('pomoLongBreak').value, 10);
+      if (pomoPhaseState === 'work') return (isNaN(w) || w < 1 ? 25 : w) * 60;
+      if (pomoPhaseState === 'longbreak') return (isNaN(l) || l < 1 ? 15 : l) * 60;
+      return (isNaN(b) || b < 1 ? 5 : b) * 60;
+    }
+    function drawPomo() {
+      var total = pomoPhaseSec();
+      var sec = pomoRunning ? Math.max(0, Math.round((pomoEnd - Date.now()) / 1000)) : pomoRemainSec;
+      $('pomoDisp').textContent = fmtClock(sec);
+      $('pomoPhase').textContent = pomoPhaseState === 'work' ? '作業の時間です' : (pomoPhaseState === 'longbreak' ? '長い休憩の時間です' : '休憩の時間です');
+      $('pomoBar').style.width = (total > 0 ? Math.round(sec / total * 100) : 0) + '%';
+      $('pomoRound').textContent = pomoDone + ' 回';
+      $('pomoNextLong').textContent = 'あと' + (4 - (pomoDone % 4)) + '回';
+    }
+    function pomoTick() {
+      if (Date.now() >= pomoEnd) {
+        beep();
+        if (pomoPhaseState === 'work') { pomoDone++; pomoPhaseState = (pomoDone % 4 === 0) ? 'longbreak' : 'break'; }
+        else { pomoPhaseState = 'work'; }
+        pomoRemainSec = pomoPhaseSec();
+        pomoEnd = Date.now() + pomoRemainSec * 1000;
+      }
+      drawPomo();
+    }
+    function pomoStopInt() { if (pomoInt) { clearInterval(pomoInt); pomoInt = null; } }
+    $('pomoStart').addEventListener('click', function(){
+      if (pomoRunning) {
+        pomoRemainSec = Math.max(0, Math.round((pomoEnd - Date.now()) / 1000));
+        pomoRunning = false; pomoStopInt();
+        this.textContent = 'スタート';
+      } else {
+        pomoEnd = Date.now() + pomoRemainSec * 1000;
+        pomoRunning = true;
+        pomoInt = setInterval(pomoTick, 250);
+        this.textContent = '一時停止';
+      }
+      drawPomo();
+    });
+    $('pomoReset').addEventListener('click', function(){
+      pomoRunning = false; pomoStopInt();
+      pomoPhaseState = 'work'; pomoDone = 0;
+      pomoRemainSec = pomoPhaseSec();
+      $('pomoStart').textContent = 'スタート';
+      drawPomo();
+    });
+    $('pomoWork').addEventListener('input', function(){ if (!pomoRunning && pomoPhaseState === 'work') { pomoRemainSec = pomoPhaseSec(); drawPomo(); } });
+    $('pomoBreak').addEventListener('input', function(){ if (!pomoRunning && pomoPhaseState === 'break') { pomoRemainSec = pomoPhaseSec(); drawPomo(); } });
+    $('pomoLongBreak').addEventListener('input', function(){ if (!pomoRunning && pomoPhaseState === 'longbreak') { pomoRemainSec = pomoPhaseSec(); drawPomo(); } });
+    drawPomo();
+
+</script>
+</body>
+</html>

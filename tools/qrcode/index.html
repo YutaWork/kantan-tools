@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QRコード作成｜URL・文章・Wi-Fiを無料でQRコードに - Kantan Lab</title>
+<meta name="description" content="URLや文章、Wi-Fiの接続情報を無料でQRコードにできます。登録不要で、作ったQRコードに期限はありません。入力した内容は外部に送られず、お使いの端末の中だけで作られます。PNG画像とSVG画像で保存できます。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="QRコード作成｜URL・文章・Wi-Fiを無料でQRコードに - Kantan Lab" />
+<meta property="og:description" content="URLや文章、Wi-Fiの接続情報を無料でQRコードにできます。登録不要で、作ったQRコードに期限はありません。入力した内容は外部に送られず、お使いの端末の中だけで作られます。PNG画像とSVG画像で保存できます。" />
+<meta property="og:url" content="https://kantanlab.com/tools/qrcode/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="QRコード作成｜URL・文章・Wi-Fiを無料でQRコードに - Kantan Lab" />
+<meta name="twitter:description" content="URLや文章、Wi-Fiの接続情報を無料でQRコードにできます。登録不要で、作ったQRコードに期限はありません。入力した内容は外部に送られず、お使いの端末の中だけで作られます。PNG画像とSVG画像で保存できます。" />
+<link rel="canonical" href="https://kantanlab.com/tools/qrcode/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "作ったQRコードに期限はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。URLや文章そのものをQRコードの中に入れる形のため、後から期限が切れたり、読み取り回数で止まったりすることはありません。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。QRコードを作る処理はすべてお使いの端末の中で行われ、URL・文章・Wi-Fiのパスワードが外部に送信されることはありません。"}}, {"@type": "Question", "name": "Wi-FiのQRコードはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "「Wi-Fi」を選び、ネットワーク名（SSID）とパスワードを入れると、読み取るだけでWi-FiにつながるQRコードができます。来客用に印刷して置く使い方に向いています。パスワードを入れたQRコードは、見せてよい相手にだけ渡してください。"}}, {"@type": "Question", "name": "どれくらいの長さまで入れられますか？", "acceptedAnswer": {"@type": "Answer", "text": "半角で213文字までです。日本語は1文字で3つ分として数えるため、約71文字までになります。長いURLは、短いURLに直してから作ると読み取りやすくなります。"}}, {"@type": "Question", "name": "商用利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "作ったQRコードは、チラシや名刺、店舗の案内などに使えます。ただし、読み取れるかどうかは印刷の大きさや紙の状態でも変わるため、配る前にスマホのカメラで読み取って確かめてください。"}}, {"@type": "Question", "name": "PNG画像とSVG画像はどちらを選べばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "画面で見せる・SNSや文書に貼るならPNG画像、大きく印刷する・印刷会社へ渡すならSVG画像が向いています。SVG画像は拡大してもぼやけません。"}}, {"@type": "Question", "name": "印刷するときの大きさはどれくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "名刺やチラシなど手元で読む場合は1辺2〜3cm以上、A4の案内など近くで読む場合は3〜5cm以上、離れて読む場合は読み取る距離の10分の1以上が目安です。内容が長いほど模様が細かくなるため、その分大きくしてください。"}}, {"@type": "Question", "name": "読み取れないときはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "QRコードの周りの白い余白を切り取らないこと、印刷を大きくすること、内容を短くすることを試してください。画面で見せる場合は、明るさを上げると読み取りやすくなります。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 画像・デザイン › QRコード作成</nav>
+
+  <section class="panel" aria-label="QRコード作成">
+<h1>QRコード作成</h1>
+<p class="sub">URLや文章、Wi-Fiの接続情報をQRコードにします。入力した内容は外部に送られず、お使いの端末の中だけで作られます。登録なし・無料で、作ったQRコードに期限はありません。</p>
+<p class="note">例：「https://kantanlab.com/」と入れると、その住所を開くQRコードができます。チラシや名刺に載せる前に、スマホのカメラで読み取って確かめてください。</p>
+<div class="seg" id="qrKind"><button data-mode="text" class="active">URL・文章</button><button data-mode="wifi">Wi-Fi</button></div>
+<div class="field" id="qrTextField"><label for="qrText">URLや文章</label><textarea class="ta" id="qrText" rows="3" placeholder="例：https://example.com/">https://kantanlab.com/</textarea></div>
+<div id="qrWifiFields" hidden>
+<div class="field"><label for="qrSsid">ネットワーク名（SSID）</label><input type="text" id="qrSsid" placeholder="例：MyHomeWiFi" autocomplete="off"></div>
+<div class="field"><label for="qrWifiPass">パスワード</label><input type="text" id="qrWifiPass" placeholder="Wi-Fiのパスワード" autocomplete="off"></div>
+<div class="field"><label for="qrWifiSec">暗号化の種類</label><select id="qrWifiSec"><option value="WPA" selected>WPA／WPA2／WPA3</option><option value="WEP">WEP</option><option value="nopass">パスワードなし</option></select></div>
+</div>
+<div style="text-align:center;margin:16px 0"><canvas id="qrCanvas" width="280" height="280" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff" aria-label="作られたQRコード"></canvas></div>
+<div class="field"><label for="qrSize">保存する画像の大きさ</label><select id="qrSize"><option value="256">小さい（約256ピクセル）</option><option value="512" selected>標準（約512ピクセル）</option><option value="1024">大きい（約1024ピクセル）</option></select></div>
+<div class="btnrow"><button class="btn" id="qrDownload">PNG画像をダウンロード</button><button class="btn ghost" id="qrDownloadSvg">SVG画像をダウンロード</button></div>
+<p class="note">保存形式の選び方：画面で見せる・SNSや文書に貼るならPNG画像、大きく印刷する・印刷会社へ渡すなら、拡大してもぼやけないSVG画像が向いています。PNG画像の大きさは上の欄で選べます（名刺やチラシなど手元で読む印刷は「大きい」が目安です）。</p>
+<p class="note" id="qrNote"></p>
+<p class="note">入れられる長さは半角で213文字までです（日本語は1文字で3つ分として数えるため、約71文字まで）。長すぎる場合は、短いURLに直してから作ってください。QRコードは株式会社デンソーウェーブの登録商標です。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>URLや文章を入れるか、「Wi-Fi」を選んでネットワーク名とパスワードを入れます。</li>
+      <li>QRコードがその場で表示されます。スマホのカメラで読み取って、思ったとおりの内容になるか確かめます。</li>
+      <li>保存する画像の大きさを選び、「PNG画像をダウンロード」または「SVG画像をダウンロード」で保存します。大きく印刷するときはSVG画像が向いています。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">お店のホームページ「https://example.com/」を入れると、その住所を開くQRコードができます。メールアドレスを入れたいときは「mailto:info@example.com」の形にすると、読み取ったときにメール作成画面が開きます。電話番号は「tel:09012345678」の形です。</p>
+    <p class="note">内容が長いほどQRコードの模様は細かくなり、読み取りにくくなります。URLは短くし、文章は要点だけにするのがおすすめです。</p>
+  </section>
+
+  <section class="panel" aria-label="保存と印刷の目安">
+    <h2>保存と印刷の目安</h2>
+    <p class="note">PNG画像は画面で見せる・文書に貼る使い方に、SVG画像は大きく印刷する・印刷会社へ渡す使い方に向いています。SVG画像は拡大してもぼやけません。PNG画像は「保存する画像の大きさ」で256・512・1024ピクセルから選べます。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>使い方</th><th>印刷する大きさの目安</th><th>保存形式の目安</th></tr>
+      <tr><td>名刺・チラシ（手元で読む）</td><td>1辺2〜3cm以上</td><td>PNG画像「大きい」またはSVG画像</td></tr>
+      <tr><td>A4の案内・店頭の掲示（近くで読む）</td><td>1辺3〜5cm以上</td><td>SVG画像</td></tr>
+      <tr><td>ポスターなど離れて読む</td><td>読み取る距離の10分の1以上（例：1m離れるなら10cm以上）</td><td>SVG画像</td></tr>
+    </table></div>
+    <p class="note">上の大きさは目安です。内容が長いほど模様が細かくなるため、その分大きく印刷してください。周りの白い余白は読み取りに必要なので、切り取らないでください。配る・掲示する前に、実際に使う距離からスマホのカメラで読み取って確かめてください。</p>
+    <p class="note">この道具のQRコードには、一部が汚れたり欠けたりしても読み取れる仕組み（誤り訂正、約15%までの欠けを補う目安の強さ）が入っています。ただし、模様の上にロゴや文字を重ねる使い方には対応していません。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>作ったQRコードに期限はありますか？</dt>
+      <dd>ありません。URLや文章そのものをQRコードの中に入れる形のため、後から期限が切れたり、読み取り回数で止まったりすることはありません。</dd>
+      <dt>入力した内容が外部に送られることはありますか？</dt>
+      <dd>ありません。QRコードを作る処理はすべてお使いの端末の中で行われ、URL・文章・Wi-Fiのパスワードが外部に送信されることはありません。</dd>
+      <dt>Wi-FiのQRコードはどう使いますか？</dt>
+      <dd>「Wi-Fi」を選び、ネットワーク名（SSID）とパスワードを入れると、読み取るだけでWi-FiにつながるQRコードができます。来客用に印刷して置く使い方に向いています。パスワードを入れたQRコードは、見せてよい相手にだけ渡してください。</dd>
+      <dt>どれくらいの長さまで入れられますか？</dt>
+      <dd>半角で213文字までです。日本語は1文字で3つ分として数えるため、約71文字までになります。長いURLは、短いURLに直してから作ると読み取りやすくなります。</dd>
+      <dt>商用利用できますか？</dt>
+      <dd>作ったQRコードは、チラシや名刺、店舗の案内などに使えます。ただし、読み取れるかどうかは印刷の大きさや紙の状態でも変わるため、配る前にスマホのカメラで読み取って確かめてください。</dd>
+      <dt>PNG画像とSVG画像はどちらを選べばよいですか？</dt>
+      <dd>画面で見せる・SNSや文書に貼るならPNG画像、大きく印刷する・印刷会社へ渡すならSVG画像が向いています。SVG画像は拡大してもぼやけません。</dd>
+      <dt>印刷するときの大きさはどれくらいですか？</dt>
+      <dd>名刺やチラシなど手元で読む場合は1辺2〜3cm以上、A4の案内など近くで読む場合は3〜5cm以上、離れて読む場合は読み取る距離の10分の1以上が目安です。内容が長いほど模様が細かくなるため、その分大きくしてください。</dd>
+      <dt>読み取れないときはどうすればよいですか？</dt>
+      <dd>QRコードの周りの白い余白を切り取らないこと、印刷を大きくすること、内容を短くすることを試してください。画面で見せる場合は、明るさを上げると読み取りやすくなります。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../counter/">文字数カウント（空白を除く数）</a>
+      <a href="../image/">画像加工（圧縮・リサイズ）</a>
+      <a href="../colortools/">色ツール（色番号・配色）</a>
+      <a href="../password/">パスワード生成（ランダム作成）</a>
+      <a href="../encode/">エンコード・デコード（URL・Base64）</a>
+      <a href="../../#qrcode">トップページでQRコード作成を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+/* QRコード生成（バイトモード・誤り訂正レベルM・バージョン1〜10）
+   入力はブラウザの中だけで処理し、外部へ送らない。 */
+(function () {
+  'use strict';
+  // バージョンごとの表: [総コードワード数, ブロックごとの誤り訂正コードワード数,
+  //   [[ブロック数, ブロックごとのデータコードワード数], ...], 配置パターンの中心, 余りビット数]
+  var TABLE = [
+    null,
+    [26, 10, [[1, 16]], [], 0],
+    [44, 16, [[1, 28]], [6, 18], 7],
+    [70, 26, [[1, 44]], [6, 22], 7],
+    [100, 18, [[2, 32]], [6, 26], 7],
+    [134, 24, [[2, 43]], [6, 30], 7],
+    [172, 16, [[4, 27]], [6, 34], 7],
+    [196, 18, [[4, 31]], [6, 22, 38], 0],
+    [242, 22, [[2, 38], [2, 39]], [6, 24, 42], 0],
+    [292, 22, [[3, 36], [2, 37]], [6, 26, 46], 0],
+    [346, 26, [[4, 43], [1, 44]], [6, 28, 50], 0]
+  ];
+  // GF(256) の指数・対数表（原始多項式 x^8+x^4+x^3+x^2+1）
+  var EXP = new Array(512), LOG = new Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+  function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+  // 誤り訂正コードワード（リード・ソロモン）
+  function rsEcc(data, eccLen) {
+    var divisor = new Array(eccLen - 1).fill(0).concat([1]);
+    var root = 1;
+    for (var i = 0; i < eccLen; i++) {
+      for (var j = 0; j < divisor.length; j++) {
+        divisor[j] = gfMul(divisor[j], root);
+        if (j + 1 < divisor.length) divisor[j] ^= divisor[j + 1];
+      }
+      root = gfMul(root, 0x02);
+    }
+    var res = new Array(eccLen).fill(0);
+    data.forEach(function (b) {
+      var factor = b ^ res.shift();
+      res.push(0);
+      divisor.forEach(function (coef, idx) { res[idx] ^= gfMul(coef, factor); });
+    });
+    return res;
+  }
+  function dataCapacity(version) {
+    var groups = TABLE[version][2], total = 0;
+    groups.forEach(function (g) { total += g[0] * g[1]; });
+    return total;
+  }
+  function byteCapacity(version) {
+    var headerBits = 4 + (version <= 9 ? 8 : 16);
+    return Math.floor((dataCapacity(version) * 8 - headerBits) / 8);
+  }
+  // データコードワード列（埋め草まで含む）を作る
+  function makeDataCodewords(bytes, version) {
+    var capBits = dataCapacity(version) * 8, bits = [];
+    function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    push(0x4, 4);                       // バイトモード
+    push(bytes.length, version <= 9 ? 8 : 16);
+    bytes.forEach(function (b) { push(b, 8); });
+    var term = Math.min(4, capBits - bits.length);
+    for (var i = 0; i < term; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var pads = [0xec, 0x11], p = 0;
+    while (bits.length < capBits) { push(pads[p % 2], 8); p++; }
+    var out = [];
+    for (var j = 0; j < bits.length; j += 8) {
+      var v = 0;
+      for (var k = 0; k < 8; k++) v = (v << 1) | bits[j + k];
+      out.push(v);
+    }
+    return out;
+  }
+  // ブロック分け・誤り訂正・並べ替えをして最終ビット列にする
+  function makeFinalBits(bytes, version) {
+    var t = TABLE[version], eccLen = t[1], groups = t[2];
+    var data = makeDataCodewords(bytes, version);
+    var blocks = [], pos = 0;
+    groups.forEach(function (g) {
+      for (var i = 0; i < g[0]; i++) {
+        var block = data.slice(pos, pos + g[1]); pos += g[1];
+        blocks.push({ data: block, ecc: rsEcc(block, eccLen) });
+      }
+    });
+    var out = [], maxData = Math.max.apply(null, blocks.map(function (b) { return b.data.length; }));
+    var i, b;
+    for (i = 0; i < maxData; i++) blocks.forEach(function (bl) { if (i < bl.data.length) out.push(bl.data[i]); });
+    for (i = 0; i < eccLen; i++) blocks.forEach(function (bl) { out.push(bl.ecc[i]); });
+    var bits = [];
+    out.forEach(function (v) { for (var k = 7; k >= 0; k--) bits.push((v >>> k) & 1); });
+    for (b = 0; b < t[4]; b++) bits.push(0);
+    return bits;
+  }
+  function makeMatrix(version) {
+    var size = version * 4 + 17;
+    var mod = [], fn = [];
+    for (var y = 0; y < size; y++) { mod.push(new Array(size).fill(0)); fn.push(new Array(size).fill(false)); }
+    function set(x, y, v) { if (x >= 0 && x < size && y >= 0 && y < size) { mod[y][x] = v; fn[y][x] = true; } }
+    // タイミングパターン
+    for (var i = 0; i < size; i++) { set(i, 6, i % 2 === 0 ? 1 : 0); set(6, i, i % 2 === 0 ? 1 : 0); }
+    // 位置検出パターンと分離パターン
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy));
+        set(cx + dx, cy + dy, (d !== 2 && d !== 4) ? 1 : 0);
+      }
+    }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    // 配置パターン
+    var centers = TABLE[version][3];
+    centers.forEach(function (cy) {
+      centers.forEach(function (cx) {
+        var nearFinder = (cx <= 8 && cy <= 8) || (cx >= size - 9 && cy <= 8) || (cx <= 8 && cy >= size - 9);
+        if (nearFinder) return;
+        for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
+          set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1 ? 1 : 0);
+        }
+      });
+    });
+    // 形式情報・型番情報の場所を確保（値はマスク決定後に入れる）
+    for (var k = 0; k < 9; k++) { if (!fn[8][k]) set(k, 8, 0); if (!fn[k][8]) set(8, k, 0); }
+    for (var m = 0; m < 8; m++) { set(size - 1 - m, 8, 0); set(8, size - 1 - m, 0); }
+    set(8, size - 8, 1); // 常に黒のモジュール
+    if (version >= 7) {
+      for (var a = 0; a < 6; a++) for (var b2 = 0; b2 < 3; b2++) {
+        set(size - 11 + b2, a, 0); set(a, size - 11 + b2, 0);
+      }
+    }
+    return { mod: mod, fn: fn, size: size };
+  }
+  function placeData(matrix, bits) {
+    var size = matrix.size, mod = matrix.mod, fn = matrix.fn, idx = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var j = 0; j < 2; j++) {
+          var x = right - j;
+          var upward = ((right + 1) & 2) === 0;
+          var y = upward ? size - 1 - vert : vert;
+          if (!fn[y][x]) { mod[y][x] = idx < bits.length ? bits[idx++] : 0; }
+        }
+      }
+    }
+  }
+  function maskBit(mask, x, y) {
+    switch (mask) {
+      case 0: return (x + y) % 2 === 0;
+      case 1: return y % 2 === 0;
+      case 2: return x % 3 === 0;
+      case 3: return (x + y) % 3 === 0;
+      case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+      case 5: return ((x * y) % 2 + (x * y) % 3) === 0;
+      case 6: return (((x * y) % 2 + (x * y) % 3) % 2) === 0;
+      case 7: return (((x + y) % 2 + (x * y) % 3) % 2) === 0;
+    }
+    return false;
+  }
+  function applyMask(matrix, mask) {
+    var size = matrix.size;
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      if (!matrix.fn[y][x] && maskBit(mask, x, y)) matrix.mod[y][x] ^= 1;
+    }
+  }
+  function formatBits(mask) {
+    var data = (0 << 3) | mask; // 誤り訂正レベルM = 00
+    var rem = data;
+    for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+  function drawFormat(matrix, mask) {
+    var size = matrix.size, bits = formatBits(mask);
+    function bit(i) { return (bits >>> i) & 1; }
+    var i;
+    for (i = 0; i <= 5; i++) matrix.mod[i][8] = bit(i);
+    matrix.mod[7][8] = bit(6);
+    matrix.mod[8][8] = bit(7);
+    matrix.mod[8][7] = bit(8);
+    for (i = 9; i < 15; i++) matrix.mod[8][14 - i] = bit(i);
+    for (i = 0; i < 8; i++) matrix.mod[8][size - 1 - i] = bit(i);
+    for (i = 8; i < 15; i++) matrix.mod[size - 15 + i][8] = bit(i);
+    matrix.mod[size - 8][8] = 1;
+  }
+  function drawVersion(matrix, version) {
+    if (version < 7) return;
+    var size = matrix.size, rem = version;
+    for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+    var bits = (version << 12) | rem;
+    for (var j = 0; j < 18; j++) {
+      var v = (bits >>> j) & 1;
+      matrix.mod[Math.floor(j / 3)][size - 11 + (j % 3)] = v;
+      matrix.mod[size - 11 + (j % 3)][Math.floor(j / 3)] = v;
+    }
+  }
+  // マスク評価（4つの規則）
+  function penalty(mod, size) {
+    var score = 0, x, y, run, color, i;
+    function linePenalty(get) {
+      var s = 0, r = 1, c = get(0);
+      for (var k = 1; k < size; k++) {
+        if (get(k) === c) r++;
+        else { if (r >= 5) s += 3 + (r - 5); c = get(k); r = 1; }
+      }
+      if (r >= 5) s += 3 + (r - 5);
+      return s;
+    }
+    for (y = 0; y < size; y++) score += linePenalty(function (k) { return mod[y][k]; });
+    for (x = 0; x < size; x++) score += linePenalty(function (k) { return mod[k][x]; });
+    for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) {
+      if (mod[y][x] === mod[y][x + 1] && mod[y][x] === mod[y + 1][x] && mod[y][x] === mod[y + 1][x + 1]) score += 3;
+    }
+    var pat1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], pat2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    function patPenalty(get) {
+      var s = 0;
+      for (var k = 0; k + 11 <= size; k++) {
+        var ok1 = true, ok2 = true;
+        for (var j = 0; j < 11; j++) {
+          if (get(k + j) !== pat1[j]) ok1 = false;
+          if (get(k + j) !== pat2[j]) ok2 = false;
+        }
+        if (ok1 || ok2) s += 40;
+      }
+      return s;
+    }
+    for (y = 0; y < size; y++) score += patPenalty(function (k) { return mod[y][k]; });
+    for (x = 0; x < size; x++) score += patPenalty(function (k) { return mod[k][x]; });
+    var dark = 0;
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) dark += mod[y][x];
+    var percent = dark * 100 / (size * size);
+    score += Math.floor(Math.abs(percent - 50) / 5) * 10;
+    return score;
+  }
+  // 文字列からQRコードのマス目（0/1の二次元配列）を作る。長すぎる場合は null。
+  function encode(text) {
+    var bytes = Array.from(new TextEncoder().encode(text));
+    var version = 0;
+    for (var v = 1; v <= 10; v++) { if (bytes.length <= byteCapacity(v)) { version = v; break; } }
+    if (version === 0) return null;
+    var bits = makeFinalBits(bytes, version);
+    var best = null, bestScore = Infinity;
+    for (var mask = 0; mask < 8; mask++) {
+      var matrix = makeMatrix(version);
+      placeData(matrix, bits);
+      applyMask(matrix, mask);
+      drawFormat(matrix, mask);
+      drawVersion(matrix, version);
+      var score = penalty(matrix.mod, matrix.size);
+      if (score < bestScore) { bestScore = score; best = matrix; }
+    }
+    return { modules: best.mod, size: best.size, version: version, byteLength: bytes.length };
+  }
+  var api = { encode: encode, maxBytes: byteCapacity(10) };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.KantanQR = api;
+})();
+
+    /* QRコード作成（87番で追加）。入力はブラウザの中だけで処理する */
+    (function(){
+      var kind = 'text';
+      var seg = $('qrKind');
+      if (!seg) return;
+      function escWifi(s){ return s.replace(/([\\;,:"])/g, '\\$1'); }
+      function payload(){
+        if (kind === 'wifi') {
+          var ssid = $('qrSsid').value.trim();
+          var pass = $('qrWifiPass').value;
+          var sec = $('qrWifiSec').value;
+          if (!ssid) return '';
+          if (sec === 'nopass') return 'WIFI:T:nopass;S:' + escWifi(ssid) + ';;';
+          return 'WIFI:T:' + sec + ';S:' + escWifi(ssid) + ';P:' + escWifi(pass) + ';;';
+        }
+        return $('qrText').value.trim();
+      }
+      function draw(canvas, result, target){
+        var total = result.size + 8; // 周りの余白4マス分を含む
+        var scale = Math.max(1, Math.floor(target / total));
+        canvas.width = total * scale;
+        canvas.height = total * scale;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return canvas.width;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000000';
+        for (var y = 0; y < result.size; y++) {
+          for (var x = 0; x < result.size; x++) {
+            if (result.modules[y][x]) ctx.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale);
+          }
+        }
+        return canvas.width;
+      }
+      var current = null;
+      function update(){
+        var text = payload();
+        var note = $('qrNote');
+        var canvas = $('qrCanvas');
+        var btn = $('qrDownload');
+        var svgBtn = $('qrDownloadSvg');
+        if (!text) {
+          current = null;
+          var ctx = canvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+          note.textContent = kind === 'wifi' ? 'ネットワーク名（SSID）を入れると、QRコードが表示されます。' : 'URLや文章を入れると、QRコードが表示されます。';
+          btn.disabled = true; if (svgBtn) svgBtn.disabled = true;
+          return;
+        }
+        var result = window.KantanQR.encode(text);
+        if (!result) {
+          current = null;
+          note.textContent = '内容が長すぎてQRコードにできません。半角で' + window.KantanQR.maxBytes + '文字まで（日本語は1文字で3つ分として数えます）に短くしてください。';
+          btn.disabled = true; if (svgBtn) svgBtn.disabled = true;
+          return;
+        }
+        current = result;
+        draw(canvas, result, 280);
+        note.textContent = '読み取ると「' + (text.length > 40 ? text.slice(0, 40) + '…' : text) + '」になります。入力した内容は外部に送られません。';
+        btn.disabled = false; if (svgBtn) svgBtn.disabled = false;
+      }
+      seg.addEventListener('click', function(e){
+        var b = e.target.closest('button[data-mode]');
+        if (!b) return;
+        kind = b.getAttribute('data-mode');
+        Array.prototype.forEach.call(seg.querySelectorAll('button'), function(x){ x.classList.toggle('active', x === b); });
+        $('qrTextField').hidden = kind !== 'text';
+        $('qrWifiFields').hidden = kind !== 'wifi';
+        update();
+      });
+      ['qrText', 'qrSsid', 'qrWifiPass', 'qrWifiSec'].forEach(function(id){
+        $(id).addEventListener('input', update);
+        $(id).addEventListener('change', update);
+      });
+      $('qrDownload').addEventListener('click', function(){
+        if (!current) return;
+        var target = parseInt($('qrSize').value, 10) || 512;
+        var canvas = document.createElement('canvas');
+        draw(canvas, current, target);
+        var a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'qrcode.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        if (typeof sendEvent === 'function' && typeof currentToolKey !== 'undefined' && currentToolKey === 'qrcode') {
+          if (!toolCompleted) {
+            toolCompleted = true;
+            sendEvent('tool_complete', { tool_key: 'qrcode', tool_name: 'QRコード作成', complete_type: 'download' });
+          }
+        } else if (typeof gtag === 'function') {
+          try { gtag('event', 'tool_complete', { tool_key: 'qrcode', tool_name: 'QRコード作成', complete_type: 'download' }); } catch(e) {}
+        }
+      });
+      $('qrDownloadSvg').addEventListener('click', function(){
+        if (!current) return;
+        var total = current.size + 8; // 周りの余白4マス分を含む
+        var path = '';
+        for (var y = 0; y < current.size; y++) {
+          var x = 0;
+          while (x < current.size) {
+            if (!current.modules[y][x]) { x++; continue; }
+            var start = x;
+            while (x < current.size && current.modules[y][x]) x++;
+            path += 'M' + (start + 4) + ' ' + (y + 4) + 'h' + (x - start) + 'v1H' + (start + 4) + 'z';
+          }
+        }
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="512" height="512"><rect width="100%" height="100%" fill="#ffffff"/><path d="' + path + '" fill="#000000"/></svg>';
+        var blob = new Blob([svg], { type: 'image/svg+xml' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'qrcode.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+        if (typeof sendEvent === 'function' && typeof currentToolKey !== 'undefined' && currentToolKey === 'qrcode') {
+          if (!toolCompleted) {
+            toolCompleted = true;
+            sendEvent('tool_complete', { tool_key: 'qrcode', tool_name: 'QRコード作成', complete_type: 'download' });
+          }
+        } else if (typeof gtag === 'function') {
+          try { gtag('event', 'tool_complete', { tool_key: 'qrcode', tool_name: 'QRコード作成', complete_type: 'download' }); } catch(e) {}
+        }
+      });
+      update();
+    })();
+
+    /* 計測の整備（go_top・related_open）。トップへの戻りと、関連の欄からの行き来を記録する */
+    (function(){
+      var FROM = 'qrcode';
+      function send(name, params) { if (typeof gtag === 'function') { try { gtag('event', name, params); } catch(e) {} } }
+      Array.prototype.forEach.call(document.querySelectorAll('nav.crumb a, .rel a'), function(a){
+        a.addEventListener('click', function(){
+          var href = a.getAttribute('href') || '';
+          if (href.indexOf('../../#') === 0) { send('go_top', { from_page: FROM, to_tool: href.slice(7) }); }
+          else if (href === '../../') { send('go_top', { from_page: FROM }); }
+          else if (href.indexOf('../') === 0) { send('related_open', { from_tool: FROM, to_tool: href.replace(/^\.\.\//, '').replace(/\/$/, '') }); }
+        });
+      });
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>年齢計算｜満年齢・数え年・干支・次の誕生日までを計算 - Kantan Lab</title>
+<meta name="description" content="生年月日から満年齢・数え年・生まれてからの日数・次の誕生日までの日数・干支と2027年度の学年を無料で計算できます。2027年の年齢早見表つき。登録不要で、入力は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="年齢計算｜満年齢・数え年・干支・次の誕生日までを計算 - Kantan Lab" />
+<meta property="og:description" content="生年月日から満年齢・数え年・生まれてからの日数・次の誕生日までの日数・干支と2027年度の学年を無料で計算できます。2027年の年齢早見表つき。登録不要で、入力は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/age/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="年齢計算｜満年齢・数え年・干支・次の誕生日までを計算 - Kantan Lab" />
+<meta name="twitter:description" content="生年月日から満年齢・数え年・生まれてからの日数・次の誕生日までの日数・干支と2027年度の学年を無料で計算できます。2027年の年齢早見表つき。登録不要で、入力は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/age/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2000年4月1日生まれの人は、2026年4月1日で何歳ですか？", "acceptedAnswer": {"@type": "Answer", "text": "満26歳です。数え年は27歳、生まれてからの日数は9,496日で、その日が誕生日です。生年月日に2000年4月1日、基準日に2026年4月1日を入れると出ます。"}}, {"@type": "Question", "name": "満年齢と数え年はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "満年齢は誕生日を迎えた回数で数えます。数え年は生まれた年を1歳とし、元日を迎えるごとに1歳加えます（基準日の西暦 − 生まれた年の西暦 ＋ 1）。厄年と長寿の祝いは数え年で見ます。"}}, {"@type": "Question", "name": "次の誕生日まであと何日か分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かります。基準日（最初は今日）から次の誕生日までの日数を表示します。基準日が誕生日そのものの場合は「今日が誕生日です」と表示します。"}}, {"@type": "Question", "name": "干支も分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かります。生まれた年の干支を表示します。たとえば2000年生まれは辰年、2026年生まれは午年です。"}}, {"@type": "Question", "name": "厄年かどうかも分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "性別を選ぶと、数え年で厄年（前厄・本厄・後厄）に当たるかどうかを表示します。本厄は男性が数え年25歳・42歳・61歳、女性が19歳・33歳・37歳です。還暦などの長寿の祝いの年もあわせて表示します。"}}, {"@type": "Question", "name": "2027年に何歳になるか早見表で分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かります。このページの「2027年の年齢早見表」に、2027年生まれから1950年生まれまで、2027年に迎える満年齢・数え年・干支・厄年と長寿の祝いをまとめています。たとえば2000年生まれは2027年に満27歳・数え年28歳で、辰年です。"}}, {"@type": "Question", "name": "2027年度の学年はどう決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "4月2日から翌年4月1日までに生まれた人で区切ります。たとえば2020年4月2日〜2021年4月1日生まれは2027年度に小学1年、2014年4月2日〜2015年4月1日生まれは中学1年です。生年月日を入れると結果にも出ます。留年・浪人などは含まない学齢上の目安です。"}}, {"@type": "Question", "name": "生年月日が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した生年月日が外部に送信されたり保存されたりすることはありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 計算・変換 › 年齢計算</nav>
+
+<section class="panel" aria-label="年齢計算">
+<h1>年齢計算</h1>
+<p class="sub">生年月日から、満年齢・数え年・生まれてからの日数・次の誕生日までの日数・干支と2027年度の学年を計算します。性別を選ぶと、厄年の判定も出ます。2027年の年齢早見表も下にあります。</p>
+<p class="note">例：2000年4月1日生まれの人は、2026年4月1日で満26歳になります。数え年は27歳、生まれてからの日数は9,496日です。</p>
+<div class="row2">
+<div class="field">
+<label for="ageBirth">生年月日</label>
+<input type="date" id="ageBirth" value="1990-04-01" />
+</div>
+<div class="field">
+<label for="ageRef">基準日</label>
+<input type="date" id="ageRef" />
+</div>
+</div>
+<div class="row">
+<div class="field">
+<label for="ageGender">性別（厄年の判定に使います）</label>
+<select id="ageGender">
+<option value="" selected>選ばない</option>
+<option value="male">男性</option>
+<option value="female">女性</option>
+</select>
+</div>
+</div>
+<div class="statgrid">
+<div class="stat"><div class="slabel">満年齢</div><div class="svalue mono" id="ageYears">—</div></div>
+<div class="stat"><div class="slabel">数え年</div><div class="svalue mono" id="ageKazo">—</div></div>
+<div class="stat"><div class="slabel">生まれてからの日数</div><div class="svalue mono" id="ageDays">—</div></div>
+<div class="stat"><div class="slabel">次の誕生日まで</div><div class="svalue mono" id="ageNext">—</div></div>
+<div class="stat"><div class="slabel">干支</div><div class="svalue mono" id="ageEto">—</div></div>
+<div class="stat"><div class="slabel">学年（2027年度）</div><div class="svalue mono" id="ageGrade">—</div></div>
+</div>
+<p class="note" id="ageDetail"></p>
+<p class="note" id="ageJudge"></p>
+<p class="note">計算方法：誕生日を迎えた回数（満年齢）で計算しています。次の誕生日までの日数もあわせて表示します。数え年は、生まれた年を1歳とし、元日を迎えるごとに1歳加える数え方です（基準日の西暦 − 生まれた年の西暦 ＋ 1）。厄年と長寿の祝いは数え年で見ます。</p>
+</section>
+
+  <section class="panel" aria-label="干支と厄年・長寿の祝いの早見表">
+    <h2>干支と厄年・長寿の祝いの早見表</h2>
+    <p class="note">生まれた年ごとの干支です（2024年から2035年まで）。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>生まれた年</th><th>干支</th></tr>
+      <tr><td>2024年</td><td>辰年</td></tr>
+      <tr><td>2025年</td><td>巳年</td></tr>
+      <tr><td>2026年</td><td>午年</td></tr>
+      <tr><td>2027年</td><td>未年</td></tr>
+      <tr><td>2028年</td><td>申年</td></tr>
+      <tr><td>2029年</td><td>酉年</td></tr>
+      <tr><td>2030年</td><td>戌年</td></tr>
+      <tr><td>2031年</td><td>亥年</td></tr>
+      <tr><td>2032年</td><td>子年</td></tr>
+      <tr><td>2033年</td><td>丑年</td></tr>
+      <tr><td>2034年</td><td>寅年</td></tr>
+      <tr><td>2035年</td><td>卯年</td></tr>
+    </table></div>
+    <p class="note">厄年の本厄は数え年で、男性が25歳・42歳・61歳、女性が19歳・33歳・37歳です。その前年が前厄、翌年が後厄です。長寿の祝いは数え年61歳が還暦、70歳が古希、77歳が喜寿、80歳が傘寿、88歳が米寿、90歳が卒寿、99歳が白寿、100歳が百寿です。</p>
+  </section>
+
+
+  <section class="panel" aria-label="2027年の年齢早見表と学年">
+    <h2>2027年の年齢早見表</h2>
+    <p class="note">2027年に誕生日を迎えたときの満年齢と、2027年の数え年です（2027年生まれから1950年生まれまで）。誕生日前は満年齢が1歳少なくなります。厄年と長寿の祝いは数え年で見ます。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>生まれ年</th><th>2027年に迎える満年齢</th><th>数え年</th><th>干支</th><th>厄年・長寿の祝い</th></tr>
+      <tr><td>2027年</td><td>0歳</td><td>1歳</td><td>未年</td><td>—</td></tr>
+      <tr><td>2026年</td><td>1歳</td><td>2歳</td><td>午年</td><td>—</td></tr>
+      <tr><td>2025年</td><td>2歳</td><td>3歳</td><td>巳年</td><td>—</td></tr>
+      <tr><td>2024年</td><td>3歳</td><td>4歳</td><td>辰年</td><td>—</td></tr>
+      <tr><td>2023年</td><td>4歳</td><td>5歳</td><td>卯年</td><td>—</td></tr>
+      <tr><td>2022年</td><td>5歳</td><td>6歳</td><td>寅年</td><td>—</td></tr>
+      <tr><td>2021年</td><td>6歳</td><td>7歳</td><td>丑年</td><td>—</td></tr>
+      <tr><td>2020年</td><td>7歳</td><td>8歳</td><td>子年</td><td>—</td></tr>
+      <tr><td>2019年</td><td>8歳</td><td>9歳</td><td>亥年</td><td>—</td></tr>
+      <tr><td>2018年</td><td>9歳</td><td>10歳</td><td>戌年</td><td>—</td></tr>
+      <tr><td>2017年</td><td>10歳</td><td>11歳</td><td>酉年</td><td>—</td></tr>
+      <tr><td>2016年</td><td>11歳</td><td>12歳</td><td>申年</td><td>—</td></tr>
+      <tr><td>2015年</td><td>12歳</td><td>13歳</td><td>未年</td><td>—</td></tr>
+      <tr><td>2014年</td><td>13歳</td><td>14歳</td><td>午年</td><td>—</td></tr>
+      <tr><td>2013年</td><td>14歳</td><td>15歳</td><td>巳年</td><td>—</td></tr>
+      <tr><td>2012年</td><td>15歳</td><td>16歳</td><td>辰年</td><td>—</td></tr>
+      <tr><td>2011年</td><td>16歳</td><td>17歳</td><td>卯年</td><td>—</td></tr>
+      <tr><td>2010年</td><td>17歳</td><td>18歳</td><td>寅年</td><td>女性前厄</td></tr>
+      <tr><td>2009年</td><td>18歳</td><td>19歳</td><td>丑年</td><td>女性本厄</td></tr>
+      <tr><td>2008年</td><td>19歳</td><td>20歳</td><td>子年</td><td>女性後厄</td></tr>
+      <tr><td>2007年</td><td>20歳</td><td>21歳</td><td>亥年</td><td>—</td></tr>
+      <tr><td>2006年</td><td>21歳</td><td>22歳</td><td>戌年</td><td>—</td></tr>
+      <tr><td>2005年</td><td>22歳</td><td>23歳</td><td>酉年</td><td>—</td></tr>
+      <tr><td>2004年</td><td>23歳</td><td>24歳</td><td>申年</td><td>男性前厄</td></tr>
+      <tr><td>2003年</td><td>24歳</td><td>25歳</td><td>未年</td><td>男性本厄</td></tr>
+      <tr><td>2002年</td><td>25歳</td><td>26歳</td><td>午年</td><td>男性後厄</td></tr>
+      <tr><td>2001年</td><td>26歳</td><td>27歳</td><td>巳年</td><td>—</td></tr>
+      <tr><td>2000年</td><td>27歳</td><td>28歳</td><td>辰年</td><td>—</td></tr>
+      <tr><td>1999年</td><td>28歳</td><td>29歳</td><td>卯年</td><td>—</td></tr>
+      <tr><td>1998年</td><td>29歳</td><td>30歳</td><td>寅年</td><td>—</td></tr>
+      <tr><td>1997年</td><td>30歳</td><td>31歳</td><td>丑年</td><td>—</td></tr>
+      <tr><td>1996年</td><td>31歳</td><td>32歳</td><td>子年</td><td>女性前厄</td></tr>
+      <tr><td>1995年</td><td>32歳</td><td>33歳</td><td>亥年</td><td>女性本厄</td></tr>
+      <tr><td>1994年</td><td>33歳</td><td>34歳</td><td>戌年</td><td>女性後厄</td></tr>
+      <tr><td>1993年</td><td>34歳</td><td>35歳</td><td>酉年</td><td>—</td></tr>
+      <tr><td>1992年</td><td>35歳</td><td>36歳</td><td>申年</td><td>女性前厄</td></tr>
+      <tr><td>1991年</td><td>36歳</td><td>37歳</td><td>未年</td><td>女性本厄</td></tr>
+      <tr><td>1990年</td><td>37歳</td><td>38歳</td><td>午年</td><td>女性後厄</td></tr>
+      <tr><td>1989年</td><td>38歳</td><td>39歳</td><td>巳年</td><td>—</td></tr>
+      <tr><td>1988年</td><td>39歳</td><td>40歳</td><td>辰年</td><td>—</td></tr>
+      <tr><td>1987年</td><td>40歳</td><td>41歳</td><td>卯年</td><td>男性前厄</td></tr>
+      <tr><td>1986年</td><td>41歳</td><td>42歳</td><td>寅年</td><td>男性本厄</td></tr>
+      <tr><td>1985年</td><td>42歳</td><td>43歳</td><td>丑年</td><td>男性後厄</td></tr>
+      <tr><td>1984年</td><td>43歳</td><td>44歳</td><td>子年</td><td>—</td></tr>
+      <tr><td>1983年</td><td>44歳</td><td>45歳</td><td>亥年</td><td>—</td></tr>
+      <tr><td>1982年</td><td>45歳</td><td>46歳</td><td>戌年</td><td>—</td></tr>
+      <tr><td>1981年</td><td>46歳</td><td>47歳</td><td>酉年</td><td>—</td></tr>
+      <tr><td>1980年</td><td>47歳</td><td>48歳</td><td>申年</td><td>—</td></tr>
+      <tr><td>1979年</td><td>48歳</td><td>49歳</td><td>未年</td><td>—</td></tr>
+      <tr><td>1978年</td><td>49歳</td><td>50歳</td><td>午年</td><td>—</td></tr>
+      <tr><td>1977年</td><td>50歳</td><td>51歳</td><td>巳年</td><td>—</td></tr>
+      <tr><td>1976年</td><td>51歳</td><td>52歳</td><td>辰年</td><td>—</td></tr>
+      <tr><td>1975年</td><td>52歳</td><td>53歳</td><td>卯年</td><td>—</td></tr>
+      <tr><td>1974年</td><td>53歳</td><td>54歳</td><td>寅年</td><td>—</td></tr>
+      <tr><td>1973年</td><td>54歳</td><td>55歳</td><td>丑年</td><td>—</td></tr>
+      <tr><td>1972年</td><td>55歳</td><td>56歳</td><td>子年</td><td>—</td></tr>
+      <tr><td>1971年</td><td>56歳</td><td>57歳</td><td>亥年</td><td>—</td></tr>
+      <tr><td>1970年</td><td>57歳</td><td>58歳</td><td>戌年</td><td>—</td></tr>
+      <tr><td>1969年</td><td>58歳</td><td>59歳</td><td>酉年</td><td>—</td></tr>
+      <tr><td>1968年</td><td>59歳</td><td>60歳</td><td>申年</td><td>男性前厄</td></tr>
+      <tr><td>1967年</td><td>60歳</td><td>61歳</td><td>未年</td><td>男性本厄・還暦</td></tr>
+      <tr><td>1966年</td><td>61歳</td><td>62歳</td><td>午年</td><td>男性後厄</td></tr>
+      <tr><td>1965年</td><td>62歳</td><td>63歳</td><td>巳年</td><td>—</td></tr>
+      <tr><td>1964年</td><td>63歳</td><td>64歳</td><td>辰年</td><td>—</td></tr>
+      <tr><td>1963年</td><td>64歳</td><td>65歳</td><td>卯年</td><td>—</td></tr>
+      <tr><td>1962年</td><td>65歳</td><td>66歳</td><td>寅年</td><td>—</td></tr>
+      <tr><td>1961年</td><td>66歳</td><td>67歳</td><td>丑年</td><td>—</td></tr>
+      <tr><td>1960年</td><td>67歳</td><td>68歳</td><td>子年</td><td>—</td></tr>
+      <tr><td>1959年</td><td>68歳</td><td>69歳</td><td>亥年</td><td>—</td></tr>
+      <tr><td>1958年</td><td>69歳</td><td>70歳</td><td>戌年</td><td>古希</td></tr>
+      <tr><td>1957年</td><td>70歳</td><td>71歳</td><td>酉年</td><td>—</td></tr>
+      <tr><td>1956年</td><td>71歳</td><td>72歳</td><td>申年</td><td>—</td></tr>
+      <tr><td>1955年</td><td>72歳</td><td>73歳</td><td>未年</td><td>—</td></tr>
+      <tr><td>1954年</td><td>73歳</td><td>74歳</td><td>午年</td><td>—</td></tr>
+      <tr><td>1953年</td><td>74歳</td><td>75歳</td><td>巳年</td><td>—</td></tr>
+      <tr><td>1952年</td><td>75歳</td><td>76歳</td><td>辰年</td><td>—</td></tr>
+      <tr><td>1951年</td><td>76歳</td><td>77歳</td><td>卯年</td><td>喜寿</td></tr>
+      <tr><td>1950年</td><td>77歳</td><td>78歳</td><td>寅年</td><td>—</td></tr>
+    </table></div>
+    <h3>2027年度の学年早見表</h3>
+    <p class="note">学年は4月2日から翌年4月1日までに生まれた人で区切ります。生年月日を入れると、結果にも2027年度の学年（学齢上の目安）が出ます。留年・浪人・海外の学校などは含みません。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>2027年度の学年</th><th>生年月日</th></tr>
+      <tr><td>小学1年</td><td>2020年4月2日〜2021年4月1日</td></tr>
+      <tr><td>小学2年</td><td>2019年4月2日〜2020年4月1日</td></tr>
+      <tr><td>小学3年</td><td>2018年4月2日〜2019年4月1日</td></tr>
+      <tr><td>小学4年</td><td>2017年4月2日〜2018年4月1日</td></tr>
+      <tr><td>小学5年</td><td>2016年4月2日〜2017年4月1日</td></tr>
+      <tr><td>小学6年</td><td>2015年4月2日〜2016年4月1日</td></tr>
+      <tr><td>中学1年</td><td>2014年4月2日〜2015年4月1日</td></tr>
+      <tr><td>中学2年</td><td>2013年4月2日〜2014年4月1日</td></tr>
+      <tr><td>中学3年</td><td>2012年4月2日〜2013年4月1日</td></tr>
+      <tr><td>高校1年</td><td>2011年4月2日〜2012年4月1日</td></tr>
+      <tr><td>高校2年</td><td>2010年4月2日〜2011年4月1日</td></tr>
+      <tr><td>高校3年</td><td>2009年4月2日〜2010年4月1日</td></tr>
+    </table></div>
+    <p class="note">例：2020年4月2日〜2021年4月1日生まれは、2027年度に小学1年です。2000年4月1日生まれは2027年に満27歳・数え年28歳で、辰年です。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>生年月日を入れます。基準日は最初は今日が入っています。別の日時点の年齢を知りたいときは、基準日をその日に変えてください。</li>
+      <li>満年齢・数え年・生まれてからの日数・次の誕生日までの日数・干支がその場で表示されます。</li>
+      <li>厄年の判定を見たいときは、性別を選んでください。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">生年月日2000年4月1日・基準日2026年4月1日なら、満26歳・数え年27歳・生まれてから9,496日・今日が誕生日・辰年と出ます。基準日を2026年3月31日にすると、満25歳で次の誕生日まであと1日になります。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>2000年4月1日生まれの人は、2026年4月1日で何歳ですか？</dt>
+      <dd>満26歳です。数え年は27歳、生まれてからの日数は9,496日で、その日が誕生日です。生年月日に2000年4月1日、基準日に2026年4月1日を入れると出ます。</dd>
+      <dt>満年齢と数え年はどう違いますか？</dt>
+      <dd>満年齢は誕生日を迎えた回数で数えます。数え年は生まれた年を1歳とし、元日を迎えるごとに1歳加えます（基準日の西暦 − 生まれた年の西暦 ＋ 1）。厄年と長寿の祝いは数え年で見ます。</dd>
+      <dt>次の誕生日まであと何日か分かりますか？</dt>
+      <dd>分かります。基準日（最初は今日）から次の誕生日までの日数を表示します。基準日が誕生日そのものの場合は「今日が誕生日です」と表示します。</dd>
+      <dt>干支も分かりますか？</dt>
+      <dd>分かります。生まれた年の干支を表示します。たとえば2000年生まれは辰年、2026年生まれは午年です。</dd>
+      <dt>厄年かどうかも分かりますか？</dt>
+      <dd>性別を選ぶと、数え年で厄年（前厄・本厄・後厄）に当たるかどうかを表示します。本厄は男性が数え年25歳・42歳・61歳、女性が19歳・33歳・37歳です。還暦などの長寿の祝いの年もあわせて表示します。</dd>
+      <dt>2027年に何歳になるか早見表で分かりますか？</dt>
+      <dd>分かります。このページの「2027年の年齢早見表」に、2027年生まれから1950年生まれまで、2027年に迎える満年齢・数え年・干支・厄年と長寿の祝いをまとめています。たとえば2000年生まれは2027年に満27歳・数え年28歳で、辰年です。</dd>
+      <dt>2027年度の学年はどう決まりますか？</dt>
+      <dd>4月2日から翌年4月1日までに生まれた人で区切ります。たとえば2020年4月2日〜2021年4月1日生まれは2027年度に小学1年、2014年4月2日〜2015年4月1日生まれは中学1年です。生年月日を入れると結果にも出ます。留年・浪人などは含まない学齢上の目安です。</dd>
+      <dt>生年月日が外部に送られることはありますか？</dt>
+      <dd>ありません。計算はすべてお使いの端末の中で行われ、入力した生年月日が外部に送信されたり保存されたりすることはありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="引用・リンクについて">
+    <h2>引用・リンクについて</h2>
+    <p>このページの2027年の年齢早見表・2027年度の学年早見表などは、ブログ・資料・職場や学校の文書などで引用・リンクして使えます。事前の連絡は要りません。</p>
+    <p>出典の書き方の例：出典：Kantan Lab「年齢計算」（https://kantanlab.com/tools/age/、2026年12月14日確認）</p>
+    <p>数値を転載する場合は、対象の年・年度と、満年齢・数え年の区別もあわせて書いてください。表の内容は更新される場合があるため、使うときはこのページで最新の内容と確認日を確かめてください。</p>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../../#date">日付計算（◯日後・日数）</a>
+      <a href="../health/">健康計算（BMI・基礎代謝）</a>
+      <a href="../percent/">割合計算（増減率・もとの数）</a>
+      <a href="../paytax/">給与・税金計算（手取りの目安）</a>
+      <a href="../savings/">積立シミュレーション（将来の金額）</a>
+      <a href="../../#age">トップページで年齢計算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function num(n) { return n.toLocaleString('ja-JP'); }
+var WD = ['日', '月', '火', '水', '木', '金', '土'];
+function parseDateInput(v) {
+  if (!v) return null;
+  var p = v.split('-');
+  return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+}
+function fmtDate(d) {
+  return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WD[d.getDay()] + '）';
+}
+function todayStr() {
+  var d = new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+/* ---------- 年齢計算（トップページと同じ計算） ---------- */
+var ETO = ['申','酉','戌','亥','子','丑','寅','卯','辰','巳','午','未'];
+var YAKU = {
+  male: {24:'前厄', 41:'前厄', 60:'前厄', 25:'本厄', 42:'本厄', 61:'本厄', 26:'後厄', 43:'後厄', 62:'後厄'},
+  female: {18:'前厄', 32:'前厄', 36:'前厄', 19:'本厄', 33:'本厄', 37:'本厄', 20:'後厄', 34:'後厄', 38:'後厄'}
+};
+var CHOJU = {61:'還暦', 70:'古希', 77:'喜寿', 80:'傘寿', 88:'米寿', 90:'卒寿', 99:'白寿', 100:'百寿'};
+
+function grade2027(b) {
+  if (b.getFullYear() > 2027) return '—';
+  var cohort = (b.getMonth() > 3 || (b.getMonth() === 3 && b.getDate() > 1)) ? b.getFullYear() : b.getFullYear() - 1;
+  var g = 2027 - (cohort + 6);
+  if (g < 1) return '未就学';
+  if (g <= 6) return '小学' + g + '年';
+  if (g <= 9) return '中学' + (g - 6) + '年';
+  if (g <= 12) return '高校' + (g - 9) + '年';
+  return '卒業の学齢';
+}
+function updateAge() {
+  var b = parseDateInput($('ageBirth').value);
+  var r = parseDateInput($('ageRef').value);
+  if (!b || !r || r < b) {
+    $('ageYears').textContent = '—'; $('ageDays').textContent = '—';
+    $('ageNext').textContent = '—'; $('ageEto').textContent = '—'; $('ageDetail').textContent = '';
+    $('ageKazo').textContent = '—'; $('ageJudge').textContent = ''; $('ageGrade').textContent = '—';
+    return;
+  }
+  var years = r.getFullYear() - b.getFullYear();
+  var bm = b.getMonth(), bd = b.getDate();
+  if (r.getMonth() < bm || (r.getMonth() === bm && r.getDate() < bd)) years--;
+  var days = Math.round((r - b) / 86400000);
+  var next = new Date(r.getFullYear(), bm, bd);
+  if (next < r) next = new Date(r.getFullYear() + 1, bm, bd);
+  var nextDays = Math.round((next - r) / 86400000);
+  var kazo = r.getFullYear() - b.getFullYear() + 1;
+  $('ageYears').textContent = years + ' 歳';
+  $('ageKazo').textContent = kazo + ' 歳';
+  $('ageDays').textContent = num(days) + ' 日';
+  $('ageNext').textContent = nextDays === 0 ? '今日が誕生日です' : 'あと ' + num(nextDays) + ' 日';
+  $('ageEto').textContent = ETO[b.getFullYear() % 12] + '年';
+  $('ageGrade').textContent = grade2027(b);
+  $('ageDetail').textContent = fmtDate(b) + ' 生まれ。基準日は ' + fmtDate(r) + ' です。';
+  var judge = '';
+  var g = $('ageGender').value;
+  if (g) {
+    var y = YAKU[g][kazo];
+    if (y) judge += '数え年' + kazo + '歳は、' + (g === 'male' ? '男性' : '女性') + 'の厄年の' + y + 'に当たります。';
+    else judge += '今年は厄年に当たりません。';
+  }
+  var c = CHOJU[kazo];
+  if (c) judge += '数え年' + kazo + '歳は、' + c + 'の年です。';
+  $('ageJudge').textContent = judge;
+}
+$('ageRef').value = todayStr();
+$('ageBirth').addEventListener('change', updateAge);
+$('ageRef').addEventListener('change', updateAge);
+$('ageGender').addEventListener('change', updateAge);
+updateAge();
+</script>
+</body>
+</html>

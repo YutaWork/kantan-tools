@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Markdownプレビュー｜見出し・太字・リスト・リンクの表示確認 - Kantan Lab</title>
+<meta name="description" content="Markdown記法で書いた文章の表示イメージを、入力しながらその場で確認できます。見出し・太字・斜体・箇条書き・リンク・引用・コードに対応。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="Markdownプレビュー｜見出し・太字・リスト・リンクの表示確認 - Kantan Lab" />
+<meta property="og:description" content="Markdown記法で書いた文章の表示イメージを、入力しながらその場で確認できます。見出し・太字・斜体・箇条書き・リンク・引用・コードに対応。登録不要・無料で、入力は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/markdown/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Markdownプレビュー｜見出し・太字・リスト・リンクの表示確認 - Kantan Lab" />
+<meta name="twitter:description" content="Markdown記法で書いた文章の表示イメージを、入力しながらその場で確認できます。見出し・太字・斜体・箇条書き・リンク・引用・コードに対応。登録不要・無料で、入力は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/markdown/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Markdownプレビューはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "「Markdownの文章」の欄に、Markdown記法で書いた文章を入れてください。入力や貼り付けのたびに、下の枠へ表示イメージがその場で出ます。ボタンは押す必要がありません。"}}, {"@type": "Question", "name": "どの書き方に対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "見出し（# から ### まで）、太字（**文字**）、斜体（*文字*）、箇条書き（- または * で始める行）、リンク（[文字](https://… のアドレス)）、引用（> で始める行）、区切り線（--- の行）、文字の中のコード（`文字`）と、``` で囲むコードのまとまりに対応しています。"}}, {"@type": "Question", "name": "表や画像、番号付きリストは表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "表示されません。表の書き方（| で区切る行）や番号付きリスト（1. で始める行）は、普通の文章としてそのまま出ます。画像の書き方（![説明](アドレス)）も画像にはならず、「!」とリンクとして出ます。"}}, {"@type": "Question", "name": "見出しはどこまで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "#（大見出し）から ###（小見出し）までです。#### のように # が4つ以上の行は見出しにならず、普通の文章として出ます。# の後ろには空白が必要です。"}}, {"@type": "Question", "name": "HTMLのタグを書くとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "タグとして働かず、文字のまま表示されます。たとえば <b>太字</b> と書いても太字にはならず、その文字列が出ます。太字にしたいときは **太字** と書いてください。"}}, {"@type": "Question", "name": "表示イメージを写したり保存したりできますか？", "acceptedAnswer": {"@type": "Answer", "text": "この道具には、表示イメージを写す・保存する機能はありません。確認専用の道具です。元のMarkdownの文章は欄の中に残るので、そちらを写して保管してください。"}}, {"@type": "Question", "name": "入力した文章は保存・送信されますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存も送信もされません。表示の組み立てはこの端末の中だけで行われ、ページを開き直すと入力は初期の例に戻ります。大切な文章は別に保管しておいてください。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#icPreview img,#jnPreview img{max-width:100%;border-radius:10px;margin-top:10px}
+.tblwrap{overflow-x:auto}
+.mdpreview{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.mdpreview h1,.mdpreview h2,.mdpreview h3{margin:.5em 0 .3em}
+.mdpreview code{background:#f1f3f4;border-radius:4px;padding:0 4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.mdpreview pre{background:#f7f8fa;border-radius:8px;padding:10px;overflow:auto}
+.mdpreview blockquote{border-left:3px solid var(--line);margin:.5em 0;padding-left:10px;color:var(--muted)}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 文章 › Markdownプレビュー</nav>
+
+<section class="panel" aria-label="Markdownプレビュー">
+<h1>Markdownプレビュー</h1>
+<p class="sub">Markdown記法で書いた文章の、表示イメージを確認できる道具です。入力するとその場で下の枠に表示されます。入力は外部に送られず、この端末の中だけで処理されます。</p>
+<p class="note">例：「# 見出し」と書くと大見出し、「**太字**」と書くと太字で表示されます。</p>
+<div class="field"><label>Markdownの文章</label><textarea class="ta" id="mdIn" rows="8"># 見出し
+
+これは**太字**の例です。
+
+- 項目1
+- 項目2
+
+> 引用の例です。</textarea></div><div class="mdpreview" id="mdOut"></div>
+
+<p class="note">使い方の例：「# 」で見出し、「**文字**」で太字、「- 」で箇条書き、「[文字](アドレス)」でリンクになります。</p>
+</section>
+
+  <section class="panel" aria-label="書き方の早見表">
+    <h2>書き方の早見表</h2>
+    <div class="tablescroll"><table class="data">
+      <tr><th>書き方</th><th>表示</th></tr>
+      <tr><td># 見出し</td><td>大見出し（## は中見出し、### は小見出し）</td></tr>
+      <tr><td>**太字**</td><td><strong>太字</strong></td></tr>
+      <tr><td>*斜体*</td><td><em>斜体</em></td></tr>
+      <tr><td>- 項目</td><td>箇条書き（* でも可）</td></tr>
+      <tr><td>[文字](https://example.com/)</td><td>リンク（押すと新しい画面で開きます）</td></tr>
+      <tr><td>&gt; 引用</td><td>引用（左に線が付きます）</td></tr>
+      <tr><td>---</td><td>区切り線</td></tr>
+      <tr><td>`code`</td><td>文字の中のコード</td></tr>
+      <tr><td>``` で上下を囲む</td><td>コードのまとまり</td></tr>
+    </table></div>
+    <p class="note">表・画像・番号付きリストには対応していません。その書き方の行は、普通の文章としてそのまま表示されます。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「Markdownの文章」の欄に、確かめたい文章を入れるか貼り付けます。</li>
+      <li>下の枠に表示イメージがその場で出ます。直すたびに表示も変わります。</li>
+      <li>書き方は上の早見表を見てください。対応していない書き方は普通の文章として出ます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">初期の例では「# 見出し」が大見出し、「**太字**」が太字、「- 項目1」「- 項目2」が箇条書き、「&gt; 引用の例です。」が引用として表示されます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>Markdownプレビューはどう使いますか？</dt>
+      <dd>「Markdownの文章」の欄に、Markdown記法で書いた文章を入れてください。入力や貼り付けのたびに、下の枠へ表示イメージがその場で出ます。ボタンは押す必要がありません。</dd>
+      <dt>どの書き方に対応していますか？</dt>
+      <dd>見出し（# から ### まで）、太字（**文字**）、斜体（*文字*）、箇条書き（- または * で始める行）、リンク（[文字](https://… のアドレス)）、引用（&gt; で始める行）、区切り線（--- の行）、文字の中のコード（`文字`）と、``` で囲むコードのまとまりに対応しています。</dd>
+      <dt>表や画像、番号付きリストは表示されますか？</dt>
+      <dd>表示されません。表の書き方（| で区切る行）や番号付きリスト（1. で始める行）は、普通の文章としてそのまま出ます。画像の書き方（![説明](アドレス)）も画像にはならず、「!」とリンクとして出ます。</dd>
+      <dt>見出しはどこまで使えますか？</dt>
+      <dd>#（大見出し）から ###（小見出し）までです。#### のように # が4つ以上の行は見出しにならず、普通の文章として出ます。# の後ろには空白が必要です。</dd>
+      <dt>HTMLのタグを書くとどうなりますか？</dt>
+      <dd>タグとして働かず、文字のまま表示されます。たとえば &lt;b&gt;太字&lt;/b&gt; と書いても太字にはならず、その文字列が出ます。太字にしたいときは **太字** と書いてください。</dd>
+      <dt>表示イメージを写したり保存したりできますか？</dt>
+      <dd>この道具には、表示イメージを写す・保存する機能はありません。確認専用の道具です。元のMarkdownの文章は欄の中に残るので、そちらを写して保管してください。</dd>
+      <dt>入力した文章は保存・送信されますか？</dt>
+      <dd>保存も送信もされません。表示の組み立てはこの端末の中だけで行われ、ページを開き直すと入力は初期の例に戻ります。大切な文章は別に保管しておいてください。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../counter/">文字数カウント（空白を除く数）</a>
+      <a href="../diff/">文章比較（修正前後の違い）</a>
+      <a href="../textseiri/">テキスト整理（重複行の削除）</a>
+      <a href="../colortools/">色ツール（色番号・配色）</a>
+      <a href="../../#markdown">トップページでMarkdownプレビューを開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+/* --- Markdownプレビュー --- */
+function renderMd(){
+  const src = $('mdIn').value;
+  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const inline = t => esc(t)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (m, txt, url) => '<a href="' + url.replace(/"/g, '%22') + '" target="_blank" rel="noopener">' + txt + '</a>');
+  const lines = src.split('\n'); let html = '', inList = false, inCode = false, codeBuf = '';
+  const closeList = () => { if(inList){ html += '</ul>'; inList = false; } };
+  for(const line of lines){
+    if(line.trim().startsWith('```')){ if(inCode){ html += '<pre><code>' + esc(codeBuf) + '</code></pre>'; inCode = false; codeBuf=''; } else { closeList(); inCode = true; } continue; }
+    if(inCode){ codeBuf += line + '\n'; continue; }
+    const h = line.match(/^(#{1,3})\s+(.*)$/);
+    if(h){ closeList(); html += '<h' + h[1].length + '>' + inline(h[2]) + '</h' + h[1].length + '>'; continue; }
+    if(/^\s*[-*]\s+/.test(line)){ if(!inList){ html += '<ul>'; inList = true; } html += '<li>' + inline(line.replace(/^\s*[-*]\s+/, '')) + '</li>'; continue; }
+    closeList();
+    if(line.trim() === '') continue;
+    if(line.trim() === '---'){ html += '<hr>'; continue; }
+    if(line.trim().startsWith('>')){ html += '<blockquote>' + inline(line.trim().replace(/^>\s?/, '')) + '</blockquote>'; continue; }
+    html += '<p>' + inline(line) + '</p>';
+  }
+  if(inCode) html += '<pre><code>' + esc(codeBuf) + '</code></pre>';
+  closeList();
+  $('mdOut').innerHTML = html;
+}
+$('mdIn').addEventListener('input', renderMd); renderMd();
+</script>
+</body>
+</html>

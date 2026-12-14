@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>時間計算｜時刻の差・足し算・勤務時間の計算 - Kantan Lab</title>
+<meta name="description" content="2つの時刻の差、時刻への時間・分の足し算・引き算、休憩を引いた勤務時間（実働時間）を計算できます。日をまたぐ夜勤にも対応しています。登録不要・無料です。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="時間計算｜時刻の差・足し算・勤務時間の計算 - Kantan Lab" />
+<meta property="og:description" content="2つの時刻の差、時刻への時間・分の足し算・引き算、休憩を引いた勤務時間（実働時間）を計算できます。日をまたぐ夜勤にも対応しています。登録不要・無料です。" />
+<meta property="og:url" content="https://kantanlab.com/tools/timecalc/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="時間計算｜時刻の差・足し算・勤務時間の計算 - Kantan Lab" />
+<meta name="twitter:description" content="2つの時刻の差、時刻への時間・分の足し算・引き算、休憩を引いた勤務時間（実働時間）を計算できます。日をまたぐ夜勤にも対応しています。登録不要・無料です。" />
+<link rel="canonical" href="https://kantanlab.com/tools/timecalc/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2つの時刻の差はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "終了時刻から開始時刻を引いて計算しています。たとえば9時30分から17時45分までは8時間15分（495分）です。終了時刻が開始時刻より前の場合は、翌日までとして計算します。"}}, {"@type": "Question", "name": "勤務時間（実働時間）はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "退勤時刻から出勤時刻を引いた時間から、休憩時間を差し引いて計算しています。たとえば9時から18時まで働き休憩が60分なら、実働時間は8時間（480分）です。退勤時刻が出勤時刻より前の場合は、翌日までとして計算するため夜勤にも対応しています。"}}, {"@type": "Question", "name": "残業時間はどう出せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「勤務時間」で実働時間を出し、そこから所定の労働時間を引いてください。たとえば実働時間が9時間で所定の労働時間が8時間なら、残業時間は1時間です。分で知りたい場合は「分に直すと」の表示をご覧ください。"}}, {"@type": "Question", "name": "時刻に時間を足したり引いたりできますか？", "acceptedAnswer": {"@type": "Answer", "text": "「時刻の計算」に切り替え、基準の時刻と足す・引く時間・分を入れてください。たとえば9時に1時間30分を足すと10時30分、23時に2時間を足すと翌日の1時、0時30分から1時間を引くと前日の23時30分になります。"}}, {"@type": "Question", "name": "分を時間に直すにはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「時刻の計算」で基準の時刻を0時にし、直したい分を足してください。たとえば90分なら1時30分と表示され、1時間30分であることが分かります。分を60で割ると時間にも直せます（90分÷60＝1.5時間）。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した内容が外部に送信されたり保存されたりすることはありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 計算・変換 › 時間の計算</nav>
+
+<section class="panel" aria-label="時間の計算">
+<h1>時間の計算</h1>
+<p class="sub">2つの時刻の差と、時刻への足し算・引き算、休憩を引いた勤務時間の計算ができます。日をまたぐ夜勤にも対応しています。</p>
+<p class="note">例：9時30分から17時45分までは、8時間15分です。</p>
+<div class="seg" id="tcMode">
+  <button data-tmode="diff" class="active">時刻の差</button>
+  <button data-tmode="add">時刻の計算</button>
+  <button data-tmode="work">勤務時間</button>
+</div>
+
+<div id="tcDiffBlock">
+  <div class="row2">
+    <div class="field">
+      <label for="tcStart">開始時刻</label>
+      <input type="time" id="tcStart" value="09:00" />
+    </div>
+    <div class="field">
+      <label for="tcEnd">終了時刻</label>
+      <input type="time" id="tcEnd" value="17:30" />
+    </div>
+  </div>
+  <div class="statgrid">
+    <div class="stat"><div class="slabel">差</div><div class="svalue mono" id="tcDiffOut">—</div></div>
+    <div class="stat"><div class="slabel">分に直すと</div><div class="svalue mono" id="tcDiffMin">—</div></div>
+  </div>
+  <p class="note" id="tcDiffNote">終了時刻が開始時刻より前の場合は、翌日までとして計算します。</p>
+</div>
+
+<div id="tcAddBlock" hidden>
+  <div class="field">
+    <label for="tcBase">基準の時刻</label>
+    <input type="time" id="tcBase" value="09:00" />
+  </div>
+  <div class="seg wrap-fit" id="tcSign">
+    <button data-sign="plus" class="active">足す</button>
+    <button data-sign="minus">引く</button>
+  </div>
+  <div class="row2">
+    <div class="field">
+      <label for="tcH">時間</label>
+      <div class="withunit"><input type="number" id="tcH" value="1" min="0" max="999" step="1" inputmode="numeric" /><span class="unit">時間</span></div>
+    </div>
+    <div class="field">
+      <label for="tcM">分</label>
+      <div class="withunit"><input type="number" id="tcM" value="30" min="0" max="9999" step="1" inputmode="numeric" /><span class="unit">分</span></div>
+    </div>
+  </div>
+  <div class="statgrid">
+    <div class="stat"><div class="slabel">計算後の時刻</div><div class="svalue mono" id="tcAddOut">—</div></div>
+  </div>
+</div>
+
+<div id="tcWorkBlock" hidden>
+  <div class="row3">
+    <div class="field">
+      <label for="tcWStart">出勤時刻</label>
+      <input type="time" id="tcWStart" value="09:00" />
+    </div>
+    <div class="field">
+      <label for="tcWEnd">退勤時刻</label>
+      <input type="time" id="tcWEnd" value="18:00" />
+    </div>
+    <div class="field">
+      <label for="tcWBreak">休憩</label>
+      <div class="withunit"><input type="number" id="tcWBreak" value="60" min="0" max="720" step="5" inputmode="numeric" /><span class="unit">分</span></div>
+    </div>
+  </div>
+  <div class="statgrid">
+    <div class="stat"><div class="slabel">実働時間</div><div class="svalue mono" id="tcWorkOut">—</div></div>
+    <div class="stat"><div class="slabel">分に直すと</div><div class="svalue mono" id="tcWorkMin">—</div></div>
+  </div>
+  <p class="note">退勤時刻が出勤時刻より前の場合は、翌日までとして計算します。休憩を引いた時間が実働時間です。</p>
+</div>
+          
+<p class="note">計算方法：終了時刻が開始時刻より前の場合、終了を翌日として計算します。勤務時間モードでは休憩時間を差し引きます。</p>
+</section>
+
+  <section class="panel" aria-label="勤務時間の早見表">
+    <h2>勤務時間の早見表</h2>
+    <p class="note">休憩60分の場合の実働時間です。休憩の長さが違う場合は「勤務時間」で計算してください。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>出勤〜退勤</th><th>実働時間</th><th>分に直すと</th></tr>
+      <tr><td>9:00〜17:00</td><td>7時間</td><td>420分</td></tr>
+      <tr><td>9:00〜18:00</td><td>8時間</td><td>480分</td></tr>
+      <tr><td>9:00〜19:00</td><td>9時間</td><td>540分</td></tr>
+      <tr><td>22:00〜翌6:00（夜勤）</td><td>7時間</td><td>420分</td></tr>
+    </table></div>
+    <p class="note">分の目安：30分は0.5時間、45分は0.75時間、90分は1.5時間（1時間30分）、120分は2時間です。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>時刻の差は、開始時刻と終了時刻を入れると自動で表示されます。終了が開始より前の場合は翌日までとして計算します。</li>
+      <li>時刻の足し算・引き算は「時刻の計算」に切り替え、基準の時刻と足す・引く時間・分を入れます。日をまたぐ場合は「翌日」「前日」と表示されます。</li>
+      <li>勤務時間は「勤務時間」に切り替え、出勤時刻・退勤時刻・休憩（分）を入れると、休憩を引いた実働時間が出ます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">9時から18時まで働き休憩が60分なら、実働時間は8時間（480分）です。残業時間を知りたい場合は、実働時間から所定の労働時間を引いてください。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>2つの時刻の差はどう計算していますか？</dt>
+      <dd>終了時刻から開始時刻を引いて計算しています。たとえば9時30分から17時45分までは8時間15分（495分）です。終了時刻が開始時刻より前の場合は、翌日までとして計算します。</dd>
+      <dt>勤務時間（実働時間）はどう計算していますか？</dt>
+      <dd>退勤時刻から出勤時刻を引いた時間から、休憩時間を差し引いて計算しています。たとえば9時から18時まで働き休憩が60分なら、実働時間は8時間（480分）です。退勤時刻が出勤時刻より前の場合は、翌日までとして計算するため夜勤にも対応しています。</dd>
+      <dt>残業時間はどう出せばよいですか？</dt>
+      <dd>「勤務時間」で実働時間を出し、そこから所定の労働時間を引いてください。たとえば実働時間が9時間で所定の労働時間が8時間なら、残業時間は1時間です。分で知りたい場合は「分に直すと」の表示をご覧ください。</dd>
+      <dt>時刻に時間を足したり引いたりできますか？</dt>
+      <dd>「時刻の計算」に切り替え、基準の時刻と足す・引く時間・分を入れてください。たとえば9時に1時間30分を足すと10時30分、23時に2時間を足すと翌日の1時、0時30分から1時間を引くと前日の23時30分になります。</dd>
+      <dt>分を時間に直すにはどうすればよいですか？</dt>
+      <dd>「時刻の計算」で基準の時刻を0時にし、直したい分を足してください。たとえば90分なら1時30分と表示され、1時間30分であることが分かります。分を60で割ると時間にも直せます（90分÷60＝1.5時間）。</dd>
+      <dt>入力した内容が外部に送られることはありますか？</dt>
+      <dd>ありません。計算はすべてお使いの端末の中で行われ、入力した内容が外部に送信されたり保存されたりすることはありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../timer/">タイマー（カウントダウン）</a>
+      <a href="../worldclock/">世界時計（都市の現在時刻）</a>
+      <a href="../age/">年齢計算（満年齢・干支）</a>
+      <a href="../salary/">年収・時給換算（月給から時給）</a>
+      <a href="../health/">健康計算（BMI・基礎代謝）</a>
+      <a href="../../#timecalc">トップページで時間の計算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+function num(n) { return n.toLocaleString('ja-JP'); }
+function p2(n) { return (n < 10 ? '0' : '') + n; }
+function segWire(id, attr, fn) {
+  var box = $(id);
+  box.addEventListener('click', function(e) {
+    var b = e.target.closest('button[' + attr + ']');
+    if (!b) return;
+    box.querySelectorAll('button').forEach(function(x) { x.classList.toggle('active', x === b); });
+    fn(b.getAttribute(attr));
+  });
+}
+/* ---------- 時間の計算 ---------- */
+function timeToMin(v) {
+  if (!v) return null;
+  var p = v.split(':');
+  return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+}
+function fmtHM(total) {
+  var h = Math.floor(total / 60), m = total % 60;
+  return h + '時間' + (m ? m + '分' : '');
+}
+function updateTcDiff() {
+  var a = timeToMin($('tcStart').value), b = timeToMin($('tcEnd').value);
+  if (a === null || b === null) { $('tcDiffOut').textContent = '—'; $('tcDiffMin').textContent = '—'; return; }
+  var d = b - a;
+  if (d < 0) d += 1440;
+  $('tcDiffOut').textContent = fmtHM(d);
+  $('tcDiffMin').textContent = num(d) + ' 分';
+}
+var tcSignVal = 'plus';
+function updateTcAdd() {
+  var base = timeToMin($('tcBase').value);
+  var h = parseInt($('tcH').value, 10), m = parseInt($('tcM').value, 10);
+  if (base === null || isNaN(h) || isNaN(m)) { $('tcAddOut').textContent = '—'; return; }
+  var delta = h * 60 + m;
+  var t = tcSignVal === 'plus' ? base + delta : base - delta;
+  var dayNote = '';
+  if (t >= 1440) dayNote = '（翌日）';
+  if (t < 0) dayNote = '（前日）';
+  t = ((t % 1440) + 1440) % 1440;
+  $('tcAddOut').textContent = p2(Math.floor(t / 60)) + ':' + p2(t % 60) + dayNote;
+}
+segWire('tcMode', 'data-tmode', function(m){
+  $('tcDiffBlock').hidden = m !== 'diff';
+  $('tcAddBlock').hidden = m !== 'add';
+  $('tcWorkBlock').hidden = m !== 'work';
+});
+segWire('tcSign', 'data-sign', function(v){ tcSignVal = v; updateTcAdd(); });
+$('tcStart').addEventListener('change', updateTcDiff);
+$('tcEnd').addEventListener('change', updateTcDiff);
+$('tcBase').addEventListener('change', updateTcAdd);
+$('tcH').addEventListener('input', updateTcAdd);
+$('tcM').addEventListener('input', updateTcAdd);
+updateTcDiff(); updateTcAdd();
+
+function updateTcWork() {
+  var a = timeToMin($('tcWStart').value), b = timeToMin($('tcWEnd').value);
+  var br = parseInt($('tcWBreak').value, 10);
+  if (a === null || b === null || isNaN(br)) { $('tcWorkOut').textContent = '—'; $('tcWorkMin').textContent = '—'; return; }
+  var d = b - a;
+  if (d < 0) d += 1440;
+  d -= br;
+  if (d < 0) d = 0;
+  $('tcWorkOut').textContent = fmtHM(d);
+  $('tcWorkMin').textContent = num(d) + ' 分';
+}
+$('tcWStart').addEventListener('change', updateTcWork);
+$('tcWEnd').addEventListener('change', updateTcWork);
+$('tcWBreak').addEventListener('input', updateTcWork);
+updateTcWork();
+</script>
+</body>
+</html>

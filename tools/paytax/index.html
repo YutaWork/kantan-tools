@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>手取り計算【2026年分】｜年収・月給の手取りと内訳 - Kantan Lab</title>
+<meta name="description" content="年収や月給から手取りの概算を無料で計算。2026年分の社会保険料・所得税・住民税の内訳、ふるさと納税の上限、残業代、賞与の手取りも分かります。登録不要で入力は外部に送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="手取り計算【2026年分】｜年収・月給の手取りと内訳 - Kantan Lab" />
+<meta property="og:description" content="年収や月給から手取りの概算を無料で計算。2026年分の社会保険料・所得税・住民税の内訳、ふるさと納税の上限、残業代、賞与の手取りも分かります。登録不要で入力は外部に送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/paytax/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="手取り計算【2026年分】｜年収・月給の手取りと内訳 - Kantan Lab" />
+<meta name="twitter:description" content="年収や月給から手取りの概算を無料で計算。2026年分の社会保険料・所得税・住民税の内訳、ふるさと納税の上限、残業代、賞与の手取りも分かります。登録不要で入力は外部に送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/paytax/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年収500万円の手取りはいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "40〜64歳・扶養なしの目安では、年間の手取りは約389万円、月平均は約32万5千円です。健康保険組合や住んでいる自治体、各種控除で実際の金額は変わります。"}}, {"@type": "Question", "name": "月給から手取りを計算できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「月給から計算」を選び、月給と賞与の見込み（月給の何か月分か）を入れると、年収に換算して年間の手取りと月平均の目安を出します。毎月の給与明細の手取りそのものではありません。住民税は前年の所得で決まるためです。"}}, {"@type": "Question", "name": "2026年分の料率で計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。健康保険料は協会けんぽの全国平均（本人負担4.95%）、介護保険は40〜64歳で本人負担0.81%、子ども・子育て支援金は本人負担0.115%、雇用保険は本人負担0.50%（一般の事業）です。所得税の基礎控除と給与所得控除の最低保障額（74万円）も2026年分の金額を使っています。結果は概算で、最終更新は2026年12月14日です。社会保険料は年収へ料率を直接掛ける近似のため、給与明細とは差が出ます。"}}, {"@type": "Question", "name": "ふるさと納税の上限はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "住民税の所得割の20%を上限として、所得税の減額分も合わせて逆算しています。住宅ローン控除を受けている場合などは上限が下がります。"}}, {"@type": "Question", "name": "賞与の手取りの所得税はどう決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "国税庁の「賞与に対する源泉徴収税率の算出率の表」（2026年分）を使い、前月の給料（社会保険料を引いた後）の金額から率を決めています。この表は扶養人数0人の場合の率です。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、年収や月給が外部に送信されることはありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › お金・家計 › 給与・税金計算</nav>
+
+<section class="panel" aria-label="給与・税金計算">
+<h1>給与・税金計算（手取り計算・2026年分）</h1>
+<p class="sub">給料から引かれる社会保険料と税金を計算し、手取りの概算を出します。2026年分の料率・控除を使い、最終更新は2026年12月14日です。ふるさと納税の上限、残業代、賞与の手取りも計算できます。</p>
+<p class="note">例：給与年収500万円・40〜64歳・扶養なしの場合、年間手取りの目安は約389万円です。</p>
+<div class="seg" id="paytaxSeg">
+<button data-mode="tedori" class="active">手取り計算</button><button data-mode="furusato">ふるさと納税</button><button data-mode="zangyo">残業代</button><button data-mode="bonus">賞与の手取り</button>
+</div>
+<div id="paytax-tedori">
+<div class="seg" id="ptInputSeg">
+<button data-mode="annual" class="active">年収から計算</button><button data-mode="monthly">月給から計算</button>
+</div>
+<div class="row3" id="ptMonthlyRow" hidden>
+<label class="field">月給（総支給・円）<span class="withunit"><input type="text" id="ptMonthly" value="250000" inputmode="numeric"><span class="unit">円</span></span></label>
+<label class="field">賞与の見込み（月給の何か月分）<span class="withunit"><input type="number" id="ptBonusMonths" value="0" min="0" step="0.5"><span class="unit">か月分</span></span></label>
+<label class="field">換算した年収<span class="withunit"><input type="text" id="ptConverted" value="-" readonly><span class="unit">円</span></span></label>
+</div>
+<p class="note" id="ptMonthlyNote" hidden>月給からの計算は「月給×12か月＋賞与の見込み」で年収に換算し、年間の手取りと月平均の目安を出します。毎月の給与明細の手取りそのものではありません（住民税は前年の所得で決まるためです）。賞与が分からない場合は0か月分のままにしてください。その分、年収は低めに出ます。</p>
+<div class="row3">
+<label class="field" id="ptIncomeField">年収（万円）<span class="withunit"><input type="text" id="ptIncome" value="500" inputmode="numeric"><span class="unit">万円</span><span style="display:block;font-size:12px;color:var(--ink-2);margin-top:4px">カンマ付きや円表記（例：30,000,000円）でも入力できます</span></span></label>
+<label class="field">年齢<select id="ptAge"><option value="u40">40歳未満</option><option value="m40" selected>40〜64歳</option><option value="o65">65歳以上</option></select></label>
+<label class="field">扶養人数（配偶者を含む）<select id="ptDep"><option value="0" selected>0人</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option></select></label>
+</div>
+<div class="statgrid">
+<div class="stat"><span class="slabel">手取り（年額）</span><span class="sval" id="ptTake">-</span></div>
+<div class="stat"><span class="slabel">手取り（月平均）</span><span class="sval" id="ptMonth">-</span></div>
+<div class="stat"><span class="slabel">社会保険料の合計</span><span class="sval" id="ptSocialTotal">-</span></div>
+<div class="stat"><span class="slabel">健康保険料</span><span class="sval" id="ptHealth">-</span></div>
+<div class="stat"><span class="slabel">介護保険料</span><span class="sval" id="ptKaigo">-</span></div>
+<div class="stat"><span class="slabel">厚生年金保険料</span><span class="sval" id="ptPension">-</span></div>
+<div class="stat"><span class="slabel">雇用保険料</span><span class="sval" id="ptKoyo">-</span></div>
+<div class="stat"><span class="slabel">子ども・子育て支援金</span><span class="sval" id="ptSupport">-</span></div>
+<div class="stat"><span class="slabel">所得税</span><span class="sval" id="ptItax">-</span></div>
+<div class="stat"><span class="slabel">住民税</span><span class="sval" id="ptRtax">-</span></div>
+</div>
+</div>
+<div id="paytax-furusato" hidden>
+<div class="row3">
+<label class="field">年収（万円）<span class="withunit"><input type="text" id="fsIncome" value="500" inputmode="numeric"><span class="unit">万円</span></span></label>
+<label class="field">年齢<select id="fsAge"><option value="u40">40歳未満</option><option value="m40" selected>40〜64歳</option><option value="o65">65歳以上</option></select></label>
+<label class="field">扶養人数（配偶者を含む）<select id="fsDep"><option value="0" selected>0人</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人</option></select></label>
+</div>
+<div class="statgrid">
+<div class="stat"><span class="slabel">自己負担2,000円で収まる寄附の上限目安</span><span class="sval" id="fsLimit">-</span></div>
+<div class="stat"><span class="slabel">住民税の所得割（目安）</span><span class="sval" id="fsWari">-</span></div>
+</div>
+<p class="note">計算方法：住民税の所得割の20%を上限として、所得税の減額分も合わせて逆算しています。住宅ローン控除を受けている場合などは上限が下がります。</p>
+</div>
+<div id="paytax-zangyo" hidden>
+<div class="row3">
+<label class="field">月給（円）<span class="withunit"><input type="text" id="zgSalary" value="300000" inputmode="numeric"><span class="unit">円</span></span></label>
+<label class="field">月の所定労働時間<span class="withunit"><input type="number" id="zgHours" value="160" min="1" step="1"><span class="unit">時間</span></span></label>
+<label class="field">残業時間<span class="withunit"><input type="number" id="zgTime" value="20" min="0" step="0.5"><span class="unit">時間</span></span></label>
+</div>
+<label class="field">残業の種類<select id="zgKind"><option value="0.25" selected>通常の残業（25%増し）</option><option value="0.5">深夜の残業（50%増し）</option><option value="0.35">休日出勤（35%増し）</option><option value="0.5">月60時間を超えた分の残業（50%増し）</option></select></label>
+<div class="statgrid">
+<div class="stat"><span class="slabel">1時間あたりの単価</span><span class="sval" id="zgUnit">-</span></div>
+<div class="stat"><span class="slabel">残業代</span><span class="sval" id="zgPay">-</span></div>
+</div>
+<p class="note">計算方法：1時間あたりの単価は「月給 ÷ 月の所定労働時間」です。残業代は「単価 × 残業時間 ×（1＋割増率）」で計算します。月給には、残業代の計算に含めない手当（家族手当・通勤手当など）もあるため、実際の単価は勤務先の決まりで変わります。</p>
+</div>
+<div id="paytax-bonus" hidden>
+<div class="row3">
+<label class="field">賞与の額（円）<span class="withunit"><input type="text" id="bnBonus" value="500000" inputmode="numeric"><span class="unit">円</span></span></label>
+<label class="field">前月の月給（総支給・円）<span class="withunit"><input type="text" id="bnPrev" value="300000" inputmode="numeric"><span class="unit">円</span></span></label>
+<label class="field">年齢<select id="bnAge"><option value="u40">40歳未満</option><option value="m40" selected>40〜64歳</option><option value="o65">65歳以上</option></select></label>
+</div>
+<div class="statgrid">
+<div class="stat"><span class="slabel">賞与の手取り</span><span class="sval" id="bnTake">-</span></div>
+<div class="stat"><span class="slabel">社会保険料</span><span class="sval" id="bnSocial">-</span></div>
+<div class="stat"><span class="slabel">所得税</span><span class="sval" id="bnTax">-</span></div>
+<div class="stat"><span class="slabel">所得税の計算に使った率</span><span class="sval" id="bnRate">-</span></div>
+</div>
+<p class="note">計算方法：賞与の所得税は、国税庁の「賞与に対する源泉徴収税率の算出率の表」を使い、前月の給料（社会保険料を引いた後）の金額から率を決めて計算しています。この表は扶養人数0人の場合の率です。扶養人数が多い場合は、実際の税額はこれより低くなります。</p>
+</div>
+<p class="note"><strong>計算の根拠と概算の範囲（最終更新：2026年12月14日）：</strong>この計算は2026年（令和8年）分の料率と控除を使った概算です。健康保険料は協会けんぽの全国平均（本人負担4.95%）、介護保険は40〜64歳で本人負担0.81%、子ども・子育て支援金は本人負担0.115%、厚生年金は本人負担9.15%、雇用保険は本人負担0.50%（一般の事業）として計算しています。所得税の基礎控除と給与所得控除の最低保障額（74万円）も2026年分の金額です。住民税は標準の税率（所得割10%、均等割と森林環境税で5,000円）です。扶養控除は1人あたり所得税38万円・住民税33万円として計算しています。社会保険料は年収へ料率を直接掛ける近似で、標準報酬月額の等級、都道府県や健康保険組合ごとの料率、住民税の調整控除、給与所得控除の4,000円刻み、税額の端数処理は反映していません。そのため給与明細や年末調整の金額とは差が出ます。実際の金額は、勤務先の健康保険組合、住んでいる自治体、住宅ローン控除・生命保険料控除・iDeCoなどの控除で変わります。正確な金額は勤務先や税務署でご確認ください。</p>
+</section>
+
+  <section class="panel" aria-label="年収別の手取り早見表">
+    <h2>年収別の手取り早見表（2026年分の目安）</h2>
+    <p class="note">40〜64歳・扶養なしの場合の年間の手取りの目安です。上の計算と同じ条件で出しています。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>年収</th><th>手取り（年額）</th><th>手取り（月平均）</th></tr>
+      <tr><td>300万円</td><td>約239万円</td><td>約19万9千円</td></tr>
+      <tr><td>400万円</td><td>約315万円</td><td>約26万2千円</td></tr>
+      <tr><td>500万円</td><td>約389万円</td><td>約32万5千円</td></tr>
+      <tr><td>600万円</td><td>約462万円</td><td>約38万5千円</td></tr>
+      <tr><td>700万円</td><td>約527万円</td><td>約43万9千円</td></tr>
+      <tr><td>1,000万円</td><td>約721万円</td><td>約60万1千円</td></tr>
+    </table></div>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>「手取り計算」で、年収から計算するか、月給から計算するかを選びます。</li>
+      <li>年収（または月給と賞与の見込み）、年齢、扶養人数を入れると、手取りと内訳がその場で表示されます。</li>
+      <li>ふるさと納税の上限、残業代、賞与の手取りは、上の切り替えから計算できます。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">月給25万円・賞与なし・40歳未満・扶養なしなら、換算した年収は300万円で、年間の手取りの目安は約241万円です。初任給22万円・賞与2か月分なら年収308万円に換算され、手取りの目安は約247万円です。</p>
+    <p class="note">月給からの結果は「年間の目安」と「月平均の目安」です。毎月の給与明細の手取りとは、住民税の決まり方などで差が出ます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>年収500万円の手取りはいくらですか？</dt>
+      <dd>40〜64歳・扶養なしの目安では、年間の手取りは約389万円、月平均は約32万5千円です。健康保険組合や住んでいる自治体、各種控除で実際の金額は変わります。</dd>
+      <dt>月給から手取りを計算できますか？</dt>
+      <dd>できます。「月給から計算」を選び、月給と賞与の見込み（月給の何か月分か）を入れると、年収に換算して年間の手取りと月平均の目安を出します。毎月の給与明細の手取りそのものではありません。住民税は前年の所得で決まるためです。</dd>
+      <dt>2026年分の料率で計算していますか？</dt>
+      <dd>はい。健康保険料は協会けんぽの全国平均（本人負担4.95%）、介護保険は40〜64歳で本人負担0.81%、子ども・子育て支援金は本人負担0.115%、雇用保険は本人負担0.50%（一般の事業）です。所得税の基礎控除と給与所得控除の最低保障額（74万円）も2026年分の金額を使っています。結果は概算で、最終更新は2026年12月14日です。社会保険料は年収へ料率を直接掛ける近似のため、給与明細とは差が出ます。</dd>
+      <dt>ふるさと納税の上限はどう計算していますか？</dt>
+      <dd>住民税の所得割の20%を上限として、所得税の減額分も合わせて逆算しています。住宅ローン控除を受けている場合などは上限が下がります。</dd>
+      <dt>賞与の手取りの所得税はどう決まりますか？</dt>
+      <dd>国税庁の「賞与に対する源泉徴収税率の算出率の表」（2026年分）を使い、前月の給料（社会保険料を引いた後）の金額から率を決めています。この表は扶養人数0人の場合の率です。</dd>
+      <dt>入力した内容が外部に送られることはありますか？</dt>
+      <dd>ありません。計算はすべてお使いの端末の中で行われ、年収や月給が外部に送信されることはありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="引用・リンクについて">
+    <h2>引用・リンクについて</h2>
+    <p>このページの年収別の手取り早見表（2026年分の目安）は、ブログ・資料・職場や学校の文書などで引用・リンクして使えます。事前の連絡は要りません。</p>
+    <p>出典の書き方の例：出典：Kantan Lab「手取り計算【2026年分】」（https://kantanlab.com/tools/paytax/、2026年12月14日確認）</p>
+    <p>数値を転載する場合は、2026年分の料率・控除による概算であることと、年齢・扶養などの前提もあわせて書いてください。表の内容は更新される場合があるため、使うときはこのページで最新の内容と確認日を確かめてください。</p>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../salary/">年収・時給換算（月給から時給）</a>
+      <a href="../pricetax/">消費税・割引計算（税込・税抜）</a>
+      <a href="../loan/">ローン計算（毎月の返済額）</a>
+      <a href="../savings/">積立シミュレーション（将来の金額）</a>
+      <a href="../../#paytax">トップページで給与・税金計算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+    function parseMoneyInput(v, manUnit) {
+      if (v === null || v === undefined) return NaN;
+      var s = String(v).trim();
+      if (s === '') return NaN;
+      s = s.replace(/[０-９]/g, function(c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+      s = s.replace(/，/g, ',').replace(/．/g, '.').replace(/[¥￥\s　]/g, '');
+      var man = false, yen = false;
+      if (/万円$/.test(s)) { man = true; s = s.slice(0, -2); }
+      else if (/万$/.test(s)) { man = true; s = s.slice(0, -1); }
+      else if (/円$/.test(s)) { yen = true; s = s.slice(0, -1); }
+      s = s.replace(/,/g, '');
+      if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
+      var n = parseFloat(s);
+      if (manUnit) return man ? n : (yen ? n / 10000 : n);
+      return man ? n * 10000 : n;
+    }
+    
+function yen(n) { return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+function segWire(id, attr, cb) {
+  var box = $(id);
+  Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(box.querySelectorAll('button'), function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      cb(b.getAttribute(attr));
+    });
+  });
+}
+/* ---------- 給与・税金計算 ---------- */
+function ptSalaryDeduction(income){
+  if (income <= 2200000) return 740000;
+  if (income <= 3600000) return Math.floor(income * 0.3) + 80000;
+  if (income <= 6600000) return Math.floor(income * 0.2) + 440000;
+  if (income <= 8500000) return Math.floor(income * 0.1) + 1100000;
+  return 1950000;
+}
+function ptSocial(income, age){
+  var health = Math.min(income, 16680000) * 0.0495;
+  var kaigo = age === 'm40' ? Math.min(income, 16680000) * 0.0081 : 0;
+  var pension = Math.min(income, 7800000) * 0.0915;
+  var koyo = income * 0.005;
+  var support = Math.min(income, 16680000) * 0.00115;
+  return { health: health, kaigo: kaigo, pension: pension, koyo: koyo, support: support, total: health + kaigo + pension + koyo + support };
+}
+function ptBasicDeduction(totalIncome){
+  if (totalIncome <= 4890000) return 1040000;
+  if (totalIncome <= 6550000) return 670000;
+  if (totalIncome <= 23500000) return 620000;
+  if (totalIncome <= 24000000) return 480000;
+  if (totalIncome <= 24500000) return 320000;
+  if (totalIncome <= 25000000) return 160000;
+  return 0;
+}
+function ptIncomeTax(taxable){
+  var t = Math.floor(Math.max(0, taxable) / 1000) * 1000;
+  var brackets = [[1949000, 0.05, 0], [3299000, 0.10, 97500], [6949000, 0.20, 427500], [8999000, 0.23, 636000], [17999000, 0.33, 1536000], [39999000, 0.40, 2796000], [Infinity, 0.45, 4796000]];
+  for (var i = 0; i < brackets.length; i++){
+    if (t <= brackets[i][0]) return { tax: Math.floor((t * brackets[i][1] - brackets[i][2]) * 1.021), rate: brackets[i][1] };
+  }
+  return { tax: 0, rate: 0.45 };
+}
+function ptCalc(income, age, dep){
+  var social = ptSocial(income, age);
+  var totalIncome = income - ptSalaryDeduction(income);
+  var itTaxable = totalIncome - social.total - ptBasicDeduction(totalIncome) - 380000 * dep;
+  var it = ptIncomeTax(itTaxable);
+  var rTaxable = totalIncome - social.total - 430000 - 330000 * dep;
+  var rWari = Math.floor(Math.max(0, rTaxable) * 0.10);
+  var rTax = totalIncome <= 450000 ? 0 : rWari + 5000;
+  return { social: social, itax: it.tax, rate: it.rate, rWari: rWari, rtax: rTax, take: income - social.total - it.tax - rTax };
+}
+var ptInputMode = 'annual';
+function ptRun(){
+  var income;
+  if (ptInputMode === 'monthly'){
+    var monthly = parseMoneyInput($('ptMonthly').value) || 0;
+    var bonusMonths = parseFloat($('ptBonusMonths').value) || 0;
+    income = monthly * 12 + monthly * bonusMonths;
+    $('ptConverted').value = Math.round(income).toLocaleString('ja-JP');
+  } else {
+    income = (parseMoneyInput($('ptIncome').value, true) || 0) * 10000;
+  }
+  var r = ptCalc(income, $('ptAge').value, parseInt($('ptDep').value, 10) || 0);
+  $('ptTake').textContent = yen(Math.round(r.take));
+  $('ptMonth').textContent = yen(Math.round(r.take / 12));
+  $('ptSocialTotal').textContent = yen(Math.round(r.social.total));
+  $('ptHealth').textContent = yen(Math.round(r.social.health));
+  $('ptKaigo').textContent = yen(Math.round(r.social.kaigo));
+  $('ptPension').textContent = yen(Math.round(r.social.pension));
+  $('ptKoyo').textContent = yen(Math.round(r.social.koyo));
+  $('ptSupport').textContent = yen(Math.round(r.social.support));
+  $('ptItax').textContent = yen(Math.round(r.itax));
+  $('ptRtax').textContent = yen(Math.round(r.rtax));
+}
+['ptIncome', 'ptAge', 'ptDep', 'ptMonthly', 'ptBonusMonths'].forEach(function(id){ $(id).addEventListener('input', ptRun); $(id).addEventListener('change', ptRun); });
+segWire('ptInputSeg', 'data-mode', function(v){ ptInputMode = v; $('ptMonthlyRow').hidden = v !== 'monthly'; $('ptMonthlyNote').hidden = v !== 'monthly'; $('ptIncomeField').hidden = v === 'monthly'; ptRun(); });
+ptRun();
+function fsRun(){
+  var income = (parseMoneyInput($('fsIncome').value, true) || 0) * 10000;
+  var r = ptCalc(income, $('fsAge').value, parseInt($('fsDep').value, 10) || 0);
+  var limit = r.rWari <= 0 ? 0 : Math.floor(r.rWari * 0.2 / (0.9 - r.rate * 1.021)) + 2000;
+  $('fsLimit').textContent = r.rWari <= 0 ? '実質2,000円まで' : '約' + yen(limit);
+  $('fsWari').textContent = yen(r.rWari);
+}
+['fsIncome', 'fsAge', 'fsDep'].forEach(function(id){ $(id).addEventListener('input', fsRun); $(id).addEventListener('change', fsRun); });
+fsRun();
+function zgRun(){
+  var salary = parseMoneyInput($('zgSalary').value) || 0;
+  var hours = parseFloat($('zgHours').value) || 0;
+  var t = parseFloat($('zgTime').value) || 0;
+  var rate = parseFloat($('zgKind').value) || 0.25;
+  var unit = hours > 0 ? salary / hours : 0;
+  $('zgUnit').textContent = yen(Math.round(unit));
+  $('zgPay').textContent = yen(Math.round(unit * t * (1 + rate)));
+}
+['zgSalary', 'zgHours', 'zgTime', 'zgKind'].forEach(function(id){ $(id).addEventListener('input', zgRun); $(id).addEventListener('change', zgRun); });
+zgRun();
+var BN_TABLE = [[82000, 0], [94000, 0.02042], [260000, 0.04084], [309000, 0.06126], [342000, 0.08168], [372000, 0.10210], [402000, 0.12252], [433000, 0.14294], [520000, 0.16336], [605000, 0.18378], [684000, 0.20420], [715000, 0.22462], [752000, 0.24504], [795000, 0.26546], [854000, 0.28588], [922000, 0.30630], [1318000, 0.32672], [1521000, 0.35735], [2621000, 0.38798], [3495000, 0.41861], [Infinity, 0.45945]];
+function bnSocialMonthly(salary, age){
+  var health = Math.min(salary, 1390000) * 0.0495;
+  var kaigo = age === 'm40' ? Math.min(salary, 1390000) * 0.0081 : 0;
+  var pension = Math.min(salary, 650000) * 0.0915;
+  var koyo = salary * 0.005;
+  var support = Math.min(salary, 1390000) * 0.00115;
+  return health + kaigo + pension + koyo + support;
+}
+function bnRun(){
+  var bonus = parseMoneyInput($('bnBonus').value) || 0;
+  var prev = parseMoneyInput($('bnPrev').value) || 0;
+  var age = $('bnAge').value;
+  var health = bonus * 0.0495;
+  var kaigo = age === 'm40' ? bonus * 0.0081 : 0;
+  var pension = Math.min(bonus, 1500000) * 0.0915;
+  var koyo = bonus * 0.005;
+  var support = bonus * 0.00115;
+  var social = health + kaigo + pension + koyo + support;
+  var prevNet = prev - bnSocialMonthly(prev, age);
+  var rate = 0.45945;
+  for (var i = 0; i < BN_TABLE.length; i++){ if (prevNet < BN_TABLE[i][0]) { rate = BN_TABLE[i][1]; break; } }
+  var tax = Math.floor((bonus - social) * rate);
+  $('bnTake').textContent = yen(Math.round(bonus - social - tax));
+  $('bnSocial').textContent = yen(Math.round(social));
+  $('bnTax').textContent = yen(tax);
+  $('bnRate').textContent = (rate * 100).toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '%';
+}
+['bnBonus', 'bnPrev', 'bnAge'].forEach(function(id){ $(id).addEventListener('input', bnRun); $(id).addEventListener('change', bnRun); });
+bnRun();
+segWire('paytaxSeg', 'data-mode', function(v){
+  ['tedori', 'furusato', 'zangyo', 'bonus'].forEach(function(k){ $('paytax-' + k).hidden = k !== v; });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>世界時計｜ロンドン・ニューヨークなど6都市の現在時刻と日本との時差 - Kantan Lab</title>
+<meta name="description" content="東京・ロンドン・ニューヨーク・ロサンゼルス・ホノルル・シドニーの今の時刻と日付、日本との時差を無料で表示します。夏時間の切り替えにも対応し、1秒ごとに更新されます。登録不要です。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="世界時計｜ロンドン・ニューヨークなど6都市の現在時刻と日本との時差 - Kantan Lab" />
+<meta property="og:description" content="東京・ロンドン・ニューヨーク・ロサンゼルス・ホノルル・シドニーの今の時刻と日付、日本との時差を無料で表示します。夏時間の切り替えにも対応し、1秒ごとに更新されます。登録不要です。" />
+<meta property="og:url" content="https://kantanlab.com/tools/worldclock/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="世界時計｜ロンドン・ニューヨークなど6都市の現在時刻と日本との時差 - Kantan Lab" />
+<meta name="twitter:description" content="東京・ロンドン・ニューヨーク・ロサンゼルス・ホノルル・シドニーの今の時刻と日付、日本との時差を無料で表示します。夏時間の切り替えにも対応し、1秒ごとに更新されます。登録不要です。" />
+<link rel="canonical" href="https://kantanlab.com/tools/worldclock/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "東京が12月3日15時のとき、ロンドンは何時ですか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ日の6時です。12月のロンドンは日本より9時間遅れているため、東京の15時から9時間を引いた6時になります。夏時間の時期（およそ3月下旬〜10月下旬）は時差が8時間になり、東京の15時はロンドンの7時です。"}}, {"@type": "Question", "name": "ニューヨークと日本の時差は何時間ですか？", "acceptedAnswer": {"@type": "Answer", "text": "冬の時期は14時間、夏時間の時期は13時間で、ニューヨークのほうが遅れています。たとえば東京が12月3日15時のとき、ニューヨークは同じ日の1時です。日付が前日になることもあります。"}}, {"@type": "Question", "name": "ホノルル（ハワイ）と日本の時差は何時間ですか？", "acceptedAnswer": {"@type": "Answer", "text": "19時間で、ホノルルのほうが遅れています。ハワイには夏時間がないため、1年を通して19時間です。東京が12月3日15時のとき、ホノルルは前日の20時です。"}}, {"@type": "Question", "name": "シドニーと日本の時差は何時間ですか？", "acceptedAnswer": {"@type": "Answer", "text": "シドニーのほうが進んでいます。南半球の夏にあたるおよそ10月〜4月は2時間、冬の時期は1時間進んでいます。東京が12月3日15時のとき、シドニーは同じ日の17時です。"}}, {"@type": "Question", "name": "夏時間とは何ですか？このページでは対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "夏時間は、日の長い時期に時計を1時間進める制度で、ロンドン・ニューヨーク・ロサンゼルス・シドニーなどで行われています。このページは表示のたびに今の時差を計算するため、夏時間の切り替えにも対応しています。切り替えの時期は国や地域によって違います。"}}, {"@type": "Question", "name": "表示される時刻は何をもとにしていますか？", "acceptedAnswer": {"@type": "Answer", "text": "お使いの端末の時刻をもとに、各都市の時刻を計算して表示しています。端末の時刻がずれていると、表示もその分ずれます。入力や登録は不要で、外部へ送られる情報はありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+table.datatbl{border-collapse:collapse;font-size:.85rem;width:100%}
+table.datatbl td,table.datatbl th{border:1px solid var(--line);padding:5px 9px;white-space:nowrap}
+table.datatbl th{background:var(--surface-2)}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 生活 › 世界時計</nav>
+
+<section class="panel" aria-label="世界時計">
+<h1>世界時計</h1>
+<p class="sub">東京・ロンドン・ニューヨーク・ロサンゼルス・ホノルル・シドニーの今の時刻と日付に加え、日本との時差の数字も並べて表示します。夏時間の切り替えにも対応し、1秒ごとに更新されます。</p>
+<p class="note">例：東京が12月3日15時のとき、ロンドンは同じ日の6時で、日本との時差は9時間です。</p>
+<div id="dtWorld"><div id="worldOut"></div><p class="note">あなたの端末の時刻をもとに、各都市の時刻を表示しています。時差は、あなたの端末の時刻をもとに、その場で計算しています。夏時間の切り替えにも対応しています。</p></div>
+</section>
+
+  <section class="panel" aria-label="日本との時差の早見表">
+    <h2>日本との時差の早見表</h2>
+    <p class="note">日本との時差は、夏時間のある都市では時期によって1時間変わります。マイナスは日本より遅れていること、プラスは進んでいることを表します。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>都市</th><th>12月ごろの時差</th><th>7月ごろの時差</th></tr>
+      <tr><td>東京</td><td>±0時間</td><td>±0時間</td></tr>
+      <tr><td>ロンドン</td><td>−9時間</td><td>−8時間</td></tr>
+      <tr><td>ニューヨーク</td><td>−14時間</td><td>−13時間</td></tr>
+      <tr><td>ロサンゼルス</td><td>−17時間</td><td>−16時間</td></tr>
+      <tr><td>ホノルル</td><td>−19時間</td><td>−19時間</td></tr>
+      <tr><td>シドニー</td><td>＋2時間</td><td>＋1時間</td></tr>
+    </table></div>
+    <p class="note">たとえば東京が12月3日15時のとき、ニューヨークは同じ日の1時、ホノルルは前日の20時、シドニーは同じ日の17時です。時差が大きい都市では、日付が前日や翌日になることがあります。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>このページを開くと、6つの都市の今の日付と時刻、日本との時差が表で表示されます。入力は不要です。</li>
+      <li>表示は1秒ごとに更新されます。「日本との時差」の欄で、その都市が日本より何時間進んでいるか・遅れているかが分かります。</li>
+      <li>海外の相手と連絡や会議の時刻を決めるときは、日付の欄もあわせて確かめてください。時差の大きい都市では日付が違うことがあります。</li>
+    </ol>
+    <h3>表示例</h3>
+    <p class="note">東京が12月3日15時の場合、ロンドンは同じ日の6時（時差−9時間）、ニューヨークは同じ日の1時（時差−14時間）、ロサンゼルスは前日の22時（時差−17時間）、ホノルルは前日の20時（時差−19時間）、シドニーは同じ日の17時（時差＋2時間）です。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>東京が12月3日15時のとき、ロンドンは何時ですか？</dt>
+      <dd>同じ日の6時です。12月のロンドンは日本より9時間遅れているため、東京の15時から9時間を引いた6時になります。夏時間の時期（およそ3月下旬〜10月下旬）は時差が8時間になり、東京の15時はロンドンの7時です。</dd>
+      <dt>ニューヨークと日本の時差は何時間ですか？</dt>
+      <dd>冬の時期は14時間、夏時間の時期は13時間で、ニューヨークのほうが遅れています。たとえば東京が12月3日15時のとき、ニューヨークは同じ日の1時です。日付が前日になることもあります。</dd>
+      <dt>ホノルル（ハワイ）と日本の時差は何時間ですか？</dt>
+      <dd>19時間で、ホノルルのほうが遅れています。ハワイには夏時間がないため、1年を通して19時間です。東京が12月3日15時のとき、ホノルルは前日の20時です。</dd>
+      <dt>シドニーと日本の時差は何時間ですか？</dt>
+      <dd>シドニーのほうが進んでいます。南半球の夏にあたるおよそ10月〜4月は2時間、冬の時期は1時間進んでいます。東京が12月3日15時のとき、シドニーは同じ日の17時です。</dd>
+      <dt>夏時間とは何ですか？このページでは対応していますか？</dt>
+      <dd>夏時間は、日の長い時期に時計を1時間進める制度で、ロンドン・ニューヨーク・ロサンゼルス・シドニーなどで行われています。このページは表示のたびに今の時差を計算するため、夏時間の切り替えにも対応しています。切り替えの時期は国や地域によって違います。</dd>
+      <dt>表示される時刻は何をもとにしていますか？</dt>
+      <dd>お使いの端末の時刻をもとに、各都市の時刻を計算して表示しています。端末の時刻がずれていると、表示もその分ずれます。入力や登録は不要で、外部へ送られる情報はありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../timecalc/">時間計算（勤務時間）</a>
+      <a href="../timer/">タイマー（カウントダウン）</a>
+      <a href="../age/">年齢計算（満年齢・干支）</a>
+      <a href="../stats/">統計・データ集計（平均・偏差値）</a>
+      <a href="../../#worldclock">トップページで世界時計を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
+</div>
+<script>
+function $(id) { return document.getElementById(id); }
+/* ---------- 世界時計（トップページと同じ計算） ---------- */
+const WORLD_CITIES = [['東京', 'Asia/Tokyo'], ['ロンドン', 'Europe/London'], ['ニューヨーク', 'America/New_York'], ['ロサンゼルス', 'America/Los_Angeles'], ['ホノルル', 'Pacific/Honolulu'], ['シドニー', 'Australia/Sydney']];
+function tzOffsetMin(tz, date){
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'}).formatToParts(date);
+  const get = t => Number(parts.find(p => p.type === t).value);
+  const asUTC = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
+  return Math.round((asUTC - date.getTime()) / 60000);
+}
+function fmtTimeDiff(min){
+  if(min === 0) return '±0時間';
+  const sign = min < 0 ? '−' : '＋';
+  const a = Math.abs(min);
+  const h = Math.floor(a / 60), m = a % 60;
+  return sign + h + '時間' + (m ? m + '分' : '');
+}
+function renderWorld(){
+  const now = new Date();
+  const tokyoOff = tzOffsetMin('Asia/Tokyo', now);
+  $('worldOut').innerHTML = '<div class="tblwrap"><table class="datatbl"><thead><tr><th>都市</th><th>日付</th><th>時刻</th><th>日本との時差</th></tr></thead><tbody>' +
+    WORLD_CITIES.map(([name, tz]) => {
+      const df = new Intl.DateTimeFormat('ja-JP', {timeZone: tz, month: 'numeric', day: 'numeric', weekday: 'short'});
+      const tf = new Intl.DateTimeFormat('ja-JP', {timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false});
+      const diff = tzOffsetMin(tz, now) - tokyoOff;
+      return '<tr><td>' + name + '</td><td>' + df.format(now) + '</td><td>' + tf.format(now) + '</td><td>' + fmtTimeDiff(diff) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+renderWorld();
+setInterval(() => { if(!$('dtWorld').hidden) renderWorld(); }, 1000);
+</script>
+</body>
+</html>
