@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>日付計算｜日数の差・何日後・営業日後・和暦変換 - Kantan Lab</title>
+<meta name="description" content="2つの日付の間の日数、◯日後・◯週間後・◯か月後・◯年後の日付と曜日、土日祝を除いた営業日の数と◯営業日後・前の日付、和暦への変換を計算できます。登録不要・無料で、入力は外部へ送られません。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kantan Lab" />
+<meta property="og:title" content="日付計算｜日数の差・何日後・営業日後・和暦変換 - Kantan Lab" />
+<meta property="og:description" content="2つの日付の間の日数、◯日後・◯週間後・◯か月後・◯年後の日付と曜日、土日祝を除いた営業日の数と◯営業日後・前の日付、和暦への変換を計算できます。登録不要・無料で、入力は外部へ送られません。" />
+<meta property="og:url" content="https://kantanlab.com/tools/date/" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="日付計算｜日数の差・何日後・営業日後・和暦変換 - Kantan Lab" />
+<meta name="twitter:description" content="2つの日付の間の日数、◯日後・◯週間後・◯か月後・◯年後の日付と曜日、土日祝を除いた営業日の数と◯営業日後・前の日付、和暦への変換を計算できます。登録不要・無料で、入力は外部へ送られません。" />
+<link rel="canonical" href="https://kantanlab.com/tools/date/" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2つの日付の間の日数はどう数えていますか？", "acceptedAnswer": {"@type": "Answer", "text": "主結果は開始日を含まない日数です。たとえば2026年1月1日から1月31日までは30日で、両端を含む日数31日と、週・か月への換算（4週間と2日、0か月30日）も結果の下に出ます。か月換算は暦どおりに数え、同じ日がない月は月末で区切ります。"}}, {"@type": "Question", "name": "100日後の日付はどう出せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「日付の加減」に切り替え、基準日と日数に100を入れてください。たとえば2026年12月5日から100日後は2027年3月15日（月曜日）です。◯日前は日数をマイナスにします。"}}, {"@type": "Question", "name": "1か月後はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じ日がない月は、その月の末日になります。たとえば1月31日の1か月後は2月28日（うるう年は2月29日）です。"}}, {"@type": "Question", "name": "営業日はどう数えていますか？", "acceptedAnswer": {"@type": "Answer", "text": "土曜日と日曜日を休みとして、開始日と終了日の両方を含めて数えます。「祝日も休みに含める」を選ぶと2025年〜2027年の祝日も休みになり、「年末年始も休みに含める」を選ぶと12月29日〜1月3日も休みになります。祝日はそれ以外の年は土日だけで計算します。"}}, {"@type": "Question", "name": "5営業日後の日付はどう出せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「◯営業日後・前の日付」で基準日と営業日数に5を入れてください。基準日は数えず、翌日から土日と祝日を除いて数えます。たとえば2026年12月15日（火曜日）の5営業日後は12月22日（火曜日）です。年末年始（12月29日〜1月3日）は、切り替えを選んだときだけ休みに含めます。"}}, {"@type": "Question", "name": "和暦への変換はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「和暦変換」に切り替えて西暦の日付を入れると令和・平成などの和暦が出ます。元号と年から西暦への変換もできます。"}}, {"@type": "Question", "name": "結果をコピーできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。日数の差・日付の加減・営業日の数・◯営業日後・前の日付のそれぞれの結果の下にある「結果をコピーする」ボタンで、基準日や日数、結果の日付と曜日だけをコピーできます。たとえば「2026年12月5日（土）の100日後は2027年3月15日（月）です。」のようにコピーされます。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した日付が外部に送信されたり保存されたりすることはありません。"}}]}
+</script>
+<style>
+:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+.sub{color:var(--ink-2);margin:0 0 18px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label,.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--accent)}
+.withunit{position:relative}
+.withunit input{padding-right:52px}
+.withunit .unit{position:absolute;right:14px;top:24px;transform:translateY(-50%);color:var(--ink-2);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .slabel{font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .svalue{font-size:20px;font-weight:700;margin-top:2px}
+.mono{font-family:ui-monospace,monospace}
+.tablescroll{overflow-x:auto}
+table.data{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+.note{font-size:13px;color:var(--ink-2);margin-top:16px}
+.note strong{color:var(--ink)}
+ol.steps{margin:0;padding-left:22px}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--ink-2)}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px;font-weight:700}
+footer{font-size:12px;color:var(--ink-2);text-align:center;margin-top:8px}
+footer a{color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border-radius:11px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-height:42px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.seg.wrap-fit button{flex:0 1 auto}@media(max-width:640px){.seg.grid2{display:grid;grid-template-columns:1fr 1fr}.seg.grid2 button{min-width:0;padding-left:6px;padding-right:6px}.seg.grid2 button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 2px)}.seg.grid2-sm button{font-size:min(12.5px,3.2vw);padding-left:2px;padding-right:2px}.seg.grid3{display:grid;grid-template-columns:1fr 1fr 1fr}.seg.grid3 button{min-width:0;padding-left:2px;padding-right:2px;font-size:min(13px,3vw);white-space:nowrap}.seg.grid32{display:grid;grid-template-columns:repeat(6,1fr)}.seg.grid32 button{grid-column:span 2;min-width:0;font-size:min(14px,3.4vw);white-space:nowrap;padding-left:2px;padding-right:2px}.seg.grid32 button:nth-child(n+4){grid-column:span 3}.seg.grid7{display:grid;grid-template-columns:repeat(12,1fr)}.seg.grid7 button{grid-column:span 3;min-width:0;padding-left:2px;padding-right:2px}.seg.grid7 button:nth-child(n+5){grid-column:span 4}}
+.seg.wrap-fit button{flex:0 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:11px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent-strong)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.plain{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.plain:hover{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.resultbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:2px}
+.result-big{font-size:34px;font-weight:600;line-height:1.25;word-break:break-all}
+.swaprow{display:flex;align-items:flex-end;gap:10px}
+.swaprow .grow{flex:1;min-width:0}
+.swapbtn{flex:none;width:48px;height:48px;border-radius:50%;margin-bottom:16px;padding:0}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 4px}
+.panelhead h1{margin:0}
+.panelhead .btn{flex:none}
+.chartbox{margin-top:16px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.over{color:var(--danger);font-weight:700}
+label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}label.field input,label.field select{margin-top:6px;font-weight:400}.stat .sval{display:block;font-size:20px;font-weight:700;margin-top:2px}.desc{color:var(--ink-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.stat .k{display:block;font-size:12px;font-weight:700;color:var(--ink-2)}
+.stat .v{display:block;font-size:20px;font-weight:700;margin-top:2px}
+input[type="time"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+table.datatbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.datatbl th,table.datatbl td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
+table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
+/*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}
+      /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
+      .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+      .seg button { min-width: 0; }
+      .seg.wrap-fit { grid-auto-flow: column; grid-auto-columns: minmax(0, 220px); grid-template-columns: none; justify-content: start; }
+      .chips .chip { flex: 1 1 90px; }
+      input[type="color"] { height: 48px; width: 100%; }
+      @media (max-width: 640px) {
+        .seg.wrap-fit button { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
+        table.data, table.datatbl { font-size: 12.5px; }
+        table.data th, table.data td, table.datatbl th, table.datatbl td { padding: 5px 4px; white-space: normal; }
+        table.data { table-layout: fixed; width: 100%; }
+        table.data td { overflow-wrap: anywhere; }
+      }
+
+      .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
+      input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
+      #devMode { grid-template-columns: repeat(3, 1fr); }
+    
+.chip{min-height:42px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:14px;font-weight:700}
+.presetrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;margin:14px 0 4px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0 14px;cursor:pointer}
+.chk input{width:20px;height:20px;flex:none}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSHHPD4M8Y');
+</script>
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb"><a href="../../">Kantan Lab</a> › 計算・変換 › 日付計算</nav>
+
+<section class="panel" aria-label="日付計算">
+<h1>日付計算</h1>
+            <p class="sub">2つの日付の間の日数や、◯日後の日付、営業日、和暦への変換を調べます。◯週間後・◯か月後・◯年後も選べます。◯日後の日付には曜日も表示し、営業日は祝日も休みに含められ、◯営業日後・前の日付も出せます。◯日前の日付も、日数をマイナスにして調べられます。</p>
+<p class="note">例：2026年1月1日から1月31日までは30日です。例：2026年12月5日から100日後は2027年3月15日（月曜日）です。</p>
+            <div class="seg grid3" id="dateMode">
+              <button data-dmode="diff" class="active">日数の差</button>
+              <button data-dmode="add">日付の加減</button>
+              <button data-dmode="wareki">和暦変換</button>
+            </div>
+
+            <div id="dateDiffBlock">
+              <div class="row2">
+                <div class="field">
+                  <label for="dateFrom">開始日</label>
+                  <input type="date" id="dateFrom" />
+                </div>
+                <div class="field">
+                  <label for="dateTo">終了日</label>
+                  <input type="date" id="dateTo" />
+                </div>
+              </div>
+              <div class="resultbox">
+                <div class="result-label">間の日数</div>
+                <div class="result-big mono" id="dateDiffOut">—</div>
+                <p class="note" id="dateDiffDetail" style="margin-top:6px"></p>
+                <div class="btnrow"><button class="btn ghost sm" id="dateDiffCopyBtn" type="button">結果をコピーする</button></div>
+              </div>
+              <p class="note">主結果は開始日を含まない日数です（例：今日から明日は1日）。結果の下に、両端を含む日数と、週・か月への換算も出ます。か月換算は暦どおりに数え、同じ日がない月は月末で区切ります。</p>
+            </div>
+
+            <div id="dateAddBlock" hidden>
+              <div class="seg" id="dateUnit" role="tablist" aria-label="単位">
+                <button data-dunit="day" class="active">日</button>
+                <button data-dunit="week">週間</button>
+                <button data-dunit="month">か月</button>
+                <button data-dunit="year">年</button>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="dateBase">基準日</label>
+                  <input type="date" id="dateBase" />
+                </div>
+                <div class="field">
+                  <label for="dateDays" id="dateDaysLabel">日数（マイナスで過去）</label>
+                  <div class="withunit"><input type="number" id="dateDays" value="100" step="1" inputmode="numeric" /><span class="unit" id="dateDaysUnit">日後</span></div>
+                </div>
+              </div>
+              <div class="presetrow" style="justify-content:flex-start" id="datePresets">
+                <button class="chip" data-unit="day" data-value="30">30日後</button>
+                <button class="chip" data-unit="day" data-value="90">90日後</button>
+                <button class="chip" data-unit="day" data-value="100">100日後</button>
+                <button class="chip" data-unit="day" data-value="180">180日後</button>
+                <button class="chip" data-unit="year" data-value="1">1年後</button>
+                <button class="chip" data-unit="day" data-value="-7">1週間前</button>
+              </div>
+              <div class="resultbox">
+                <div class="result-label">計算結果の日付</div>
+                <div class="result-big" id="dateAddOut">—</div>
+                <p class="note" id="dateAddDetail" style="margin-top:6px"></p>
+                <div class="btnrow"><button class="btn ghost sm" id="dateAddCopyBtn" type="button">結果をコピーする</button></div>
+              </div>
+              <p class="note">月や年で計算するとき、同じ日がない月はその月の末日になります（1月31日の1か月後は2月28日、うるう年は2月29日です）。</p>
+              <p class="note">52週間後（364日後）は、暦の1年後（365日後）とは1日ちがいます。</p>
+            </div>
+          
+<div id="dateWarekiBlock" hidden><div class="row"><div class="field"><label>西暦の日付</label><input type="date" id="wkDate"></div></div><div class="btnrow"><button class="btn" id="wkRun">和暦に直す</button></div><p class="note" id="wkOut"></p><div class="row"><div class="field"><label>元号</label><select id="wkEra"><option value="2019">令和</option><option value="1989">平成</option><option value="1926">昭和</option><option value="1912">大正</option><option value="1868">明治</option></select></div><div class="field"><label>年（元年は1）</label><input type="number" id="wkYear" value="7" min="1"></div><div class="field"><label>月</label><input type="number" id="wkMonth" value="1" min="1" max="12"></div><div class="field"><label>日</label><input type="number" id="wkDay" value="1" min="1" max="31"></div></div><div class="btnrow"><button class="btn" id="wkRun2">西暦に直す</button></div><p class="note" id="wkOut2"></p><p class="note">元号が始まった年は、途中からその元号になります（例：平成元年は1989年1月8日から）。</p></div>
+<p class="note">計算方法：2つの日付の差を日数として数えます。日付の加減では、基準日から日数を足し引きします。日数にマイナスを入れると、過去の日付が出ます。</p>
+
+<div style="margin-top:22px">
+<h3>営業日の計算</h3>
+<div class="row2">
+<div class="field"><label for="bizFrom">開始日</label><input type="date" id="bizFrom" /></div>
+<div class="field"><label for="bizTo">終了日</label><input type="date" id="bizTo" /></div>
+</div>
+<label class="chk"><input type="checkbox" id="bizHol" checked> 祝日も休みに含める（2025年〜2027年の祝日に対応）</label>
+<label class="chk"><input type="checkbox" id="bizYearEnd"> 年末年始（12月29日〜1月3日）も休みに含める</label>
+<div class="resultbox"><div class="result-label">営業日の数（開始日と終了日を含む）</div><div class="result-big mono" id="bizOut">—</div><div class="btnrow"><button class="btn ghost sm" id="bizCopyBtn" type="button">結果をコピーする</button></div></div>
+<p class="note">土曜日・日曜日を休みとして数えます。祝日の一覧は2025年〜2027年の分を用意しています。それ以外の年は土日だけで計算します。</p>
+<h3 style="margin-top:18px">◯営業日後・前の日付</h3>
+<div class="row2">
+<div class="field"><label for="bizAddBase">基準日</label><input type="date" id="bizAddBase" /></div>
+<div class="field"><label for="bizAddDays">営業日数（マイナスで過去）</label><div class="withunit"><input type="number" id="bizAddDays" value="5" step="1" inputmode="numeric" /><span class="unit">営業日後</span></div></div>
+</div>
+<label class="chk"><input type="checkbox" id="bizAddHol" checked> 祝日も休みに含める（2025年〜2027年の祝日に対応）</label>
+<label class="chk"><input type="checkbox" id="bizAddYearEnd"> 年末年始（12月29日〜1月3日）も休みに含める</label>
+<div class="resultbox"><div class="result-label">計算結果の日付</div><div class="result-big" id="bizAddOut">—</div><p class="note" id="bizAddDetail" style="margin-top:6px"></p><div class="btnrow"><button class="btn ghost sm" id="bizAddCopyBtn" type="button">結果をコピーする</button></div></div>
+<p class="note">基準日は数えず、翌日から土日（と祝日）を除いて数えます。たとえば2026年12月15日（火曜日）の5営業日後は12月22日（火曜日）です。0営業日後は基準日そのままで、基準日が土日祝でも変わりません。年末年始（12月29日〜1月3日）は、上の切り替えを選んだときだけ休みに含めます。たとえば2026年12月25日（金曜日）の5営業日後は、年末年始を休みに含めると2027年1月7日（木曜日）、含めないと1月4日（月曜日）です。</p>
+</div>
+</section>
+
+  <section class="panel" aria-label="今日から何日後・何営業日後の早見表">
+    <h2>今日から何日後・何営業日後の早見表</h2>
+    <p class="note" id="dateTableNote">今日を基準に、◯日後と◯営業日後の日付と曜日を並べています（基準の日は数えません）。別の日から数えたい場合は、上の「日付の加減」や「◯営業日後・前の日付」で基準日を変えてください。</p>
+    <div class="tablescroll"><table class="data">
+      <tr><th>日数</th><th>◯日後</th><th>◯営業日後</th></tr>
+      <tbody id="dateTableBody"></tbody>
+    </table></div>
+    <p class="note">営業日後は、今日を数えず、翌日から土曜日・日曜日と祝日（2025年〜2027年の祝日に対応）を除いて数えています。年末年始（12月29日〜1月3日）は休みに含めていません。</p>
+  </section>
+
+  <section class="panel" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol class="steps">
+      <li>日数の差は、開始日と終了日を入れると自動で表示されます。主結果は開始日を含まない日数で、結果の下に両端を含む日数と週・か月への換算も出ます。</li>
+      <li>◯日後の日付は「日付の加減」に切り替え、基準日と日数を入れます。週間・か月・年にも切り替えられ、◯日前はマイナスにします。</li>
+      <li>営業日の数は、下の「営業日の計算」で開始日と終了日を入れます。土日を休みとし、祝日（2025年〜2027年）や年末年始（12月29日〜1月3日）も休みに含められます。</li>
+      <li>◯営業日後の日付は、「◯営業日後・前の日付」で基準日と営業日数を入れます。基準日は数えず、翌日から土日（と祝日・年末年始）を除いて数えます。◯営業日前はマイナスにします。</li>
+      <li>和暦は「和暦変換」に切り替えて、西暦の日付から和暦へ、元号と年から西暦へ変換できます。</li>
+      <li>今日から7・10・14・20・30・60・90・100日後と、同じ日数の営業日後は、下の早見表でそのまま確認できます（開いた日で自動で変わります）。</li>
+    </ol>
+    <h3>入力例</h3>
+    <p class="note">2026年1月1日から1月31日までは30日（両端を含むと31日、4週間と2日、0か月30日）です。2026年12月5日から100日後は2027年3月15日（月曜日）です。入力した日付は外部へ送られず、計算は端末の中だけで行われます。</p>
+  </section>
+
+  <section class="panel" aria-label="よくある質問">
+    <h2>よくある質問</h2>
+    <dl class="faq">
+      <dt>2つの日付の間の日数はどう数えていますか？</dt>
+      <dd>主結果は開始日を含まない日数です。たとえば2026年1月1日から1月31日までは30日で、両端を含む日数31日と、週・か月への換算（4週間と2日、0か月30日）も結果の下に出ます。か月換算は暦どおりに数え、同じ日がない月は月末で区切ります。</dd>
+      <dt>100日後の日付はどう出せばよいですか？</dt>
+      <dd>「日付の加減」に切り替え、基準日と日数に100を入れてください。たとえば2026年12月5日から100日後は2027年3月15日（月曜日）です。◯日前は日数をマイナスにします。</dd>
+      <dt>1か月後はどう計算していますか？</dt>
+      <dd>同じ日がない月は、その月の末日になります。たとえば1月31日の1か月後は2月28日（うるう年は2月29日）です。</dd>
+      <dt>営業日はどう数えていますか？</dt>
+      <dd>土曜日と日曜日を休みとして、開始日と終了日の両方を含めて数えます。「祝日も休みに含める」を選ぶと2025年〜2027年の祝日も休みになり、「年末年始も休みに含める」を選ぶと12月29日〜1月3日も休みになります。祝日はそれ以外の年は土日だけで計算します。</dd>
+      <dt>5営業日後の日付はどう出せばよいですか？</dt>
+      <dd>「◯営業日後・前の日付」で基準日と営業日数に5を入れてください。基準日は数えず、翌日から土日と祝日を除いて数えます。たとえば2026年12月15日（火曜日）の5営業日後は12月22日（火曜日）です。◯営業日前はマイナスにします。年末年始（12月29日〜1月3日）は、切り替えを選んだときだけ休みに含めます。</dd>
+      <dt>和暦への変換はできますか？</dt>
+      <dd>できます。「和暦変換」に切り替えて西暦の日付を入れると令和・平成などの和暦が出ます。元号と年から西暦への変換もできます。</dd>
+      <dt>結果をコピーできますか？</dt>
+      <dd>できます。日数の差・日付の加減・営業日の数・◯営業日後・前の日付のそれぞれの結果の下にある「結果をコピーする」ボタンで、基準日や日数、結果の日付と曜日だけをコピーできます。たとえば「2026年12月5日（土）の100日後は2027年3月15日（月）です。」のようにコピーされます。</dd>
+      <dt>入力した内容が外部に送られることはありますか？</dt>
+      <dd>ありません。計算はすべてお使いの端末の中で行われ、入力した日付が外部に送信されたり保存されたりすることはありません。</dd>
+    </dl>
+  </section>
+
+  <section class="panel" aria-label="関連ツール">
+    <h2>関連ツール</h2>
+    <div class="rel">
+      <a href="../age/">年齢計算（満年齢・干支）</a>
+      <a href="../timecalc/">時間の計算（時刻の差・勤務時間）</a>
+      <a href="../timer/">タイマー（カウントダウン）</a>
+      <a href="../worldclock/">世界時計（都市の現在時刻）</a>
+      <a href="../salary/">年収・時給換算（月給から時給）</a>
+      <a href="../../#date">トップページで日付計算を開く</a>
+      <a href="../../">ツール一覧へ</a>
+    </div>
+  </section>
+
+  <footer><a href="../../">Kantan Lab</a>｜<a href="../../privacy.html">プライバシーポリシー</a>｜<a href="../../terms.html">利用条件</a></footer>
+</div>
+<script>
+function $(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString('ja-JP');}
+function segWire(id,attr,cb){var box=$(id);if(!box)return;var btns=box.querySelectorAll('button');btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('active',x===b);});cb(b.getAttribute(attr));});});}
+function copyText(text, btn) {
+  function flash(label, ms) {
+    if (!btn) return;
+    if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
+    btn.textContent = label;
+    btn._copyTimer = setTimeout(function(){ btn.textContent = btn._copyOrig; btn._copyTimer = null; }, ms);
+  }
+  function done() { flash('コピーしました ✓', 1500); }
+  function fail() { flash('コピーできませんでした', 2500); }
+  if (!text) { flash('コピーする内容がありません', 2500); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+    document.body.removeChild(ta);
+  }
+}
+/* ---------- 日付計算 ---------- */
+segWire('dateMode', 'data-dmode', function(m){
+  $('dateDiffBlock').hidden = m !== 'diff';
+  $('dateAddBlock').hidden = m !== 'add';
+  $('dateWarekiBlock').hidden = m !== 'wareki';
+});
+var WD = ['日', '月', '火', '水', '木', '金', '土'];
+function parseDateInput(v) {
+  if (!v) return null;
+  var p = v.split('-');
+  return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+}
+function fmtDate(d) {
+  return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WD[d.getDay()] + '）';
+}
+function todayStr() {
+  var d = new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+var dateDiffCopyText = '', dateAddCopyText = '', bizCopyText = '', bizAddCopyText = '';
+function updateDateDiff() {
+  var a = parseDateInput($('dateFrom').value);
+  var b = parseDateInput($('dateTo').value);
+  if (!a || !b) { $('dateDiffOut').textContent = '—'; $('dateDiffDetail').textContent = ''; dateDiffCopyText = ''; $('dateDiffCopyBtn').disabled = true; return; }
+  var days = Math.round((b - a) / 86400000);
+  $('dateDiffOut').textContent = num(Math.abs(days)) + ' 日' + (days < 0 ? '（逆向き）' : '');
+  var absDays = Math.abs(days);
+  var weeks = Math.floor(absDays / 7), rest = absDays % 7;
+  var lo = days < 0 ? b : a, hi = days < 0 ? a : b;
+  var months = (hi.getFullYear() - lo.getFullYear()) * 12 + (hi.getMonth() - lo.getMonth());
+  if (addMonthsClamped(lo, months) > hi) months--;
+  var monthRest = Math.round((hi - addMonthsClamped(lo, months)) / 86400000);
+  var ym = months >= 12 ? Math.floor(months / 12) + '年' + (months % 12) + 'か月' : months + 'か月';
+  dateDiffCopyText = fmtDate(a) + 'から' + fmtDate(b) + 'までは' + num(absDays) + '日です（開始日を含まない日数。両端を含むと' + num(absDays + 1) + '日、' + num(weeks) + '週間と' + rest + '日、' + ym + monthRest + '日' + (days < 0 ? '。終了日が開始日より前です' : '') + '）。';
+  $('dateDiffCopyBtn').disabled = false;
+  $('dateDiffDetail').textContent = fmtDate(a) + ' から ' + fmtDate(b) + ' まで（開始日を含まない）。両端を含むと ' + num(absDays + 1) + ' 日です。週に直すと ' + num(weeks) + ' 週間と ' + rest + ' 日、か月に直すと ' + ym + monthRest + ' 日です。';
+}
+var dateUnit = 'day';
+var DATE_UNIT_LABELS = {day:'日数（マイナスで過去）', week:'週数（マイナスで過去）', month:'か月数（マイナスで過去）', year:'年数（マイナスで過去）'};
+var DATE_UNIT_SUFFIX = {day:'日後', week:'週間後', month:'か月後', year:'年後'};
+var DATE_UNIT_DEFAULTS = {day:100, week:2, month:3, year:1};
+var DATE_PRESETS = {
+  day: [['day',30,'30日後'],['day',90,'90日後'],['day',100,'100日後'],['day',180,'180日後'],['year',1,'1年後'],['day',-7,'1週間前']],
+  week: [['week',1,'1週間後'],['week',2,'2週間後'],['week',4,'4週間後'],['week',12,'12週間後'],['week',52,'52週間後']],
+  month: [['month',1,'1か月後'],['month',3,'3か月後'],['month',6,'6か月後'],['month',12,'12か月後']],
+  year: [['year',1,'1年後'],['year',2,'2年後'],['year',3,'3年後'],['year',5,'5年後'],['year',10,'10年後']]
+};
+function addMonthsClamped(base, months) {
+  var m = base.getMonth() + months;
+  var ty = base.getFullYear() + Math.floor(m / 12);
+  var tm = ((m % 12) + 12) % 12;
+  var last = new Date(ty, tm + 1, 0).getDate();
+  return new Date(ty, tm, Math.min(base.getDate(), last));
+}
+function updateDateAdd() {
+  var base = parseDateInput($('dateBase').value);
+  var n = parseInt($('dateDays').value, 10);
+  if (!base || isNaN(n)) { $('dateAddOut').textContent = '—'; $('dateAddDetail').textContent = ''; dateAddCopyText = ''; $('dateAddCopyBtn').disabled = true; return; }
+  var d;
+  if (dateUnit === 'week') d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + n * 7);
+  else if (dateUnit === 'month') d = addMonthsClamped(base, n);
+  else if (dateUnit === 'year') d = addMonthsClamped(base, n * 12);
+  else d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + n);
+  $('dateAddOut').textContent = fmtDate(d);
+  var diff = Math.round((d - base) / 86400000);
+  dateAddCopyText = n === 0 ? '基準日' + fmtDate(base) + 'と同じ日です。' : fmtDate(base) + 'の' + num(Math.abs(n)) + {day:'日', week:'週間', month:'か月', year:'年'}[dateUnit] + (n > 0 ? '後' : '前') + 'は' + fmtDate(d) + 'です。';
+  $('dateAddCopyBtn').disabled = false;
+  $('dateAddDetail').textContent = diff === 0 ? '基準日と同じ日です。' : (diff > 0 ? '基準日から' + num(diff) + '日後です。' : '基準日から' + num(-diff) + '日前です。');
+}
+function bindDatePresetChip(chip) {
+  chip.addEventListener('click', function(){
+    setDateUnit(chip.getAttribute('data-unit'), false);
+    $('dateDays').value = chip.getAttribute('data-value');
+    updateDateAdd();
+  });
+}
+function renderDatePresets() {
+  var box = $('datePresets');
+  box.innerHTML = '';
+  DATE_PRESETS[dateUnit].forEach(function(p){
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button';
+    b.setAttribute('data-unit', p[0]); b.setAttribute('data-value', p[1]);
+    b.textContent = p[2];
+    bindDatePresetChip(b);
+    box.appendChild(b);
+  });
+}
+function setDateUnit(u, resetValue) {
+  dateUnit = u;
+  Array.prototype.forEach.call(document.querySelectorAll('#dateUnit button'), function(x){ x.classList.toggle('active', x.getAttribute('data-dunit') === u); });
+  $('dateDaysLabel').textContent = DATE_UNIT_LABELS[u];
+  $('dateDaysUnit').textContent = DATE_UNIT_SUFFIX[u];
+  if (resetValue) $('dateDays').value = DATE_UNIT_DEFAULTS[u];
+  renderDatePresets();
+  updateDateAdd();
+}
+$('dateFrom').value = todayStr();
+var plus30 = new Date(); plus30.setDate(plus30.getDate() + 30);
+function p2(n) { return (n < 10 ? '0' : '') + n; }
+$('dateTo').value = plus30.getFullYear() + '-' + p2(plus30.getMonth() + 1) + '-' + p2(plus30.getDate());
+$('dateBase').value = todayStr();
+$('dateFrom').addEventListener('change', updateDateDiff);
+$('dateFrom').addEventListener('input', updateDateDiff);
+$('dateTo').addEventListener('change', updateDateDiff);
+$('dateTo').addEventListener('input', updateDateDiff);
+$('dateBase').addEventListener('change', updateDateAdd);
+$('dateDays').addEventListener('input', updateDateAdd);
+Array.prototype.forEach.call(document.querySelectorAll('#datePresets .chip'), bindDatePresetChip);
+segWire('dateUnit', 'data-dunit', function(u){ setDateUnit(u, true); });
+updateDateDiff();
+updateDateAdd();
+
+$('wkDate').value = todayStr();
+$('wkRun').addEventListener('click', () => {
+  const d = parseDateInput($('wkDate').value);
+  if(!d){ $('wkOut').textContent = '日付を選んでください'; return; }
+  const f = new Intl.DateTimeFormat('ja-JP-u-ca-japanese', {era: 'long', year: 'numeric', month: 'long', day: 'numeric'});
+  $('wkOut').textContent = $('wkDate').value + ' は ' + f.format(d) + ' です';
+});
+$('wkRun2').addEventListener('click', () => {
+  const base = parseInt($('wkEra').value, 10);
+  const y = base + (parseInt($('wkYear').value, 10) || 1) - 1;
+  const m = parseInt($('wkMonth').value, 10) || 1;
+  const dd = parseInt($('wkDay').value, 10) || 1;
+  $('wkOut2').textContent = '西暦 ' + y + '年' + m + '月' + dd + '日 です';
+});
+
+/* ---------- 日付計算の追加（営業日） ---------- */
+var HOLIDAYS_JP = {};
+['2025-01-01','2025-01-13','2025-02-11','2025-02-23','2025-02-24','2025-03-20','2025-04-29','2025-05-03','2025-05-04','2025-05-05','2025-05-06','2025-07-21','2025-08-11','2025-09-15','2025-09-23','2025-10-13','2025-11-03','2025-11-23','2025-11-24',
+ '2026-01-01','2026-01-12','2026-02-11','2026-02-23','2026-03-20','2026-04-29','2026-05-03','2026-05-04','2026-05-05','2026-05-06','2026-07-20','2026-08-11','2026-09-21','2026-09-22','2026-09-23','2026-10-12','2026-11-03','2026-11-23',
+ '2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23'].forEach(function(d){ HOLIDAYS_JP[d] = 1; });
+function bizKey(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+function bizYearEnd(d){ var m = d.getMonth() + 1, day = d.getDate(); return (m === 12 && day >= 29) || (m === 1 && day <= 3); }
+function bizRun(){
+  var a = parseDateInput($('bizFrom').value), b = parseDateInput($('bizTo').value);
+  if(!a || !b){ $('bizOut').textContent = '—'; bizCopyText = ''; $('bizCopyBtn').disabled = true; return; }
+  if(a > b){ var t = a; a = b; b = t; }
+  var days = Math.round((b - a) / 86400000);
+  if(days > 3660){ $('bizOut').textContent = '期間が長すぎます'; bizCopyText = ''; $('bizCopyBtn').disabled = true; return; }
+  var useHol = $('bizHol').checked, useYearEnd = $('bizYearEnd').checked, count = 0;
+  for(var i = 0; i <= days; i++){
+    var d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i);
+    var w = d.getDay();
+    if(w === 0 || w === 6) continue;
+    if(useHol && HOLIDAYS_JP[bizKey(d)]) continue;
+    if(useYearEnd && bizYearEnd(d)) continue;
+    count++;
+  }
+  $('bizOut').textContent = count + '日';
+  bizCopyText = fmtDate(a) + 'から' + fmtDate(b) + 'までの営業日は' + count + '日です（開始日と終了日を含み、土日' + (useHol ? 'と祝日' : '') + (useYearEnd ? 'と年末年始（12月29日〜1月3日）' : '') + 'を除いて数えています）。';
+  $('bizCopyBtn').disabled = false;
+}
+(function(){ var t = new Date(); $('bizFrom').value = bizKey(t); $('bizTo').value = bizKey(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 7)); })();
+['bizFrom', 'bizTo', 'bizHol', 'bizYearEnd'].forEach(function(id){ $(id).addEventListener('input', bizRun); $(id).addEventListener('change', bizRun); });
+bizRun();
+function bizAddRun(){
+  var base = parseDateInput($('bizAddBase').value);
+  var n = parseInt($('bizAddDays').value, 10);
+  if(!base || isNaN(n)){ $('bizAddOut').textContent = '—'; $('bizAddDetail').textContent = ''; bizAddCopyText = ''; $('bizAddCopyBtn').disabled = true; return; }
+  if(Math.abs(n) > 3660){ $('bizAddOut').textContent = '営業日数が大きすぎます'; $('bizAddDetail').textContent = ''; bizAddCopyText = ''; $('bizAddCopyBtn').disabled = true; return; }
+  var useHol = $('bizAddHol').checked, useYearEnd = $('bizAddYearEnd').checked;
+  var step = n >= 0 ? 1 : -1, rest = Math.abs(n);
+  var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  while(rest > 0){
+    d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + step);
+    var w = d.getDay();
+    if(w === 0 || w === 6) continue;
+    if(useHol && HOLIDAYS_JP[bizKey(d)]) continue;
+    if(useYearEnd && bizYearEnd(d)) continue;
+    rest--;
+  }
+  var youbi = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'][d.getDay()];
+  $('bizAddOut').textContent = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + youbi + '）';
+  var baseYoubi = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'][base.getDay()];
+  $('bizAddDetail').textContent = base.getFullYear() + '年' + (base.getMonth() + 1) + '月' + base.getDate() + '日（' + baseYoubi + '）の' + Math.abs(n) + '営業日' + (n >= 0 ? '後' : '前') + 'です（基準日は数えず、土日' + (useHol ? 'と祝日' : '') + (useYearEnd ? 'と年末年始（12月29日〜1月3日）' : '') + 'を除いて数えています）';
+  bizAddCopyText = $('bizAddDetail').textContent + '。';
+  $('bizAddCopyBtn').disabled = false;
+}
+(function(){ $('bizAddBase').value = bizKey(new Date()); })();
+['bizAddBase', 'bizAddDays', 'bizAddHol', 'bizAddYearEnd'].forEach(function(id){ $(id).addEventListener('input', bizAddRun); $(id).addEventListener('change', bizAddRun); });
+bizAddRun();
+$('dateDiffCopyBtn').addEventListener('click', function(){ copyText(dateDiffCopyText, this); });
+$('dateAddCopyBtn').addEventListener('click', function(){ copyText(dateAddCopyText, this); });
+$('bizCopyBtn').addEventListener('click', function(){ copyText(bizCopyText, this); });
+$('bizAddCopyBtn').addEventListener('click', function(){ copyText(bizAddCopyText, this); });
+
+
+/* 今日から何日後・何営業日後の早見表 */
+(function(){
+  var days=[7,10,14,20,30,60,90,100];
+  var t=new Date(); var base=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  $('dateTableNote').textContent='今日（'+fmtDate(base)+'）を基準に、◯日後と◯営業日後の日付と曜日を並べています（基準の日は数えません）。別の日から数えたい場合は、上の「日付の加減」や「◯営業日後・前の日付」で基準日を変えてください。';
+  function bizAfter(n){
+    var rest=n, d=new Date(base.getFullYear(),base.getMonth(),base.getDate());
+    while(rest>0){
+      d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
+      var w=d.getDay();
+      if(w===0||w===6) continue;
+      if(HOLIDAYS_JP[bizKey(d)]) continue;
+      rest--;
+    }
+    return d;
+  }
+  $('dateTableBody').innerHTML=days.map(function(n){
+    var d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+n);
+    return '<tr><td>'+n+'</td><td>'+fmtDate(d)+'</td><td>'+fmtDate(bizAfter(n))+'</td></tr>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

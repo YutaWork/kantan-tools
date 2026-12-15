@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://kantanlab.com/tools/denki/" />
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "月の電気料金はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "基本料金＋（1kWhあたりの単価＋再生可能エネルギーの賦課金）×使用量（kWh）で計算しています。たとえば使用量300kWh・基本料金950円・単価31円・賦課金4.18円なら、950＋（31＋4.18）×300＝11,504円です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は含まれません。"}}, {"@type": "Question", "name": "家電の電気代はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "消費電力（W）÷1000×1日の使用時間×1か月の使用日数で使用量（kWh）を出し、1kWhあたりの単価を掛けています。たとえば1,000Wの家電を1日3時間・30日使うと使用量は90kWhで、単価31円なら電気代は2,790円です。"}}, {"@type": "Question", "name": "1kWhあたりの単価31円は何の目安ですか？", "acceptedAnswer": {"@type": "Answer", "text": "家電の電気代の目安として使われている単価（家電公取協の目安単価31円/kWh、税込）を初期値にしています。実際の単価は契約する電力会社や料金の段階で変わるため、検針票や契約内容に合わせて単価の欄を変えてください。"}}, {"@type": "Question", "name": "再生可能エネルギーの賦課金とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "再生可能エネルギーの買い取り費用を、電気の使用量に応じて負担する金額で、使用量1kWhごとに加算されます。初期値の4.18円/kWhは2026年度の単価です。年度で変わるため、検針票の金額に合わせて変えてください。"}}, {"@type": "Question", "name": "エアコンの電気代を計算するにはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「家電の電気代」に切り替え、エアコンの消費電力（W）・1日の使用時間・1か月の使用日数を入れてください。たとえば消費電力800Wを1日8時間・30日使うと使用量は192kWhで、単価31円なら電気代は5,952円です。エアコンは運転の強さで消費電力が変わるため、目安としてご覧ください。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した内容が外部に送信されたり保存されたりすることはありません。金額は契約内容によって変わるため、あくまで目安です。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "月の電気料金はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "基本料金＋（1kWhあたりの単価＋再生可能エネルギーの賦課金）×使用量（kWh）で計算しています。たとえば使用量300kWh・基本料金950円・単価31円・賦課金4.18円なら、950＋（31＋4.18）×300＝11,504円です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は含まれません。"}}, {"@type": "Question", "name": "家電の電気代はどう計算していますか？", "acceptedAnswer": {"@type": "Answer", "text": "消費電力（W）÷1000×1日の使用時間×1か月の使用日数で使用量（kWh）を出し、1kWhあたりの単価を掛けています。たとえば1,000Wの家電を1日3時間・30日使うと使用量は90kWhで、単価31円なら電気代は2,790円です。"}}, {"@type": "Question", "name": "家電の電気代の1時間・1日・1年の金額はどう出していますか？", "acceptedAnswer": {"@type": "Answer", "text": "1時間あたりは消費電力（W）÷1000で使用量（kWh）を出し、1日はそれに1日の使用時間を、1か月はさらに1か月の使用日数を掛けています。1年は同じ1日の使い方を365日続けた場合です。たとえば1,000Wの家電を1日3時間・30日使うと、単価31円では1時間あたり約31円、1日約93円、1か月約2,790円、1年約33,945円です。金額は1時間・1日は小数第1位まで、1か月・1年は1円単位に四捨五入した目安です。"}}, {"@type": "Question", "name": "買い替え前後の電気代の差はどう比べますか？", "acceptedAnswer": {"@type": "Answer", "text": "家電の電気代で、今の家電の消費電力（W）と買い替え後の消費電力（W・任意）を入れると、同じ1日の使用時間・1か月の使用日数・単価で、1か月と1年（同じ使い方を365日）の電気代と差を表示します。たとえば今の家電1,000W・買い替え後600Wを1日3時間・30日使うと、単価31円では今の家電は1か月約2,790円・1年約33,945円、買い替え後は1か月約1,674円・1年約20,367円で、1か月約1,116円・1年約13,578円安くなる目安です。本体の価格や使い方の変化は含まず、回収できる年数は断定しません。"}}, {"@type": "Question", "name": "「計算する」を押さないと結果は出ませんか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。数字を入れたり変えたりするたびに、その場で計算し直して結果を表示します。「計算する」ボタンも残してあります。空欄にしたり負の数を入れたりすると、前の結果は消えて案内が出ます。買い替え後の消費電力（任意）を変えたときも、差の表示がその場で変わります。"}}, {"@type": "Question", "name": "家電にアンペア（A）しか書かれていないときはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「家電の電気代」で電流（A）と電圧（100Vまたは200V）を入れると、消費電力の目安（電圧×電流。100Vならアンペア×100）が出ます。たとえば100Vで10Aなら約1,000Wです。「目安を消費電力の欄に入れる」を押すと、その値で電気代を計算します。定格電流は大きめの値のことがあり、実際の消費電力は運転の状態などでずれるため目安です。消費電力（W）の表示があるときはそちらを優先してください。"}}, {"@type": "Question", "name": "結果をコピーできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。計算のあとに「結果をコピーする」を押すと、条件と使用量・金額と、概算であることをまとめた文をコピーできます。たとえば家電の電気代では、消費電力1,000W・1日3時間・1か月30日・単価31円/kWhで、使用量は1か月90kWh、電気代の目安は1か月約2,790円・1年約33,945円です。買い替え後の消費電力を入れている場合は、買い替え後の金額と差も入ります。空欄や負数のときはコピーできません。"}}, {"@type": "Question", "name": "1kWhあたりの単価31円は何の目安ですか？", "acceptedAnswer": {"@type": "Answer", "text": "家電の電気代の目安として使われている単価（家電公取協の目安単価31円/kWh、税込）を初期値にしています。実際の単価は契約する電力会社や料金の段階で変わるため、検針票や契約内容に合わせて単価の欄を変えてください。"}}, {"@type": "Question", "name": "再生可能エネルギーの賦課金とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "再生可能エネルギーの買い取り費用を、電気の使用量に応じて負担する金額で、使用量1kWhごとに加算されます。初期値の4.18円/kWhは2026年度の単価です。年度で変わるため、検針票の金額に合わせて変えてください。"}}, {"@type": "Question", "name": "エアコンの電気代を計算するにはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「家電の電気代」に切り替え、エアコンの消費電力（W）・1日の使用時間・1か月の使用日数を入れてください。たとえば消費電力800Wを1日8時間・30日使うと使用量は192kWhで、単価31円なら電気代は5,952円です。エアコンは運転の強さで消費電力が変わるため、目安としてご覧ください。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した内容が外部に送信されたり保存されたりすることはありません。金額は契約内容によって変わるため、あくまで目安です。"}}]}
 </script>
 <style>
 :root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
@@ -132,7 +132,7 @@ table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
 <h1>電気料金の試算</h1>
 <p class="sub">月の電気料金の目安と、エアコンや冷蔵庫など家電ごとの電気代を計算します。自分の基本料金・1kWhあたりの単価・再エネ賦課金を入れて試算できます。金額は契約内容によって変わるため目安です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は計算に含まれません。</p>
 <p class="note">例：1,000Wの家電を1日3時間・30日使うと、使用量は90kWh、単価31円なら電気代は2,790円です。</p>
-<div class="seg" id="dkMode"><button data-mode="bill" class="active">月の電気料金</button><button data-mode="appliance">家電の電気代</button></div><div id="dkBill"><div class="row"><div class="field"><label>使用量（kWh）</label><input type="number" id="dkKwh" value="300" step="1"></div><div class="field"><label>基本料金（円）</label><input type="number" id="dkBase" value="950"></div></div><div class="row"><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="dkUnit" value="31" step="0.01"></div><div class="field"><label>再生可能エネルギーの賦課金（円/kWh）</label><input type="number" id="dkLevy" value="4.18" step="0.01"></div></div><div class="btnrow"><button class="btn" id="dkRun">計算する</button></div></div><div id="dkAppliance" hidden><div class="row"><div class="field"><label>消費電力（W）</label><input type="number" id="daW" value="1000"></div><div class="field"><label>1日の使用時間</label><input type="number" id="daH" value="3" step="0.1"></div></div><div class="row"><div class="field"><label>1か月の使用日数</label><input type="number" id="daDays" value="30"></div><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="daUnit" value="31" step="0.01"></div></div><div class="btnrow"><button class="btn" id="daRun">計算する</button></div></div><div class="statgrid"><div class="stat"><span class="k">電気代の目安</span><span class="v" id="dkCost">-</span></div><div class="stat"><span class="k">使用量</span><span class="v" id="dkUse">-</span></div></div><p class="note" id="dkNote"></p>
+<div class="seg" id="dkMode"><button data-mode="bill" class="active">月の電気料金</button><button data-mode="appliance">家電の電気代</button></div><div id="dkBill"><div class="row"><div class="field"><label>使用量（kWh）</label><input type="number" id="dkKwh" value="300" step="1"></div><div class="field"><label>基本料金（円）</label><input type="number" id="dkBase" value="950"></div></div><div class="row"><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="dkUnit" value="31" step="0.01"></div><div class="field"><label>再生可能エネルギーの賦課金（円/kWh）</label><input type="number" id="dkLevy" value="4.18" step="0.01"></div></div><div class="btnrow"><button class="btn" id="dkRun">計算する</button></div></div><div id="dkAppliance" hidden><div class="row"><div class="field"><label>消費電力（W）</label><input type="number" id="daW" value="1000"></div><div class="field"><label>1日の使用時間</label><input type="number" id="daH" value="3" step="0.1"></div></div><div class="row"><div class="field"><label>1か月の使用日数</label><input type="number" id="daDays" value="30"></div><div class="field"><label>1kWhあたりの単価（円）</label><input type="number" id="daUnit" value="31" step="0.01"></div></div><div class="row"><div class="field"><label>買い替え後の消費電力（W・任意）</label><input type="number" id="daW2" placeholder="例：600"></div></div><div class="row"><div class="field"><label>電流（A・アンペア、任意）</label><input type="number" id="daAmp" placeholder="例：10" step="0.1" min="0"></div><div class="field"><label>電圧（V）</label><select id="daVolt"><option value="100" selected>100V（一般のコンセント）</option><option value="200">200V（エアコンなど）</option></select></div></div><p class="note" id="daAmpNote">家電に消費電力（W）の表示がなく電流（A）だけが書かれているときは、電流と電圧を入れると消費電力の目安（電圧×電流。100Vならアンペア×100）が出ます。実際の消費電力は運転の状態などでずれるため目安です。Wの表示があるときはそちらを優先してください。</p><div class="btnrow"><button class="btn ghost sm" id="daAmpApply" type="button" disabled>目安を消費電力の欄に入れる</button></div><p class="note">買い替え後の消費電力を入れると、同じ使い方で電気代の差（1か月・1年）を比べます。空欄のままなら今までどおりです。</p><div class="btnrow"><button class="btn" id="daRun">計算する</button></div></div><div class="statgrid"><div class="stat"><span class="k">電気代の目安</span><span class="v" id="dkCost">-</span></div><div class="stat"><span class="k">使用量</span><span class="v" id="dkUse">-</span></div></div><p class="note" id="dkNote"></p><p class="note" id="dkBreak"></p><p class="note" id="dkCompare"></p><div class="btnrow"><button class="btn ghost sm" id="dkCopyBtn" type="button" disabled>結果をコピーする</button></div><p class="note">コピーされる文には、条件と使用量・金額と、概算であることだけが入ります。</p>
 </section>
 
   <section class="panel" aria-label="使用量別の電気料金の早見表">
@@ -167,6 +167,16 @@ table.datatbl th:first-child,table.datatbl td:first-child{text-align:left}
       <dd>基本料金＋（1kWhあたりの単価＋再生可能エネルギーの賦課金）×使用量（kWh）で計算しています。たとえば使用量300kWh・基本料金950円・単価31円・賦課金4.18円なら、950＋（31＋4.18）×300＝11,504円です。燃料費の調整額や時間帯別の料金など、入力欄にない料金は含まれません。</dd>
       <dt>家電の電気代はどう計算していますか？</dt>
       <dd>消費電力（W）÷1000×1日の使用時間×1か月の使用日数で使用量（kWh）を出し、1kWhあたりの単価を掛けています。たとえば1,000Wの家電を1日3時間・30日使うと使用量は90kWhで、単価31円なら電気代は2,790円です。</dd>
+      <dt>家電の電気代の1時間・1日・1年の金額はどう出していますか？</dt>
+      <dd>1時間あたりは消費電力（W）÷1000で使用量（kWh）を出し、1日はそれに1日の使用時間を、1か月はさらに1か月の使用日数を掛けています。1年は同じ1日の使い方を365日続けた場合です。たとえば1,000Wの家電を1日3時間・30日使うと、単価31円では1時間あたり約31円、1日約93円、1か月約2,790円、1年約33,945円です。金額は1時間・1日は小数第1位まで、1か月・1年は1円単位に四捨五入した目安です。</dd>
+      <dt>買い替え前後の電気代の差はどう比べますか？</dt>
+      <dd>家電の電気代で、今の家電の消費電力（W）と買い替え後の消費電力（W・任意）を入れると、同じ1日の使用時間・1か月の使用日数・単価で、1か月と1年（同じ使い方を365日）の電気代と差を表示します。たとえば今の家電1,000W・買い替え後600Wを1日3時間・30日使うと、単価31円では今の家電は1か月約2,790円・1年約33,945円、買い替え後は1か月約1,674円・1年約20,367円で、1か月約1,116円・1年約13,578円安くなる目安です。本体の価格や使い方の変化は含まず、回収できる年数は断定しません。</dd>
+      <dt>「計算する」を押さないと結果は出ませんか？</dt>
+      <dd>いいえ。数字を入れたり変えたりするたびに、その場で計算し直して結果を表示します。「計算する」ボタンも残してあります。空欄にしたり負の数を入れたりすると、前の結果は消えて案内が出ます。買い替え後の消費電力（任意）を変えたときも、差の表示がその場で変わります。</dd>
+      <dt>家電にアンペア（A）しか書かれていないときはどうすればよいですか？</dt>
+      <dd>「家電の電気代」で電流（A）と電圧（100Vまたは200V）を入れると、消費電力の目安（電圧×電流。100Vならアンペア×100）が出ます。たとえば100Vで10Aなら約1,000Wです。「目安を消費電力の欄に入れる」を押すと、その値で電気代を計算します。定格電流は大きめの値のことがあり、実際の消費電力は運転の状態などでずれるため目安です。消費電力（W）の表示があるときはそちらを優先してください。</dd>
+      <dt>結果をコピーできますか？</dt>
+      <dd>はい。計算のあとに「結果をコピーする」を押すと、条件と使用量・金額と、概算であることをまとめた文をコピーできます。たとえば家電の電気代では、消費電力1,000W・1日3時間・1か月30日・単価31円/kWhで、使用量は1か月90kWh、電気代の目安は1か月約2,790円・1年約33,945円です。買い替え後の消費電力を入れている場合は、買い替え後の金額と差も入ります。空欄や負数のときはコピーできません。</dd>
       <dt>1kWhあたりの単価31円は何の目安ですか？</dt>
       <dd>家電の電気代の目安として使われている単価（家電公取協の目安単価31円/kWh、税込）を初期値にしています。実際の単価は契約する電力会社や料金の段階で変わるため、検針票や契約内容に合わせて単価の欄を変えてください。</dd>
       <dt>再生可能エネルギーの賦課金とは何ですか？</dt>
@@ -204,24 +214,106 @@ function segWire(id, attr, fn) {
     fn(b.getAttribute(attr));
   });
 }
+function copyText(text, btn) {
+  function flash(label, ms) {
+    if (!btn) return;
+    if (btn._copyOrig === undefined) btn._copyOrig = btn.textContent;
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
+    btn.textContent = label;
+    btn._copyTimer = setTimeout(function(){ btn.textContent = btn._copyOrig; btn._copyTimer = null; }, ms);
+  }
+  function done() { flash('コピーしました ✓', 1500); }
+  function fail() { flash('コピーできませんでした', 2500); }
+  if (!text) { flash('コピーする内容がありません', 2500); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { fail(); }
+    document.body.removeChild(ta);
+  }
+}
 /* ---------- 電気料金の試算（トップページと同じ計算） ---------- */
+let dkModeCur = 'bill';
 segWire('dkMode', 'data-mode', v => {
+  dkModeCur = v;
   $('dkBill').hidden = v !== 'bill';
   $('dkAppliance').hidden = v !== 'appliance';
+  if (v === 'bill') dkCalcBill(); else dkCalcAppliance();
 });
-$('dkRun').addEventListener('click', () => {
-  const kwh = parseFloat($('dkKwh').value) || 0;
-  const total = (parseFloat($('dkBase').value) || 0) + ((parseFloat($('dkUnit').value) || 0) + (parseFloat($('dkLevy').value) || 0)) * kwh;
+let dkCopyText = '';
+$('dkCopyBtn').addEventListener('click', function(){ copyText(dkCopyText, this); });
+function dkNum(v) { return v.toLocaleString('ja-JP', {maximumFractionDigits: 3}); }
+function dkClear(msg) {
+  $('dkCost').textContent = '-'; $('dkUse').textContent = '-';
+  $('dkNote').textContent = msg; $('dkBreak').textContent = ''; $('dkCompare').textContent = '';
+  dkCopyText = ''; $('dkCopyBtn').disabled = true;
+}
+function dkCalcBill() {
+  const raw = [$('dkKwh').value, $('dkBase').value, $('dkUnit').value, $('dkLevy').value];
+  const kwh = parseFloat(raw[0]), base = parseFloat(raw[1]), unit = parseFloat(raw[2]), levy = parseFloat(raw[3]);
+  if (raw.some(v => v.trim() === '') || [kwh, base, unit, levy].some(v => !isFinite(v) || v < 0)) { dkClear('使用量・基本料金・単価・賦課金を入れてください（0以上の数字）。'); return; }
+  const total = base + (unit + levy) * kwh;
   $('dkCost').textContent = yen(Math.round(total));
   $('dkUse').textContent = kwh + ' kWh';
   $('dkNote').textContent = '基本料金＋（単価＋賦課金）×使用量で計算した目安です。燃料費の調整などは含みません。';
-});
-$('daRun').addEventListener('click', () => {
-  const kwh = (parseFloat($('daW').value) || 0) / 1000 * (parseFloat($('daH').value) || 0) * (parseFloat($('daDays').value) || 0);
-  $('dkCost').textContent = yen(Math.round(kwh * (parseFloat($('daUnit').value) || 0)));
+  $('dkBreak').textContent = '';
+  $('dkCompare').textContent = '';
+  dkCopyText = '電気料金の試算（月の電気料金）：使用量' + dkNum(kwh) + 'kWh・基本料金' + dkNum(base) + '円・単価' + dkNum(unit) + '円/kWh・再生可能エネルギーの賦課金' + dkNum(levy) + '円/kWhで、電気代の目安は' + Math.round(total).toLocaleString('ja-JP') + '円です。基本料金＋（単価＋賦課金）×使用量の概算で、燃料費の調整などは含みません。';
+  $('dkCopyBtn').disabled = false;
+}
+function dkKwh(v) { return (Math.round(v * 1000) / 1000).toLocaleString('ja-JP', {maximumFractionDigits: 3}); }
+function dkYen1(v) { const r = Math.round(v * 10) / 10; return r.toLocaleString('ja-JP', {maximumFractionDigits: 1}) + '円'; }
+function dkCalcAppliance() {
+  const rawA = [$('daW').value, $('daH').value, $('daDays').value, $('daUnit').value];
+  const w = parseFloat(rawA[0]), h = parseFloat(rawA[1]), days = parseFloat(rawA[2]), unit = parseFloat(rawA[3]);
+  if (rawA.some(v => v.trim() === '') || [w, h, days, unit].some(v => !isFinite(v) || v < 0)) { dkClear('消費電力・1日の使用時間・1か月の使用日数・単価を入れてください（0以上の数字）。'); return; }
+  const perHour = w / 1000, perDay = perHour * h, kwh = perDay * days, perYear = perDay * 365;
+  $('dkCost').textContent = yen(Math.round(kwh * unit));
   $('dkUse').textContent = (Math.round(kwh * 10) / 10) + ' kWh';
-  $('dkNote').textContent = '消費電力÷1000×時間×日数で使用量を出し、単価を掛けた目安です。';
-});
+  $('dkNote').textContent = '消費電力÷1000×時間×日数で使用量を出し、単価を掛けた目安です。上の金額と使用量は1か月分です。';
+  $('dkBreak').textContent = '1時間あたり：使用量' + dkKwh(perHour) + 'kWh・約' + dkYen1(perHour * unit) + '／1日（' + h + '時間）：使用量' + dkKwh(perDay) + 'kWh・約' + dkYen1(perDay * unit) + '／1か月（' + days + '日）：使用量' + dkKwh(kwh) + 'kWh・約' + yen(Math.round(kwh * unit)).replace(' ', '') + '／1年（同じ使い方を365日）：使用量' + dkKwh(perYear) + 'kWh・約' + yen(Math.round(perYear * unit)).replace(' ', '') + '。金額は1時間・1日は小数第1位まで、1か月・1年は1円単位に四捨五入した目安です。使用量は小数第3位まで表示します。';
+  {
+    dkCopyText = '電気料金の試算（家電の電気代）：消費電力' + dkNum(w) + 'W・1日' + dkNum(h) + '時間・1か月' + dkNum(days) + '日・単価' + dkNum(unit) + '円/kWhで、使用量は1か月' + dkKwh(kwh) + 'kWh、電気代の目安は1か月約' + Math.round(kwh * unit).toLocaleString('ja-JP') + '円・1年（同じ使い方を365日）約' + Math.round(perYear * unit).toLocaleString('ja-JP') + '円です。概算です。';
+    $('dkCopyBtn').disabled = false;
+  }
+  const w2raw = $('daW2').value.trim(), w2 = parseFloat(w2raw);
+  if (w2raw === '' || !isFinite(w2) || w2 < 0) { $('dkCompare').textContent = ''; return; }
+  const kwh2 = w2 / 1000 * h * days, year2 = w2 / 1000 * h * 365;
+  const m1 = Math.round(kwh * unit), m2 = Math.round(kwh2 * unit), y1 = Math.round(perYear * unit), y2 = Math.round(year2 * unit);
+  const dm = m1 - m2, dy = y1 - y2;
+  const fmt = n => Math.abs(n).toLocaleString('ja-JP') + '円';
+  let verdict;
+  if (dm > 0) verdict = '買い替え後のほうが1か月で約' + fmt(dm) + '、1年で約' + fmt(dy) + '安くなる目安です。';
+  else if (dm < 0) verdict = '買い替え後のほうが1か月で約' + fmt(dm) + '、1年で約' + fmt(dy) + '高くなる目安です。';
+  else verdict = '1か月の電気代に差はありません（1円単位に丸めた目安です）。';
+  $('dkCompare').textContent = '買い替えの比べ（同じ使い方）：今の家電（' + w + 'W）は1か月約' + m1.toLocaleString('ja-JP') + '円・1年約' + y1.toLocaleString('ja-JP') + '円、買い替え後（' + w2 + 'W）は1か月約' + m2.toLocaleString('ja-JP') + '円・1年約' + y2.toLocaleString('ja-JP') + '円。' + verdict + '本体の価格や使い方の変化は含みません。回収できる年数は断定しません。';
+  if (dkCopyText) {
+    let diffText;
+    if (dm > 0) diffText = '1か月約' + fmt(dm) + '・1年約' + fmt(dy) + '安くなる目安です。';
+    else if (dm < 0) diffText = '1か月約' + fmt(dm) + '・1年約' + fmt(dy) + '高くなる目安です。';
+    else diffText = '1か月の電気代に差はありません（1円単位に丸めた目安です）。';
+    dkCopyText += '買い替え後（' + dkNum(w2) + 'W）なら1か月約' + m2.toLocaleString('ja-JP') + '円・1年約' + y2.toLocaleString('ja-JP') + '円で、' + diffText + '本体の価格や使い方の変化は含みません。';
+  }
+}
+function dkAmpCalc() {
+  const raw = $('daAmp').value.trim(), a = parseFloat(raw), v = parseFloat($('daVolt').value);
+  if (raw === '' || !isFinite(a) || a < 0) { $('daAmpNote').textContent = '家電に消費電力（W）の表示がなく電流（A）だけが書かれているときは、電流と電圧を入れると消費電力の目安（電圧×電流。100Vならアンペア×100）が出ます。実際の消費電力は運転の状態などでずれるため目安です。Wの表示があるときはそちらを優先してください。'; $('daAmpApply').disabled = true; return; }
+  const w = Math.round(a * v);
+  $('daAmpNote').textContent = '消費電力の目安：' + v + 'V × ' + dkNum(a) + 'A ＝ 約' + w.toLocaleString('ja-JP') + 'Wです。定格電流は大きめの値のことがあり、実際の消費電力は運転の状態などでずれます。Wの表示があるときはそちらを優先してください。';
+  $('daAmpApply').disabled = false;
+}
+$('daAmp').addEventListener('input', dkAmpCalc); $('daAmp').addEventListener('change', dkAmpCalc);
+$('daVolt').addEventListener('input', dkAmpCalc); $('daVolt').addEventListener('change', dkAmpCalc);
+$('daAmpApply').addEventListener('click', () => { const a = parseFloat($('daAmp').value), v = parseFloat($('daVolt').value); if (!isFinite(a) || a < 0) return; $('daW').value = Math.round(a * v); if (dkModeCur === 'appliance') dkCalcAppliance(); });
+$('dkRun').addEventListener('click', dkCalcBill);
+$('daRun').addEventListener('click', dkCalcAppliance);
+['dkKwh', 'dkBase', 'dkUnit', 'dkLevy'].forEach(id => { const f = () => { if (dkModeCur === 'bill') dkCalcBill(); }; $(id).addEventListener('input', f); $(id).addEventListener('change', f); });
+['daW', 'daH', 'daDays', 'daUnit', 'daW2'].forEach(id => { const f = () => { if (dkModeCur === 'appliance') dkCalcAppliance(); }; $(id).addEventListener('input', f); $(id).addEventListener('change', f); });
+dkCalcBill();
 </script>
 </body>
 </html>
