@@ -133,7 +133,7 @@ input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid
 
 <section class="panel" aria-label="CSV一括検査">
 <h1>CSV一括検査</h1>
-<p class="sub">CSVファイルを選ぶだけで、列のずれ・重複・空欄・文字化けの疑い・日付の書き方の混在・見出しの重複・引用符の閉じ忘れ・先頭の0が消えた疑い・文字コードとBOMなどをまとめて検査し、行番号つきで知らせます。直した内容を新しいCSVとして書き出すことも、Excelのファイルとして書き出すこともできます。ファイルは外部に送られず、ブラウザの中だけで処理されます。元のファイルは変更しません。</p>
+<p class="sub">CSVファイルを選ぶだけで、列のずれ・重複・空欄・文字化けの疑い・見出しの重複・引用符の閉じ忘れ・文字コードとBOMなどを検査し、行番号つきで知らせます。直したCSVやExcelへの書き出しもでき、ファイルは外部に送られません。</p>
 <p class="note">たとえば、3列の表で金額が「1,000」のようにカンマ入りだと、数値として読めない形として知らせます。</p>
 <div class="field" id="ccDrop" style="border:2px dashed var(--border,#ccc);border-radius:10px;padding:14px;"><label>CSVファイルを選ぶ（この枠にドラッグ＆ドロップもできます）</label><input type="file" id="ccFile" accept=".csv,.tsv,.txt"></div>
 <div class="field"><label>または、CSVの内容を貼り付ける</label><textarea class="ta" id="ccIn" rows="5" placeholder="名前,金額,日付&#10;山田,1000,2026/01/01"></textarea></div>

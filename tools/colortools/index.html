@@ -140,7 +140,7 @@ input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid
 
 <section class="panel" aria-label="色ツール">
 <h1>色ツール</h1>
-<p class="sub">色番号を16進数・RGB・HSLの3つの書き方で出し、類似色・補色・3色配色・濃淡の配色を作り、文字と背景のコントラスト比と読みやすさの判定（AA・AAA）を出し、画像でよく使われている色の上位5色を取り出す道具です。入力や画像は外部に送られず、この端末の中だけで処理されます。</p>
+<p class="sub">色番号を16進数・RGB・HSLで出し、類似色・補色・3色配色・濃淡の配色、文字と背景のコントラスト比の判定（AA・AAA）、画像の上位5色の取り出しができます。入力や画像は外部に送られません。</p>
 <p class="note">例：#2f6f5e は、赤47・緑111・青94に分けられます。</p>
 <h3>色番号の変換</h3><div class="row"><div class="field"><label>色を選ぶ</label><input type="color" id="ctPicker" value="#2f6f5e"></div><div class="field"><label>色番号（16進数）</label><input type="text" id="ctHex" value="#2f6f5e"></div></div><div class="statgrid" id="ctGrid"></div><h3 style="margin-top:20px">配色を作る</h3><div class="seg" id="palMode"><button data-mode="analog" class="active">類似色</button><button data-mode="comp">補色</button><button data-mode="triad">3色配色</button><button data-mode="mono">濃淡</button></div><div id="palOut"></div><h3 style="margin-top:20px">コントラスト判定</h3><div class="row"><div class="field"><label>文字の色</label><input type="color" id="ccText" value="#333333"></div><div class="field"><label>背景の色</label><input type="color" id="ccBg" value="#ffffff"></div></div><div class="statgrid" id="ccGrid"></div><p class="note">判定の目安：比率4.5以上で通常の文字でも読みやすい（AA）、7以上で最も厳しい基準（AAA）を満たします。</p>
 <h3 style="margin-top:20px">画像から色を取り出す</h3>
