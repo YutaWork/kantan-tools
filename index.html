@@ -301,7 +301,12 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
 .listrow{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line)}
 .listrow .grow{flex:1}
 .listrow.done .grow{color:var(--muted);text-decoration:line-through}
-.delbtn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer}
+.delbtn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;min-height:36px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.listrow input[type="checkbox"]{flex:none;width:20px;height:20px;margin:0}
+.listbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.listbtns .wide{grid-column:1/-1}
+.listbtns3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.listbtns .btn,.listbtns3 .btn{width:100%;padding:10px 6px;white-space:nowrap}
 .expired{color:#b3261e;font-weight:700}
 
 .flashcard{border:2px solid var(--accent);border-radius:14px;padding:26px 18px;text-align:center;font-size:1.15rem;font-weight:700;min-height:110px;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer}
@@ -2041,7 +2046,7 @@ address:
 <section class="panel" data-panel="listkanri" hidden aria-label="リスト管理">
 <h2>リスト管理</h2>
 <p class="desc">買い物リスト、荷造りや引っ越しのチェックリスト、冷蔵庫の在庫をまとめて管理できます。旅行・引っ越し・キャンプの型を一括で入れられ、冷蔵庫の在庫には期限も付けられます。内容はこの端末のブラウザの中にだけ保存され、外部には送られません。ファイルへの書き出しで控えも取れます。</p>
-<div class="seg grid3" id="listMode"><button data-mode="shop" class="active">買い物リスト</button><button data-mode="check">チェックリスト</button><button data-mode="fridge">冷蔵庫の在庫</button></div><div id="listTplRow" hidden><div class="row"><div class="field"><label>型を選んで一括で入れる</label><select id="tplSel"><option value="trip">旅行・出張の荷造り</option><option value="move">引っ越し作業</option><option value="camp">キャンプの持ち物</option></select></div></div><div class="btnrow"><button class="btn ghost" id="tplAdd">型を入れる</button></div></div><div class="row"><div class="field"><label>項目</label><input type="text" id="listItem" placeholder="例：牛乳"></div><div class="field" id="listDateWrap" hidden><label>期限（冷蔵庫の在庫用）</label><input type="date" id="listDate"></div></div><div class="btnrow"><button class="btn" id="listAdd">追加する</button><button class="btn ghost" id="listClearDone">済んだ項目を消す</button><button class="btn ghost" id="listClearAll">全部消す</button></div><p class="note" id="listNote"></p><div id="listOut"></div><p class="note" id="listSaveState" aria-live="polite"></p><div class="btnrow"><button class="btn ghost" id="listExport">ファイルに書き出す</button><button class="btn ghost" id="listImportBtn">ファイルから読み込む</button><button class="btn ghost" id="listCopy">文章でコピー</button></div><input type="file" id="listImport" accept="application/json,.json" hidden><p class="note">保存先はこの端末のブラウザです。ブラウザのデータを消すとリストも消えるため、大事なリストはファイルに書き出して控えてください。別の端末では、書き出したファイルを読み込むと使えます。</p>
+<div class="seg grid3" id="listMode"><button data-mode="shop" class="active">買い物リスト</button><button data-mode="check">チェックリスト</button><button data-mode="fridge">冷蔵庫の在庫</button></div><div id="listTplRow" hidden><div class="row"><div class="field"><label>型を選んで一括で入れる</label><select id="tplSel"><option value="trip">旅行・出張の荷造り</option><option value="move">引っ越し作業</option><option value="camp">キャンプの持ち物</option></select></div></div><div class="btnrow"><button class="btn ghost" id="tplAdd">型を入れる</button></div></div><div class="row"><div class="field"><label>項目</label><input type="text" id="listItem" placeholder="例：牛乳"></div><div class="field" id="listDateWrap" hidden><label>期限（冷蔵庫の在庫用）</label><input type="date" id="listDate"></div></div><div class="listbtns"><button class="btn wide" id="listAdd">追加する</button><button class="btn ghost" id="listClearDone">済んだ項目を消す</button><button class="btn ghost" id="listClearAll">全部消す</button></div><p class="note" id="listNote"></p><div id="listOut"></div><p class="note" id="listSaveState" aria-live="polite"></p><div class="listbtns3"><button class="btn ghost" id="listExport">書き出す</button><button class="btn ghost" id="listImportBtn">読み込む</button><button class="btn ghost" id="listCopy">コピー</button></div><input type="file" id="listImport" accept="application/json,.json" hidden><p class="note">保存先はこの端末のブラウザです。ブラウザのデータを消すとリストも消えるため、大事なリストはファイルに書き出して控えてください。別の端末では、書き出したファイルを読み込むと使えます。</p>
 </section>
 <section class="panel" data-panel="mealplan" hidden aria-label="献立プラン">
 <h2>献立プラン</h2>
