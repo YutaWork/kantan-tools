@@ -1,13 +1,13 @@
 {
   "name": "Kantan Lab",
   "short_name": "Kantan Lab",
-  "description": "計算・変換などの便利な機能を無料で提供するウェブサイトです。",
+  "description": "無料・登録不要の便利なWebツール集。計算・変換・文章整理など46種類の道具を、入力を外部へ送らずに使えます。",
   "lang": "ja",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#f6f7f9",
-  "theme_color": "#0b7560",
+  "background_color": "#F5F7FA",
+  "theme_color": "#1D4ED8",
   "icons": [
     {
       "src": "icons/icon-192.png",

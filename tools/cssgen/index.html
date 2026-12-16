@@ -655,5 +655,6 @@ renderCss();
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */
 try{var _k='cssgen',_r=JSON.parse(localStorage.getItem('kantan-tools:v1:recent')||'[]');if(!Array.isArray(_r))_r=[];_r=_r.filter(function(x){return x!==_k});_r.unshift(_k);localStorage.setItem('kantan-tools:v1:recent',JSON.stringify(_r.slice(0,10)));}catch(e){}
 </script>
+<script>if('serviceWorker' in navigator){try{navigator.serviceWorker.register('../../sw.js')}catch(e){}}</script>
 </body>
 </html>
