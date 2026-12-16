@@ -388,7 +388,21 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
       .stat .svalue, .stat .sval { white-space: nowrap; font-size: clamp(15px, 4.6vw, 20px); }
       input[type="file"], input[type="time"], input[type="date"], input[type="month"] { height: 48px; }
       #devMode { grid-template-columns: repeat(3, 1fr); }
-    </style>
+    
+      /* トップ配置A案（ChatGPT議論2026-12-16、公開前確認用） */
+      @media (max-width: 840px) {
+        .wrap { padding: 8px 10px 48px; }
+        .lead { margin: 0 0 8px; }
+        .lead h1 { font-size: 22px; line-height: 28px; margin: 0; }
+        .lead p { font-size: 12.5px; line-height: 18px; }
+        .toolbar { position: static; padding: 0; margin: 0; }
+        .searchbox input[type="text"] { min-height: 44px; }
+        .catrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 4px; }
+        .catchip { min-height: 44px; padding: 4px; font-size: 13px; line-height: 17px; border-radius: 10px; display: flex; align-items: center; justify-content: center; text-align: center; }
+        #navToggle { min-height: 44px; margin: 6px 0 0; font-size: 14px; }
+        .panel { scroll-margin-top: 12px; }
+      }
+</style>
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSHHPD4M8Y"></script>
 <script>
@@ -419,17 +433,17 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
         </div>
         <div class="catrow" role="group" aria-label="分野で絞り込む">
           <button class="catchip active" data-cat="all">すべて</button>
-          <button class="catchip" data-cat="money">お金・家計</button>
-          <button class="catchip" data-cat="calc">計算・変換</button>
-          <button class="catchip" data-cat="text">文章・テキスト</button>
-          <button class="catchip" data-cat="gazou">画像・デザイン</button>
-          <button class="catchip" data-cat="seikatsu">生活・健康</button>
-          <button class="catchip" data-cat="data">データ・開発</button>
-          <button class="catchip" data-cat="shigoto">仕事・学習</button>
+          <button class="catchip" data-cat="money">お金・<wbr>家計</button>
+          <button class="catchip" data-cat="calc">計算・<wbr>変換</button>
+          <button class="catchip" data-cat="text">文章・<wbr>テキスト</button>
+          <button class="catchip" data-cat="gazou">画像・<wbr>デザイン</button>
+          <button class="catchip" data-cat="seikatsu">生活・<wbr>健康</button>
+          <button class="catchip" data-cat="data">データ・<wbr>開発</button>
+          <button class="catchip" data-cat="shigoto">仕事・<wbr>学習</button>
         </div>
       </div>
 
-      <button id="navToggle" aria-expanded="false">ツールを選ぶ ▾</button>
+      <button id="navToggle" aria-expanded="false">ツールを選ぶ（全46種類）▾</button>
       <div class="layout">
         <nav class="toolnav" id="toolNav" aria-label="ツール一覧">
           <div id="favSection" hidden>
