@@ -134,6 +134,27 @@ body{background:var(--bg);color:var(--ink)}
 input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
 }
 </style>
+<style>
+/* 2026-12-17 個別ページ審査での共通修正 */
+.crumb a,footer a{display:inline-block;padding:10px 4px;margin:-10px 0}
+.btn.sm{min-height:40px}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--accent)}
+.svalue,.sval{overflow-wrap:anywhere}
+.stat{min-width:0}
+</style>
+<script>
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el&&el.tagName==='INPUT'&&el.type==='number'&&el.value!==''){
+    var v=parseFloat(el.value);
+    if(!isNaN(v)){
+      if(el.max!==''&&v>parseFloat(el.max))el.value=el.max;
+      else if(el.min!==''&&v<parseFloat(el.min))el.value=el.min;
+    }
+  }
+},true);
+</script>
+<style>.statgrid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.stat *{overflow-wrap:anywhere;min-width:0}.stat .svalue,.stat .sval{white-space:normal}</style>
 </head>
 <body>
 <div class="wrap">
