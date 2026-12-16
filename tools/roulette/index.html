@@ -168,10 +168,10 @@ h1{font-size:24px;line-height:1.35}h2{font-size:19px}h3{font-size:16px}
 a{color:var(--blue)}
 .crumb a{color:var(--blue);font-weight:700}
 .btn{border-radius:8px;min-height:44px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
-.btn.ghost{background:transparent;color:var(--blue-dd);border-color:var(--blue)}
-.btn.ghost:hover{background:var(--sel)}
-.btn.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.btn.plain:hover{background:var(--panel)}
+.btn.ghost{background:var(--sel);color:var(--blue-dd);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--blue);color:var(--accent-ink)}
+.btn.plain{background:var(--panel);color:var(--blue-dd);border-color:var(--blue)}
+.btn.plain:hover{background:var(--sel)}
 .btn.sm{min-height:44px}
 input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="color"],input[type="file"],select,textarea{border-radius:8px;border-color:var(--line);background:var(--surface);color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--blue)}
@@ -179,7 +179,7 @@ input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:v
 .seg{background:var(--panel);border-radius:8px;padding:4px}
 .seg button{border-radius:8px;min-height:44px;color:var(--muted)}
 .seg button.active{background:var(--sel);color:var(--blue-dd);box-shadow:none;font-weight:700}
-.chip,.quickchip{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.chip,.quickchip{border-radius:8px;border:1px solid var(--sel);background:var(--panel);color:var(--blue-dd);min-height:44px}
 .chip.active,.quickchip.active{background:var(--sel);color:var(--blue-dd);border-color:var(--blue)}
 .resultbox,.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none}
 .rel a{background:var(--panel);color:var(--blue-dd);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
@@ -189,7 +189,7 @@ table.data th,.datatbl th{background:var(--panel);color:var(--ink)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .cssout,.codeout{background:var(--panel);color:var(--ink);border-radius:8px}
 .listrow{border-color:var(--line)}
-.delbtn{min-height:44px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.delbtn{min-height:44px;border-radius:8px;background:var(--panel);color:var(--blue-dd);border:1px solid var(--blue);font-weight:700}
 img,svg,canvas,iframe{max-width:100%}
 .seg{display:grid;grid-template-columns:repeat(2,1fr)}
 .seg:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
@@ -206,6 +206,15 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .favbtn,.starbtn,.favstar{min-width:44px;min-height:44px}
 
 .tblwrap,.tablescroll{overflow-x:auto;max-width:100%}
+
+/* 2026-12-17 ボタンの白背景をなくし青系で統一（主=濃い青、副=薄い青） */
+.calcgrid button{background:var(--panel);color:var(--blue-dd);border-color:var(--blue)}
+.calcgrid button.op{background:var(--sel)}
+.calcgrid button.eq{background:var(--blue);color:var(--accent-ink);border-color:var(--blue)}
+.presetrow button,.catchip{background:var(--panel);color:var(--blue-dd);border-color:var(--blue)}
+.catchip.active{background:var(--blue);border-color:var(--blue);color:var(--accent-ink)}
+.navbtn{background:var(--panel)}
+.navbtn:hover{background:var(--sel)}
 </style>
 </head>
 <body>
