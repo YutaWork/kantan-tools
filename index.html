@@ -2040,8 +2040,8 @@ address:
 </section>
 <section class="panel" data-panel="listkanri" hidden aria-label="リスト管理">
 <h2>リスト管理</h2>
-<p class="desc">買い物リスト、荷造りや引っ越しのチェックリスト、冷蔵庫の在庫をまとめて管理できます。旅行・引っ越し・キャンプの型を一括で入れられ、冷蔵庫の在庫には期限も付けられます。内容はこのブラウザの中にだけ保存され、外部には送られません（ブラウザのデータを消すと消えます）。</p>
-<div class="seg grid3" id="listMode"><button data-mode="shop" class="active">買い物リスト</button><button data-mode="check">チェックリスト</button><button data-mode="fridge">冷蔵庫の在庫</button></div><div id="listTplRow" hidden><div class="row"><div class="field"><label>型を選んで一括で入れる</label><select id="tplSel"><option value="trip">旅行・出張の荷造り</option><option value="move">引っ越し作業</option><option value="camp">キャンプの持ち物</option></select></div></div><div class="btnrow"><button class="btn ghost" id="tplAdd">型を入れる</button></div></div><div class="row"><div class="field"><label>項目</label><input type="text" id="listItem" placeholder="例：牛乳"></div><div class="field" id="listDateWrap" hidden><label>期限（冷蔵庫の在庫用）</label><input type="date" id="listDate"></div></div><div class="btnrow"><button class="btn" id="listAdd">追加する</button><button class="btn ghost" id="listClearDone">済んだ項目を消す</button><button class="btn ghost" id="listClearAll">全部消す</button></div><p class="note" id="listNote"></p><div id="listOut"></div>
+<p class="desc">買い物リスト、荷造りや引っ越しのチェックリスト、冷蔵庫の在庫をまとめて管理できます。旅行・引っ越し・キャンプの型を一括で入れられ、冷蔵庫の在庫には期限も付けられます。内容はこの端末のブラウザの中にだけ保存され、外部には送られません。ファイルへの書き出しで控えも取れます。</p>
+<div class="seg grid3" id="listMode"><button data-mode="shop" class="active">買い物リスト</button><button data-mode="check">チェックリスト</button><button data-mode="fridge">冷蔵庫の在庫</button></div><div id="listTplRow" hidden><div class="row"><div class="field"><label>型を選んで一括で入れる</label><select id="tplSel"><option value="trip">旅行・出張の荷造り</option><option value="move">引っ越し作業</option><option value="camp">キャンプの持ち物</option></select></div></div><div class="btnrow"><button class="btn ghost" id="tplAdd">型を入れる</button></div></div><div class="row"><div class="field"><label>項目</label><input type="text" id="listItem" placeholder="例：牛乳"></div><div class="field" id="listDateWrap" hidden><label>期限（冷蔵庫の在庫用）</label><input type="date" id="listDate"></div></div><div class="btnrow"><button class="btn" id="listAdd">追加する</button><button class="btn ghost" id="listClearDone">済んだ項目を消す</button><button class="btn ghost" id="listClearAll">全部消す</button></div><p class="note" id="listNote"></p><div id="listOut"></div><p class="note" id="listSaveState" aria-live="polite"></p><div class="btnrow"><button class="btn ghost" id="listExport">ファイルに書き出す</button><button class="btn ghost" id="listImportBtn">ファイルから読み込む</button><button class="btn ghost" id="listCopy">文章でコピー</button></div><input type="file" id="listImport" accept="application/json,.json" hidden><p class="note">保存先はこの端末のブラウザです。ブラウザのデータを消すとリストも消えるため、大事なリストはファイルに書き出して控えてください。別の端末では、書き出したファイルを読み込むと使えます。</p>
 </section>
 <section class="panel" data-panel="mealplan" hidden aria-label="献立プラン">
 <h2>献立プラン</h2>
@@ -5941,7 +5941,27 @@ try {
   const saved = JSON.parse(localStorage.getItem('kantanLists') || '{}');
   ['shop','check','fridge'].forEach(k => { if(Array.isArray(saved[k])) listStore[k] = saved[k]; });
 } catch(e) {}
-function saveLists(){ try { localStorage.setItem('kantanLists', JSON.stringify(listStore)); } catch(e) {} }
+let listSaveError = false;
+function saveLists(){
+  try {
+    localStorage.setItem('kantanLists', JSON.stringify(listStore));
+    localStorage.setItem('kantanListsSavedAt', new Date().toISOString());
+    listSaveError = false;
+  } catch(e) { listSaveError = true; }
+  renderListSaveState();
+}
+function renderListSaveState(){
+  const el = $('listSaveState'); if(!el) return;
+  if(listSaveError){ el.textContent = '保存できませんでした。ブラウザの設定や空き容量を確認し、ファイルに書き出して控えてください。'; return; }
+  let at = '';
+  try { at = localStorage.getItem('kantanListsSavedAt') || ''; } catch(e) {}
+  if(at){
+    const d = new Date(at);
+    el.textContent = 'この端末に保存済み（' + d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + '）';
+  } else {
+    el.textContent = '項目を追加すると、この端末のブラウザに自動で保存されます。';
+  }
+}
 function escHtml(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 function renderList(){
   const items = listStore[listMode];
@@ -5996,6 +6016,41 @@ $('listClearAll').addEventListener('click', () => {
   saveLists(); renderList();
 });
 renderList();
+renderListSaveState();
+$('listExport').addEventListener('click', () => {
+  const data = JSON.stringify({app:'kantan-lists', version:1, exportedAt:new Date().toISOString(), lists:listStore}, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kantan-lists-' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('listImportBtn').addEventListener('click', () => $('listImport').click());
+$('listImport').addEventListener('change', ev => {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if(!file) return;
+  file.text().then(text => {
+    let parsed;
+    try { parsed = JSON.parse(text); } catch(e) { alert('読み込めませんでした。書き出したファイルを選んでください。'); return; }
+    const lists = parsed && parsed.lists ? parsed.lists : parsed;
+    if(!lists || !['shop','check','fridge'].some(k => Array.isArray(lists[k]))){ alert('読み込めませんでした。書き出したファイルを選んでください。'); return; }
+    if(!confirm('今のリストを、ファイルの内容で置き換えますか？')) return;
+    ['shop','check','fridge'].forEach(k => {
+      listStore[k] = Array.isArray(lists[k]) ? lists[k].filter(x => x && typeof x.name === 'string').map(x => { const it = {name:x.name, done:!!x.done}; if(typeof x.date === 'string') it.date = x.date; return it; }) : [];
+    });
+    saveLists(); renderList();
+  }).catch(() => alert('読み込めませんでした。'));
+});
+$('listCopy').addEventListener('click', async () => {
+  const names = {shop:'買い物リスト', check:'チェックリスト', fridge:'冷蔵庫の在庫'};
+  const lines = listStore[listMode].map(it => (it.done ? '☑ ' : '☐ ') + it.name + (it.date ? '（期限 ' + it.date + '）' : ''));
+  const text = names[listMode] + '\n' + (lines.join('\n') || '（項目なし）');
+  try { await navigator.clipboard.writeText(text); $('listSaveState').textContent = 'コピーしました。メモアプリなどに貼れます。'; }
+  catch(e) { alert('コピーできませんでした。'); }
+});
 
 let planMode = 'menu';
 
