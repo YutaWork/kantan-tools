@@ -20,7 +20,7 @@
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "坪と畳はどう変換しますか？", "acceptedAnswer": {"@type": "Answer", "text": "1坪は1間（約1.818メートル）四方の広さで、400÷121平方メートル、約3.306平方メートルです。畳は1枚を1.62平方メートルとして計算する目安です（不動産の表示では1畳は1.62平方メートル以上と決められています）。実際の畳の広さは地域や物件によって異なる場合があります。"}}, {"@type": "Question", "name": "華氏から摂氏への計算方法は？", "acceptedAnswer": {"@type": "Answer", "text": "摂氏 ＝（華氏 − 32）× 5 ÷ 9 です。たとえば華氏86度は（86 − 32）× 5 ÷ 9 ＝ 30度になります。逆に摂氏から華氏は、摂氏 × 9 ÷ 5 ＋ 32 で計算します。"}}, {"@type": "Question", "name": "データ量の換算は1000倍ですか、1024倍ですか？", "acceptedAnswer": {"@type": "Answer", "text": "このページでは、データ量を選ぶと基準を切り替えられます。初期の1024倍（1KB＝1,024バイト）はパソコンの表示でよく使われ、1000倍（1KB＝1,000バイト）は保存装置や通信の表記でよく使われます。用途に合わせて選んでください。"}}, {"@type": "Question", "name": "温度だけ計算方法が違うのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "長さや重さは「何倍か」で換算できますが、温度は基準点がずれているため、倍率に加えて足し引きが必要です。そのため温度だけ専用の計算式で変換しています。"}}, {"@type": "Question", "name": "ガロンやカップの「（米）」は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "アメリカの単位です。1ガロン（米）は約3.785リットル、1カップ（米）は約236.6ミリリットル、大さじ（米）は約14.79ミリリットル、小さじ（米）は約4.93ミリリットルです。日本の計量（カップ200ミリリットル・大さじ15ミリリットル・小さじ5ミリリットル）とは違うため、区別して表示しています。"}}, {"@type": "Question", "name": "尺・寸・升・合・貫・匁の基準は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "1尺は10÷33メートルで約30.3センチメートル、1寸はその10分の1で約3.03センチメートルです。1升は約1.8039リットル、1合はその10分の1で約180.4ミリリットルです。1貫は3.75キログラム、1匁はその1000分の1で3.75グラムです。このページではこの基準で変換しています。"}}]}
 </script>
 <style>
-:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+:root{--bg:#F5F7FA;--surface:#ffffff;--ink:#0F172A;--ink-2:#475569;--line:#E2E8F0;--accent:#1D4ED8;--accent-soft:#DBEAFE;--accent-strong:#1E3A8A;--surface-2:#EFF6FF;--danger:#bc3f33;--ring:rgba(29,78,216,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
@@ -118,7 +118,7 @@ footer a{color:var(--ink-2)}
 <meta name="color-scheme" content="light dark" />
 <style>
 @media (prefers-color-scheme: dark){
-:root{--bg:#111614;--surface:#1a201d;--surface-2:#232b27;--ink:#e8eeeb;--ink-2:#9db0a5;--line:#2e3833;--accent:#3ec39c;--accent-strong:#5fd3ae;--accent-soft:#1d2f28;--accent-ink:#0a1512;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(62,195,156,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+:root{--bg:#0F172A;--surface:#1E293B;--surface-2:#172554;--ink:#F1F5F9;--ink-2:#94A3B8;--line:#334155;--accent:#60A5FA;--accent-strong:#93C5FD;--accent-soft:#1E3A8A;--accent-ink:#0F172A;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(96,165,250,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
 body{background:var(--bg);color:var(--ink)}
 input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
 }
@@ -144,6 +144,58 @@ document.addEventListener('input',function(e){
 },true);
 </script>
 <style>.statgrid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.stat *{overflow-wrap:anywhere;min-width:0}.stat .svalue,.stat .sval{white-space:normal}</style>
+<style id="kl-blue-unify">
+/* 2026-12-17 トップページ（道具箱型）と色・見た目を統一 */
+:root{--blue:#1D4ED8;--blue-dd:#1E3A8A;--panel:#EFF6FF;--sel:#DBEAFE;--muted:#475569;--accent-ink:#FFFFFF;--shadow:none}
+@media (prefers-color-scheme: dark){:root{--blue:#60A5FA;--blue-dd:#93C5FD;--panel:#172554;--sel:#1E3A8A;--muted:#94A3B8;--accent-ink:#0F172A}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px;margin-bottom:16px}
+@media(max-width:640px){.panel{padding:16px}}
+h1{font-size:24px;line-height:1.35}h2{font-size:19px}h3{font-size:16px}
+.sub,.desc{color:var(--muted)}
+a{color:var(--blue)}
+.crumb a{color:var(--blue);font-weight:700}
+.btn{border-radius:8px;min-height:44px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--blue-dd);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--sel)}
+.btn.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.plain:hover{background:var(--panel)}
+.btn.sm{min-height:44px}
+input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="color"],input[type="file"],select,textarea{border-radius:8px;border-color:var(--line);background:var(--surface);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--blue)}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--blue)}
+.seg{background:var(--panel);border-radius:8px;padding:4px}
+.seg button{border-radius:8px;min-height:44px;color:var(--muted)}
+.seg button.active{background:var(--sel);color:var(--blue-dd);box-shadow:none;font-weight:700}
+.chip,.quickchip{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.chip.active,.quickchip.active{background:var(--sel);color:var(--blue-dd);border-color:var(--blue)}
+.resultbox,.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.rel a{background:var(--panel);color:var(--blue-dd);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+table.data th,.datatbl th{background:var(--panel);color:var(--ink)}
+.navbtn.active{background:var(--sel)}
+.navbtn.active svg{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.cssout,.codeout{background:var(--panel);color:var(--ink);border-radius:8px}
+.listrow{border-color:var(--line)}
+.delbtn{min-height:44px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:700}
+img,svg,canvas,iframe{max-width:100%}
+.seg{display:grid;grid-template-columns:repeat(2,1fr)}
+.seg:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(5):last-child),.seg:has(>button:nth-child(6):last-child),.seg:has(>button:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(7):last-child),.seg:has(>button:nth-child(8):last-child),.seg:has(>button:nth-child(11):last-child),.seg:has(>button:nth-child(12):last-child){grid-template-columns:repeat(4,1fr)}
+.seg:has(>button:nth-child(10):last-child),.seg:has(>button:nth-child(13):last-child),.seg:has(>button:nth-child(14):last-child),.seg:has(>button:nth-child(15):last-child){grid-template-columns:repeat(5,1fr)}
+.seg button{min-width:0;padding-left:4px;padding-right:4px}
+.seg>button{grid-column:auto!important;width:auto!important;justify-self:stretch!important}
+@media(max-width:430px){.seg button{font-size:13px}}
+.catchip,.presetrow button{min-height:44px}
+button[data-preset-cat]{min-height:44px!important}
+input[type="range"]{min-height:44px}
+table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important;overflow-wrap:anywhere}
+.favbtn,.starbtn,.favstar{min-width:44px;min-height:44px}
+
+.tblwrap,.tablescroll{overflow-x:auto;max-width:100%}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -456,6 +508,10 @@ function $(id) { return document.getElementById(id); }
         });
       });
     })();
+</script>
+<script>
+/* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */
+try{var _k='unit',_r=JSON.parse(localStorage.getItem('kantan-tools:v1:recent')||'[]');if(!Array.isArray(_r))_r=[];_r=_r.filter(function(x){return x!==_k});_r.unshift(_k);localStorage.setItem('kantan-tools:v1:recent',JSON.stringify(_r.slice(0,10)));}catch(e){}
 </script>
 </body>
 </html>

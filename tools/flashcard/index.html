@@ -20,7 +20,7 @@
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "問題と答えはどう書けばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "1行に1組ずつ、「問題,答え」の形で書いてください。カンマの代わりにタブで区切ることもできます。最初のカンマより前が問題、後ろが答えになるため、答えの中にカンマがあってもそのまま答えとして扱われます。区切りがない行や、問題・答えのどちらかが空の行は読み飛ばされます。入力欄を変更したら、欄の外を押して確定するとカードが読み直されます。"}}, {"@type": "Question", "name": "英単語の単語帳に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。たとえば「apple,りんご」「book,本」のように書くと、英単語を見て意味を思い出す練習ができます。日本語から英語を思い出す練習にしたい場合は、「りんご,apple」のように問題と答えを入れ替えてください。資格の用語や年号、公式などにも同じ形で使えます。"}}, {"@type": "Question", "name": "学習とテストの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "学習はカードの問題を見て、カードか「答えを見る」を押すと答えが出る形です。「前へ」「次へ」で移動でき、最後のカードの次は最初のカードに戻ります。テストは答えを書いて「判定する」を押す形で、正解・不正解と正しい答えが表示され、解いた数と正解の数が数えられます。"}}, {"@type": "Question", "name": "カードの並びを混ぜられますか？", "acceptedAnswer": {"@type": "Answer", "text": "学習では「並びを混ぜる」を押すと、カードの順番が入れ替わり、最初のカードから表示されます。テストは入力した順番で出題されます。"}}, {"@type": "Question", "name": "テストの答えはどのように判定されますか？", "acceptedAnswer": {"@type": "Answer", "text": "入力した答えの前後の空白を取り除いたうえで、登録した答えと完全に同じかどうかで判定します。漢字とひらがなの違い、英字の大文字・小文字の違いなど、表記が違う場合は不正解になります。「飛ばす」を押すと次の問題へ進み、解いた数には入りません。"}}, {"@type": "Question", "name": "入力した問題と答えは保存されますか？外部に送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存機能はなく、入力した問題と答えが外部に送信されることもありません。学習やテストはお使いの端末の中で行われます。次回も使いたい場合は、問題と答えの一覧を別に保管しておいてください。"}}]}
 </script>
 <style>
-:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+:root{--bg:#F5F7FA;--surface:#ffffff;--ink:#0F172A;--ink-2:#475569;--line:#E2E8F0;--accent:#1D4ED8;--accent-soft:#DBEAFE;--accent-strong:#1E3A8A;--surface-2:#EFF6FF;--danger:#bc3f33;--ring:rgba(29,78,216,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
@@ -130,7 +130,7 @@ input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid
 <meta name="color-scheme" content="light dark" />
 <style>
 @media (prefers-color-scheme: dark){
-:root{--bg:#111614;--surface:#1a201d;--surface-2:#232b27;--ink:#e8eeeb;--ink-2:#9db0a5;--line:#2e3833;--accent:#3ec39c;--accent-strong:#5fd3ae;--accent-soft:#1d2f28;--accent-ink:#0a1512;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(62,195,156,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+:root{--bg:#0F172A;--surface:#1E293B;--surface-2:#172554;--ink:#F1F5F9;--ink-2:#94A3B8;--line:#334155;--accent:#60A5FA;--accent-strong:#93C5FD;--accent-soft:#1E3A8A;--accent-ink:#0F172A;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(96,165,250,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
 body{background:var(--bg);color:var(--ink)}
 input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
 }
@@ -156,6 +156,58 @@ document.addEventListener('input',function(e){
 },true);
 </script>
 <style>.statgrid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.stat *{overflow-wrap:anywhere;min-width:0}.stat .svalue,.stat .sval{white-space:normal}</style>
+<style id="kl-blue-unify">
+/* 2026-12-17 トップページ（道具箱型）と色・見た目を統一 */
+:root{--blue:#1D4ED8;--blue-dd:#1E3A8A;--panel:#EFF6FF;--sel:#DBEAFE;--muted:#475569;--accent-ink:#FFFFFF;--shadow:none}
+@media (prefers-color-scheme: dark){:root{--blue:#60A5FA;--blue-dd:#93C5FD;--panel:#172554;--sel:#1E3A8A;--muted:#94A3B8;--accent-ink:#0F172A}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px;margin-bottom:16px}
+@media(max-width:640px){.panel{padding:16px}}
+h1{font-size:24px;line-height:1.35}h2{font-size:19px}h3{font-size:16px}
+.sub,.desc{color:var(--muted)}
+a{color:var(--blue)}
+.crumb a{color:var(--blue);font-weight:700}
+.btn{border-radius:8px;min-height:44px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--blue-dd);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--sel)}
+.btn.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.plain:hover{background:var(--panel)}
+.btn.sm{min-height:44px}
+input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="color"],input[type="file"],select,textarea{border-radius:8px;border-color:var(--line);background:var(--surface);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--blue)}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--blue)}
+.seg{background:var(--panel);border-radius:8px;padding:4px}
+.seg button{border-radius:8px;min-height:44px;color:var(--muted)}
+.seg button.active{background:var(--sel);color:var(--blue-dd);box-shadow:none;font-weight:700}
+.chip,.quickchip{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.chip.active,.quickchip.active{background:var(--sel);color:var(--blue-dd);border-color:var(--blue)}
+.resultbox,.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.rel a{background:var(--panel);color:var(--blue-dd);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+table.data th,.datatbl th{background:var(--panel);color:var(--ink)}
+.navbtn.active{background:var(--sel)}
+.navbtn.active svg{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.cssout,.codeout{background:var(--panel);color:var(--ink);border-radius:8px}
+.listrow{border-color:var(--line)}
+.delbtn{min-height:44px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:700}
+img,svg,canvas,iframe{max-width:100%}
+.seg{display:grid;grid-template-columns:repeat(2,1fr)}
+.seg:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(5):last-child),.seg:has(>button:nth-child(6):last-child),.seg:has(>button:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(7):last-child),.seg:has(>button:nth-child(8):last-child),.seg:has(>button:nth-child(11):last-child),.seg:has(>button:nth-child(12):last-child){grid-template-columns:repeat(4,1fr)}
+.seg:has(>button:nth-child(10):last-child),.seg:has(>button:nth-child(13):last-child),.seg:has(>button:nth-child(14):last-child),.seg:has(>button:nth-child(15):last-child){grid-template-columns:repeat(5,1fr)}
+.seg button{min-width:0;padding-left:4px;padding-right:4px}
+.seg>button{grid-column:auto!important;width:auto!important;justify-self:stretch!important}
+@media(max-width:430px){.seg button{font-size:13px}}
+.catchip,.presetrow button{min-height:44px}
+button[data-preset-cat]{min-height:44px!important}
+input[type="range"]{min-height:44px}
+table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important;overflow-wrap:anywhere}
+.favbtn,.starbtn,.favstar{min-width:44px;min-height:44px}
+
+.tblwrap,.tablescroll{overflow-x:auto;max-width:100%}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -296,6 +348,10 @@ segWire('fcMode', 'data-mode', v => {
   if(v === 'test'){ fcCards = parseDeck(); fcTestReset(); }
 });
 fcInit();
+</script>
+<script>
+/* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */
+try{var _k='flashcard',_r=JSON.parse(localStorage.getItem('kantan-tools:v1:recent')||'[]');if(!Array.isArray(_r))_r=[];_r=_r.filter(function(x){return x!==_k});_r.unshift(_k);localStorage.setItem('kantan-tools:v1:recent',JSON.stringify(_r.slice(0,10)));}catch(e){}
 </script>
 </body>
 </html>

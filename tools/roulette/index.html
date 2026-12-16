@@ -20,7 +20,7 @@
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "候補はどう書けばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "「候補」の欄に、1行に1つずつ書いてください。空の行は読み飛ばされ、行の前後の空白は取り除かれます。「抽選する」を押すと、書いた候補の中からランダムに1つが選ばれて表示されます。"}}, {"@type": "Question", "name": "順番決めやくじ引きに使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。たとえば「Aさん」「Bさん」「Cさん」「Dさん」と書いて抽選すると、1人が選ばれます。次の人を決めるときは、選ばれた人を候補から消して、もう一度抽選してください。同じ候補のまま何度も抽選すると、同じ人が続けて選ばれることもあります。"}}, {"@type": "Question", "name": "同じ候補を2行書くとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "2行分として数えられるため、その候補が選ばれる可能性が2倍になります。重みを付けたい場合に使えますが、公平に選びたい場合は、同じ候補を重複して書かないでください。"}}, {"@type": "Question", "name": "抽選は公平ですか？", "acceptedAnswer": {"@type": "Answer", "text": "候補は、端末の乱数の仕組みを使って、どの候補も同じ可能性になるように選ばれます。ただし、候補が少ない場合は、同じ候補が続けて選ばれることも普通に起こります。"}}, {"@type": "Question", "name": "これまでの結果はどこまで残りますか？", "acceptedAnswer": {"@type": "Answer", "text": "直近10回までの結果が「これまでの結果」に新しい順で表示されます。ページを開き直すと結果は消えます。保存機能はなく、入力した候補が外部に送信されることもありません。"}}, {"@type": "Question", "name": "サイコロはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "サイコロの数（1〜5個）を選んで「サイコロを振る」を押すと、出た目と合計が表示されます。1の目から6の目まで、どの目も同じ可能性で出ます。"}}]}
 </script>
 <style>
-:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+:root{--bg:#F5F7FA;--surface:#ffffff;--ink:#0F172A;--ink-2:#475569;--line:#E2E8F0;--accent:#1D4ED8;--accent-soft:#DBEAFE;--accent-strong:#1E3A8A;--surface-2:#EFF6FF;--danger:#bc3f33;--ring:rgba(29,78,216,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
@@ -129,7 +129,7 @@ input[type="file"]{width:100%;min-height:48px;padding:10px 12px;border:1px solid
 <meta name="color-scheme" content="light dark" />
 <style>
 @media (prefers-color-scheme: dark){
-:root{--bg:#111614;--surface:#1a201d;--surface-2:#232b27;--ink:#e8eeeb;--ink-2:#9db0a5;--line:#2e3833;--accent:#3ec39c;--accent-strong:#5fd3ae;--accent-soft:#1d2f28;--accent-ink:#0a1512;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(62,195,156,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+:root{--bg:#0F172A;--surface:#1E293B;--surface-2:#172554;--ink:#F1F5F9;--ink-2:#94A3B8;--line:#334155;--accent:#60A5FA;--accent-strong:#93C5FD;--accent-soft:#1E3A8A;--accent-ink:#0F172A;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(96,165,250,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
 body{background:var(--bg);color:var(--ink)}
 input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
 }
@@ -155,6 +155,58 @@ document.addEventListener('input',function(e){
 },true);
 </script>
 <style>.statgrid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.stat *{overflow-wrap:anywhere;min-width:0}.stat .svalue,.stat .sval{white-space:normal}</style>
+<style id="kl-blue-unify">
+/* 2026-12-17 トップページ（道具箱型）と色・見た目を統一 */
+:root{--blue:#1D4ED8;--blue-dd:#1E3A8A;--panel:#EFF6FF;--sel:#DBEAFE;--muted:#475569;--accent-ink:#FFFFFF;--shadow:none}
+@media (prefers-color-scheme: dark){:root{--blue:#60A5FA;--blue-dd:#93C5FD;--panel:#172554;--sel:#1E3A8A;--muted:#94A3B8;--accent-ink:#0F172A}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px;margin-bottom:16px}
+@media(max-width:640px){.panel{padding:16px}}
+h1{font-size:24px;line-height:1.35}h2{font-size:19px}h3{font-size:16px}
+.sub,.desc{color:var(--muted)}
+a{color:var(--blue)}
+.crumb a{color:var(--blue);font-weight:700}
+.btn{border-radius:8px;min-height:44px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--blue-dd);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--sel)}
+.btn.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.plain:hover{background:var(--panel)}
+.btn.sm{min-height:44px}
+input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="color"],input[type="file"],select,textarea{border-radius:8px;border-color:var(--line);background:var(--surface);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--blue)}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--blue)}
+.seg{background:var(--panel);border-radius:8px;padding:4px}
+.seg button{border-radius:8px;min-height:44px;color:var(--muted)}
+.seg button.active{background:var(--sel);color:var(--blue-dd);box-shadow:none;font-weight:700}
+.chip,.quickchip{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.chip.active,.quickchip.active{background:var(--sel);color:var(--blue-dd);border-color:var(--blue)}
+.resultbox,.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.rel a{background:var(--panel);color:var(--blue-dd);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+table.data th,.datatbl th{background:var(--panel);color:var(--ink)}
+.navbtn.active{background:var(--sel)}
+.navbtn.active svg{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.cssout,.codeout{background:var(--panel);color:var(--ink);border-radius:8px}
+.listrow{border-color:var(--line)}
+.delbtn{min-height:44px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:700}
+img,svg,canvas,iframe{max-width:100%}
+.seg{display:grid;grid-template-columns:repeat(2,1fr)}
+.seg:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(5):last-child),.seg:has(>button:nth-child(6):last-child),.seg:has(>button:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(7):last-child),.seg:has(>button:nth-child(8):last-child),.seg:has(>button:nth-child(11):last-child),.seg:has(>button:nth-child(12):last-child){grid-template-columns:repeat(4,1fr)}
+.seg:has(>button:nth-child(10):last-child),.seg:has(>button:nth-child(13):last-child),.seg:has(>button:nth-child(14):last-child),.seg:has(>button:nth-child(15):last-child){grid-template-columns:repeat(5,1fr)}
+.seg button{min-width:0;padding-left:4px;padding-right:4px}
+.seg>button{grid-column:auto!important;width:auto!important;justify-self:stretch!important}
+@media(max-width:430px){.seg button{font-size:13px}}
+.catchip,.presetrow button{min-height:44px}
+button[data-preset-cat]{min-height:44px!important}
+input[type="range"]{min-height:44px}
+table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important;overflow-wrap:anywhere}
+.favbtn,.starbtn,.favstar{min-width:44px;min-height:44px}
+
+.tblwrap,.tablescroll{overflow-x:auto;max-width:100%}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -290,6 +342,10 @@ $('diceGo').addEventListener('click', () => {
   $('diceOut').textContent = vals.map(v => DICE_FACES[v - 1]).join(' ');
   $('diceNote').textContent = '出た目：' + vals.join('、') + '／合計 ' + vals.reduce((a, b) => a + b, 0);
 });
+</script>
+<script>
+/* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */
+try{var _k='roulette',_r=JSON.parse(localStorage.getItem('kantan-tools:v1:recent')||'[]');if(!Array.isArray(_r))_r=[];_r=_r.filter(function(x){return x!==_k});_r.unshift(_k);localStorage.setItem('kantan-tools:v1:recent',JSON.stringify(_r.slice(0,10)));}catch(e){}
 </script>
 </body>
 </html>

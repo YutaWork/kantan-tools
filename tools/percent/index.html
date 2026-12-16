@@ -20,7 +20,7 @@
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "30は120の何％ですか？", "acceptedAnswer": {"@type": "Answer", "text": "25％です。「割合」を選び、比べる量に30、基準の量に120を入れると出ます。計算方法は「比べる量 ÷ 基準の量 × 100」です。"}}, {"@type": "Question", "name": "10,000円を10％増やすといくらになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "11,000円になります。増えた額は1,000円です。「増やす」を選び、元の価格と増加率を入れると、増えた後の価格と増えた額が出ます。"}}, {"@type": "Question", "name": "120から90に減ったら、何％減ったことになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "25％減ったことになります。「前後を比べる」を選び、変更前に120、変更後に90を入れると、増減率は-25％と表示されます。増えた場合は＋、減った場合は−で表示します。"}}, {"@type": "Question", "name": "30が25％にあたるとき、もとの数はいくつですか？", "acceptedAnswer": {"@type": "Answer", "text": "120です。「もとの数」を選び、あたる量に30、割合に25を入れると出ます。計算方法は「あたる量 ÷（割合 ÷ 100）」です。"}}, {"@type": "Question", "name": "達成率・構成比・前年との増減は計算できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。道具の上の「目的から選ぶ」で「達成率」を押すと実績と目標、「構成比」を押すと部分と全体の欄に変わり、割合が出ます。「前年と比べる」を押すと前年の値と今年の値の欄に変わり、増減率（何％増えた・減ったか）が出ます。今年が前年の何％かを知りたいときは「割合」で今年の値を比べる量、前年の値を基準の量に入れてください。"}}, {"@type": "Question", "name": "％を小数や分数に直すとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "「割合」と「前後を比べる」の結果の下に換算が出ます。たとえば25％は小数0.25・分数1/4です。分数は約分して分母が100以下のときだけ出し、割り切れないときは小数に「約」を付けて出します。"}}, {"@type": "Question", "name": "20%引きのあと10%引きは、30%引きですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、通算では28%引きです。2回目の10%引きは、1回目の割引後の価格にかかるためです。たとえば10,000円なら、20%引きで8,000円、さらに10%引きで7,200円になります。「割引の重ね掛け」で元の価格と2つの割引率を入れると、通算の割引率と割引後の価格が出ます。"}}, {"@type": "Question", "name": "値引き後の価格も計算できますか？", "acceptedAnswer": {"@type": "Answer", "text": "値引き後の価格は「消費税・割引計算」の道具で計算できます。このページの下の関連ツールから開けます。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。計算はすべてお使いの端末の中で行われ、入力した数字が外部に送信されることはありません。"}}]}
 </script>
 <style>
-:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+:root{--bg:#F5F7FA;--surface:#ffffff;--ink:#0F172A;--ink-2:#475569;--line:#E2E8F0;--accent:#1D4ED8;--accent-soft:#DBEAFE;--accent-strong:#1E3A8A;--surface-2:#EFF6FF;--danger:#bc3f33;--ring:rgba(29,78,216,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
@@ -118,7 +118,7 @@ label.field{display:block;margin-bottom:16px;font-size:13px;font-weight:700}labe
 <meta name="color-scheme" content="light dark" />
 <style>
 @media (prefers-color-scheme: dark){
-:root{--bg:#111614;--surface:#1a201d;--surface-2:#232b27;--ink:#e8eeeb;--ink-2:#9db0a5;--line:#2e3833;--accent:#3ec39c;--accent-strong:#5fd3ae;--accent-soft:#1d2f28;--accent-ink:#0a1512;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(62,195,156,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+:root{--bg:#0F172A;--surface:#1E293B;--surface-2:#172554;--ink:#F1F5F9;--ink-2:#94A3B8;--line:#334155;--accent:#60A5FA;--accent-strong:#93C5FD;--accent-soft:#1E3A8A;--accent-ink:#0F172A;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(96,165,250,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
 body{background:var(--bg);color:var(--ink)}
 input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
 }
@@ -144,6 +144,58 @@ document.addEventListener('input',function(e){
 },true);
 </script>
 <style>.statgrid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.stat *{overflow-wrap:anywhere;min-width:0}.stat .svalue,.stat .sval{white-space:normal}</style>
+<style id="kl-blue-unify">
+/* 2026-12-17 トップページ（道具箱型）と色・見た目を統一 */
+:root{--blue:#1D4ED8;--blue-dd:#1E3A8A;--panel:#EFF6FF;--sel:#DBEAFE;--muted:#475569;--accent-ink:#FFFFFF;--shadow:none}
+@media (prefers-color-scheme: dark){:root{--blue:#60A5FA;--blue-dd:#93C5FD;--panel:#172554;--sel:#1E3A8A;--muted:#94A3B8;--accent-ink:#0F172A}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px;margin-bottom:16px}
+@media(max-width:640px){.panel{padding:16px}}
+h1{font-size:24px;line-height:1.35}h2{font-size:19px}h3{font-size:16px}
+.sub,.desc{color:var(--muted)}
+a{color:var(--blue)}
+.crumb a{color:var(--blue);font-weight:700}
+.btn{border-radius:8px;min-height:44px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--blue-dd);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--sel)}
+.btn.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.plain:hover{background:var(--panel)}
+.btn.sm{min-height:44px}
+input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="color"],input[type="file"],select,textarea{border-radius:8px;border-color:var(--line);background:var(--surface);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--blue)}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--blue)}
+.seg{background:var(--panel);border-radius:8px;padding:4px}
+.seg button{border-radius:8px;min-height:44px;color:var(--muted)}
+.seg button.active{background:var(--sel);color:var(--blue-dd);box-shadow:none;font-weight:700}
+.chip,.quickchip{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.chip.active,.quickchip.active{background:var(--sel);color:var(--blue-dd);border-color:var(--blue)}
+.resultbox,.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.rel a{background:var(--panel);color:var(--blue-dd);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+table.data th,.datatbl th{background:var(--panel);color:var(--ink)}
+.navbtn.active{background:var(--sel)}
+.navbtn.active svg{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.cssout,.codeout{background:var(--panel);color:var(--ink);border-radius:8px}
+.listrow{border-color:var(--line)}
+.delbtn{min-height:44px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:700}
+img,svg,canvas,iframe{max-width:100%}
+.seg{display:grid;grid-template-columns:repeat(2,1fr)}
+.seg:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(5):last-child),.seg:has(>button:nth-child(6):last-child),.seg:has(>button:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(7):last-child),.seg:has(>button:nth-child(8):last-child),.seg:has(>button:nth-child(11):last-child),.seg:has(>button:nth-child(12):last-child){grid-template-columns:repeat(4,1fr)}
+.seg:has(>button:nth-child(10):last-child),.seg:has(>button:nth-child(13):last-child),.seg:has(>button:nth-child(14):last-child),.seg:has(>button:nth-child(15):last-child){grid-template-columns:repeat(5,1fr)}
+.seg button{min-width:0;padding-left:4px;padding-right:4px}
+.seg>button{grid-column:auto!important;width:auto!important;justify-self:stretch!important}
+@media(max-width:430px){.seg button{font-size:13px}}
+.catchip,.presetrow button{min-height:44px}
+button[data-preset-cat]{min-height:44px!important}
+input[type="range"]{min-height:44px}
+table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important;overflow-wrap:anywhere}
+.favbtn,.starbtn,.favstar{min-width:44px;min-height:44px}
+
+.tblwrap,.tablescroll{overflow-x:auto;max-width:100%}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -484,6 +536,10 @@ segWire('pctPurpose', 'data-ppurpose', function(p){
 ['pctBasePart','pctBaseRate'].forEach(function(id){ $(id).addEventListener('input', updatePctBase); });
 ['pctOff2Price','pctOff2Rate1','pctOff2Rate2'].forEach(function(id){ $(id).addEventListener('input', updatePctOff2); });
 updatePctUp(); updatePctRatio(); updatePctChg(); updatePctOf(); updatePctBase(); updatePctOff2();
+</script>
+<script>
+/* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */
+try{var _k='percent',_r=JSON.parse(localStorage.getItem('kantan-tools:v1:recent')||'[]');if(!Array.isArray(_r))_r=[];_r=_r.filter(function(x){return x!==_k});_r.unshift(_k);localStorage.setItem('kantan-tools:v1:recent',JSON.stringify(_r.slice(0,10)));}catch(e){}
 </script>
 </body>
 </html>

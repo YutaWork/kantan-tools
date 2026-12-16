@@ -20,7 +20,7 @@
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "作ったQRコードに期限はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。URLや文章そのものをQRコードの中に入れる形のため、後から期限が切れたり、読み取り回数で止まったりすることはありません。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。QRコードを作る処理はすべてお使いの端末の中で行われ、URL・文章・Wi-Fiのパスワードが外部に送信されることはありません。"}}, {"@type": "Question", "name": "連絡先・メール・電話のQRコードは作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "作れます。「連絡先」を選んで名前（会社名・電話番号・メールアドレス・ホームページの住所は任意）を入れると、読み取ったときに連絡先の登録画面が開くQRコードができます。「メール」では宛先と件名・本文が入ったメール作成画面が、「電話」では電話をかける画面が開きます。連絡先は入れる項目が多いほど模様が細かくなるため、必要な項目だけにするのがおすすめです。"}}, {"@type": "Question", "name": "Wi-FiのQRコードはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "「Wi-Fi」を選び、ネットワーク名（SSID）とパスワードを入れると、読み取るだけでWi-FiにつながるQRコードができます。来客用に印刷して置く使い方に向いています。パスワードを入れたQRコードは、見せてよい相手にだけ渡してください。"}}, {"@type": "Question", "name": "どれくらいの長さまで入れられますか？", "acceptedAnswer": {"@type": "Answer", "text": "汚れ・欠けへの強さで変わります。標準では半角で213文字まで（日本語は1文字で3つ分として数えるため約71文字まで）、弱いでは271文字まで、強いでは151文字まで、とても強いでは119文字までです。"}}, {"@type": "Question", "name": "商用利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "作ったQRコードは、チラシや名刺、店舗の案内などに使えます。ただし、読み取れるかどうかは印刷の大きさや紙の状態でも変わるため、配る前にスマホのカメラで読み取って確かめてください。"}}, {"@type": "Question", "name": "PNG画像とSVG画像はどちらを選べばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "画面で見せる・SNSや文書に貼るならPNG画像、大きく印刷する・印刷会社へ渡すならSVG画像が向いています。SVG画像は拡大してもぼやけません。"}}, {"@type": "Question", "name": "印刷するときの大きさはどれくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "名刺やチラシなど手元で読む場合は1辺2〜3cm以上、A4の案内など近くで読む場合は3〜5cm以上、離れて読む場合は読み取る距離の10分の1以上が目安です。内容が長いほど模様が細かくなるため、その分大きくしてください。"}}, {"@type": "Question", "name": "作ったQRコードの中身を確かめられますか？", "acceptedAnswer": {"@type": "Answer", "text": "「作ったQRコードを読み取って確かめる」を押すと、対応しているブラウザでは画面のQRコードを端末の中で読み取り、中身が入力と一致するかを表示します。入力が外部へ送られることはありません。対応していないブラウザではスマホのカメラで読み取って確かめてください。"}}, {"@type": "Question", "name": "QRコードの色は変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "変えられます。模様の色と背景の色で選んだ色が表示とPNG画像・SVG画像に反映されます。模様は濃い色、背景は白に近い色にして、明るさの差を4.5以上にするのが目安です。反転した組み合わせや対比の弱い組み合わせは読み取れないことがあります。"}}, {"@type": "Question", "name": "読み取れないときはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "QRコードの周りの白い余白を切り取らないこと、印刷を大きくすること、内容を短くすることを試してください。画面で見せる場合は、明るさを上げると読み取りやすくなります。"}}]}
 </script>
 <style>
-:root{--bg:#f3f5f3;--surface:#ffffff;--ink:#17211c;--ink-2:#57665e;--line:#d9e0da;--accent:#0b7560;--accent-soft:#dff0e9;--accent-strong:#095c4c;--surface-2:#ebefec;--danger:#bc3f33;--ring:rgba(11,117,96,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
+:root{--bg:#F5F7FA;--surface:#ffffff;--ink:#0F172A;--ink-2:#475569;--line:#E2E8F0;--accent:#1D4ED8;--accent-soft:#DBEAFE;--accent-strong:#1E3A8A;--surface-2:#EFF6FF;--danger:#bc3f33;--ring:rgba(29,78,216,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:16px;line-height:1.6}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
@@ -118,7 +118,7 @@ footer a{color:var(--ink-2)}
 <meta name="color-scheme" content="light dark" />
 <style>
 @media (prefers-color-scheme: dark){
-:root{--bg:#111614;--surface:#1a201d;--surface-2:#232b27;--ink:#e8eeeb;--ink-2:#9db0a5;--line:#2e3833;--accent:#3ec39c;--accent-strong:#5fd3ae;--accent-soft:#1d2f28;--accent-ink:#0a1512;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(62,195,156,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
+:root{--bg:#0F172A;--surface:#1E293B;--surface-2:#172554;--ink:#F1F5F9;--ink-2:#94A3B8;--line:#334155;--accent:#60A5FA;--accent-strong:#93C5FD;--accent-soft:#1E3A8A;--accent-ink:#0F172A;--warn:#e08b4e;--danger:#e07a6d;--ring:rgba(96,165,250,.4);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
 body{background:var(--bg);color:var(--ink)}
 input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
 }
@@ -144,6 +144,58 @@ document.addEventListener('input',function(e){
 },true);
 </script>
 <style>.statgrid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}.stat *{overflow-wrap:anywhere;min-width:0}.stat .svalue,.stat .sval{white-space:normal}</style>
+<style id="kl-blue-unify">
+/* 2026-12-17 トップページ（道具箱型）と色・見た目を統一 */
+:root{--blue:#1D4ED8;--blue-dd:#1E3A8A;--panel:#EFF6FF;--sel:#DBEAFE;--muted:#475569;--accent-ink:#FFFFFF;--shadow:none}
+@media (prefers-color-scheme: dark){:root{--blue:#60A5FA;--blue-dd:#93C5FD;--panel:#172554;--sel:#1E3A8A;--muted:#94A3B8;--accent-ink:#0F172A}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px;margin-bottom:16px}
+@media(max-width:640px){.panel{padding:16px}}
+h1{font-size:24px;line-height:1.35}h2{font-size:19px}h3{font-size:16px}
+.sub,.desc{color:var(--muted)}
+a{color:var(--blue)}
+.crumb a{color:var(--blue);font-weight:700}
+.btn{border-radius:8px;min-height:44px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--blue-dd);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--sel)}
+.btn.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.plain:hover{background:var(--panel)}
+.btn.sm{min-height:44px}
+input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="color"],input[type="file"],select,textarea{border-radius:8px;border-color:var(--line);background:var(--surface);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--blue)}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--blue)}
+.seg{background:var(--panel);border-radius:8px;padding:4px}
+.seg button{border-radius:8px;min-height:44px;color:var(--muted)}
+.seg button.active{background:var(--sel);color:var(--blue-dd);box-shadow:none;font-weight:700}
+.chip,.quickchip{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.chip.active,.quickchip.active{background:var(--sel);color:var(--blue-dd);border-color:var(--blue)}
+.resultbox,.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.rel a{background:var(--panel);color:var(--blue-dd);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+table.data th,.datatbl th{background:var(--panel);color:var(--ink)}
+.navbtn.active{background:var(--sel)}
+.navbtn.active svg{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.cssout,.codeout{background:var(--panel);color:var(--ink);border-radius:8px}
+.listrow{border-color:var(--line)}
+.delbtn{min-height:44px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:700}
+img,svg,canvas,iframe{max-width:100%}
+.seg{display:grid;grid-template-columns:repeat(2,1fr)}
+.seg:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(5):last-child),.seg:has(>button:nth-child(6):last-child),.seg:has(>button:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(7):last-child),.seg:has(>button:nth-child(8):last-child),.seg:has(>button:nth-child(11):last-child),.seg:has(>button:nth-child(12):last-child){grid-template-columns:repeat(4,1fr)}
+.seg:has(>button:nth-child(10):last-child),.seg:has(>button:nth-child(13):last-child),.seg:has(>button:nth-child(14):last-child),.seg:has(>button:nth-child(15):last-child){grid-template-columns:repeat(5,1fr)}
+.seg button{min-width:0;padding-left:4px;padding-right:4px}
+.seg>button{grid-column:auto!important;width:auto!important;justify-self:stretch!important}
+@media(max-width:430px){.seg button{font-size:13px}}
+.catchip,.presetrow button{min-height:44px}
+button[data-preset-cat]{min-height:44px!important}
+input[type="range"]{min-height:44px}
+table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important;overflow-wrap:anywhere}
+.favbtn,.starbtn,.favstar{min-width:44px;min-height:44px}
+
+.tblwrap,.tablescroll{overflow-x:auto;max-width:100%}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -787,6 +839,10 @@ function $(id) { return document.getElementById(id); }
         });
       });
     })();
+</script>
+<script>
+/* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */
+try{var _k='qrcode',_r=JSON.parse(localStorage.getItem('kantan-tools:v1:recent')||'[]');if(!Array.isArray(_r))_r=[];_r=_r.filter(function(x){return x!==_k});_r.unshift(_k);localStorage.setItem('kantan-tools:v1:recent',JSON.stringify(_r.slice(0,10)));}catch(e){}
 </script>
 </body>
 </html>

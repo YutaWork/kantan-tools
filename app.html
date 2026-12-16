@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Kantan Lab｜無料・登録不要の便利なWebツール集" />
     <meta name="twitter:description" content="日常のちょっとした計算・変換・文章チェックを、登録なしでその場で使える無料ツール集です。文字数カウント、消費税・割り勘、単位変換、ローン計算など全46ツールが無料で使えます。" />
-    <meta name="theme-color" content="#0b7560" />
+    <meta name="theme-color" content="#1D4ED8" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -34,41 +34,38 @@
     <script type="application/ld+json">
       {"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Kantan Lab", "url": "https://kantanlab.com/", "inLanguage": "ja", "description": "日常のちょっとした計算・変換・文章チェックを、登録なしでその場で使える無料ツール集です。文字数カウント、消費税・割り勘、単位変換、ローン計算など全46ツールが無料で使えます。"}, {"@type": "WebPage", "name": "Kantan Lab", "url": "https://kantanlab.com/", "inLanguage": "ja", "isPartOf": {"@type": "WebSite", "name": "Kantan Lab", "url": "https://kantanlab.com/"}}]}
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #f3f5f3;
+        --bg: #F5F7FA;
         --surface: #ffffff;
-        --surface-2: #ebefec;
-        --ink: #17211c;
-        --ink-2: #57665e;
-        --line: #d9e0da;
-        --accent: #0b7560;
-        --accent-strong: #095c4c;
-        --accent-soft: #dff0e9;
+        --surface-2: #EFF6FF;
+        --ink: #0F172A;
+        --ink-2: #475569;
+        --line: #E2E8F0;
+        --accent: #1D4ED8;
+        --accent-strong: #1E3A8A;
+        --accent-soft: #DBEAFE;
         --accent-ink: #ffffff;
         --warn: #b3541e;
         --danger: #bc3f33;
-        --ring: rgba(11, 117, 96, 0.35);
+        --ring: rgba(29, 78, 216, 0.35);
         --shadow: 0 1px 2px rgba(23, 33, 28, 0.06), 0 8px 24px rgba(23, 33, 28, 0.06);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #111614;
-          --surface: #1a201d;
-          --surface-2: #232b27;
-          --ink: #e8eeeb;
-          --ink-2: #9db0a5;
-          --line: #2e3833;
-          --accent: #3ec39c;
-          --accent-strong: #5fd3ae;
-          --accent-soft: #1d2f28;
-          --accent-ink: #0a1512;
+          --bg: #0F172A;
+          --surface: #1E293B;
+          --surface-2: #172554;
+          --ink: #F1F5F9;
+          --ink-2: #94A3B8;
+          --line: #334155;
+          --accent: #60A5FA;
+          --accent-strong: #93C5FD;
+          --accent-soft: #1E3A8A;
+          --accent-ink: #0F172A;
           --warn: #e08b4e;
           --danger: #e07a6d;
-          --ring: rgba(62, 195, 156, 0.4);
+          --ring: rgba(96, 165, 250, 0.4);
           --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
         }
       }
@@ -412,6 +409,58 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
   gtag('js', new Date());
   gtag('config', 'G-PSHHPD4M8Y');
 </script>
+<style id="kl-blue-unify">
+/* 2026-12-17 トップページ（道具箱型）と色・見た目を統一 */
+:root{--blue:#1D4ED8;--blue-dd:#1E3A8A;--panel:#EFF6FF;--sel:#DBEAFE;--muted:#475569;--accent-ink:#FFFFFF;--shadow:none}
+@media (prefers-color-scheme: dark){:root{--blue:#60A5FA;--blue-dd:#93C5FD;--panel:#172554;--sel:#1E3A8A;--muted:#94A3B8;--accent-ink:#0F172A}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1152px;margin:0 auto;padding:16px 16px 40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px;margin-bottom:16px}
+@media(max-width:640px){.panel{padding:16px}}
+h1{font-size:24px;line-height:1.35}h2{font-size:19px}h3{font-size:16px}
+.sub,.desc{color:var(--muted)}
+a{color:var(--blue)}
+.crumb a{color:var(--blue);font-weight:700}
+.btn{border-radius:8px;min-height:44px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--blue-dd);border-color:var(--blue)}
+.btn.ghost:hover{background:var(--sel)}
+.btn.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.plain:hover{background:var(--panel)}
+.btn.sm{min-height:44px}
+input[type="text"],input[type="number"],input[type="date"],input[type="time"],input[type="color"],input[type="file"],select,textarea{border-radius:8px;border-color:var(--line);background:var(--surface);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--ring);border-color:var(--blue)}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--blue)}
+.seg{background:var(--panel);border-radius:8px;padding:4px}
+.seg button{border-radius:8px;min-height:44px;color:var(--muted)}
+.seg button.active{background:var(--sel);color:var(--blue-dd);box-shadow:none;font-weight:700}
+.chip,.quickchip{border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.chip.active,.quickchip.active{background:var(--sel);color:var(--blue-dd);border-color:var(--blue)}
+.resultbox,.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.rel a{background:var(--panel);color:var(--blue-dd);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+table.data th,.datatbl th{background:var(--panel);color:var(--ink)}
+.navbtn.active{background:var(--sel)}
+.navbtn.active svg{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.cssout,.codeout{background:var(--panel);color:var(--ink);border-radius:8px}
+.listrow{border-color:var(--line)}
+.delbtn{min-height:44px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:700}
+img,svg,canvas,iframe{max-width:100%}
+.seg{display:grid;grid-template-columns:repeat(2,1fr)}
+.seg:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(5):last-child),.seg:has(>button:nth-child(6):last-child),.seg:has(>button:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}
+.seg:has(>button:nth-child(7):last-child),.seg:has(>button:nth-child(8):last-child),.seg:has(>button:nth-child(11):last-child),.seg:has(>button:nth-child(12):last-child){grid-template-columns:repeat(4,1fr)}
+.seg:has(>button:nth-child(10):last-child),.seg:has(>button:nth-child(13):last-child),.seg:has(>button:nth-child(14):last-child),.seg:has(>button:nth-child(15):last-child){grid-template-columns:repeat(5,1fr)}
+.seg button{min-width:0;padding-left:4px;padding-right:4px}
+.seg>button{grid-column:auto!important;width:auto!important;justify-self:stretch!important}
+@media(max-width:430px){.seg button{font-size:13px}}
+.catchip,.presetrow button{min-height:44px}
+button[data-preset-cat]{min-height:44px!important}
+input[type="range"]{min-height:44px}
+table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important;overflow-wrap:anywhere}
+.favbtn,.starbtn,.favstar{min-width:44px;min-height:44px}
+
+.tblwrap,.tablescroll{overflow-x:auto;max-width:100%}
+</style>
 </head>
   <body>
     <div class="wrap">
@@ -5978,6 +6027,18 @@ function renderListSaveState(){
   if(at){
     const d = new Date(at);
     el.textContent = 'この端末に保存済み（' + d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + '）';
+  } else if(['shop','check','fridge'].some(function(k){return listStore[k].length;})) {
+    el.textContent = 'この端末に保存済みです。';
+  } else if(['shop','check','fridge'].some(function(k){return listStore[k].length;})) {
+    el.textContent = 'この端末に保存済みです。';
+  } else if(['shop','check','fridge'].some(function(k){return listStore[k].length;})) {
+    el.textContent = 'この端末に保存済みです。';
+  } else if(['shop','check','fridge'].some(function(k){return listStore[k].length;})) {
+    el.textContent = 'この端末に保存済みです。';
+  } else if(['shop','check','fridge'].some(function(k){return listStore[k].length;})) {
+    el.textContent = 'この端末に保存済みです。';
+  } else if(['shop','check','fridge'].some(function(k){return listStore[k].length;})) {
+    el.textContent = 'この端末に保存済みです。';
   } else {
     el.textContent = '項目を追加すると、この端末のブラウザに自動で保存されます。';
   }
@@ -6070,6 +6131,7 @@ $('listCopy').addEventListener('click', async () => {
   const text = names[listMode] + '\n' + (lines.join('\n') || '（項目なし）');
   try { await navigator.clipboard.writeText(text); $('listSaveState').textContent = 'コピーしました。メモアプリなどに貼れます。'; }
   catch(e) { alert('コピーできませんでした。'); }
+  setTimeout(renderListSaveState, 2500);
 });
 
 let planMode = 'menu';
