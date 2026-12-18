@@ -292,7 +292,7 @@ input[type="color"]{width:64px;height:40px;padding:2px;border:1px solid var(--li
 .listbtns3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 .listbtns .btn,.listbtns3 .btn{width:100%;padding:10px 6px;white-space:nowrap}
 .expired{color:#b3261e;font-weight:700}
-.expiry{flex:none;white-space:nowrap;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.grow .itemname{display:inline}.expiry{margin-left:8px}.expiry{display:inline-block;white-space:nowrap;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
 .expiry.expired{color:#b3261e;border-color:#b3261e}
 
 .flashcard{border:2px solid var(--accent);border-radius:14px;padding:26px 18px;text-align:center;font-size:1.15rem;font-weight:700;min-height:110px;display:flex;align-items:center;justify-content:center;background:#fff;cursor:pointer}
@@ -682,7 +682,7 @@ function renderList(){
       const md = (d.getFullYear() !== today.getFullYear() ? d.getFullYear() + '/' : '') + (d.getMonth() + 1) + '/' + d.getDate();
       extra = '<span class="expiry' + (days < 0 ? ' expired' : '') + '" title="期限 ' + it.date + '">' + md + (days < 0 ? '・過ぎた' : days === 0 ? '・今日まで' : '・あと' + days + '日') + '</span>';
     }
-    html += '<div class="listrow' + (it.done ? ' done' : '') + '"><input type="checkbox" data-lidx="' + i + '"' + (it.done ? ' checked' : '') + '><span class="grow">' + escHtml(it.name) + extra + '</span><button class="delbtn" data-ldel="' + i + '">削除</button></div>';
+    html += '<div class="listrow' + (it.done ? ' done' : '') + '"><input type="checkbox" data-lidx="' + i + '"' + (it.done ? ' checked' : '') + '><span class="grow"><span class="itemname">' + escHtml(it.name) + '</span>' + extra + '</span><button class="delbtn" data-ldel="' + i + '">削除</button></div>';
   }
   $('listOut').innerHTML = html || '<p class="note">まだ項目がありません</p>';
   Array.prototype.forEach.call($('listOut').querySelectorAll('[data-lidx]'), function(cb){
