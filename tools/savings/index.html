@@ -212,10 +212,7 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
   <nav class="crumb"><a href="../../">Kantan Lab</a> › お金・家計 › 積立シミュレーション</nav>
 
   <section class="panel" aria-label="積立シミュレーション">
-            <div class="panelhead">
-              <h1>積立シミュレーション</h1>
-              <button class="btn plain sm" id="savClear" type="button">入力をクリア</button>
-            </div>
+            <h1>積立シミュレーション</h1>
             <p class="sub">毎月の積立で元本と運用益がどう伸びるか試算します。目標額から毎月の積立額、届くまでの期間、必要な利回りの逆算、最初に入れる金額にも対応。つみたてNISA・老後資金・教育資金・住宅頭金の試算に使え、入力は外部へ送られません。</p>
 <p class="note">例：毎月3万円を年利5%で20年積み立てると、元本720万円に対して合計は約1,233万円。1,000万円を20年でためるには毎月24,400円が必要です（将来の成果を約束するものではありません）。</p>
             <div class="seg grid2 grid2-sm" id="savMode">
@@ -279,7 +276,7 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
               <div class="stat"><div class="slabel">最終金額</div><div class="svalue mono" id="savYieldFinal">—</div></div>
             </div>
             <p class="note" id="savRevNote" hidden></p>
-            <div class="btnrow"><button class="btn ghost sm" id="savCopyBtn" type="button">結果をコピーする</button></div>
+            <div class="btnrow"><button class="btn ghost sm" id="savCopyBtn" type="button">結果をコピーする</button><button class="btn plain sm" id="savClear" type="button">初期値に戻す</button></div>
             <p class="note">コピーされる文には、積立の条件と、元本・運用益・最終金額、一定の利回りが続く前提の概算で将来の成果を約束しないことだけが入ります。</p>
             <div class="btnrow" id="savToRevRow">
               <button class="btn ghost" id="savToRev" type="button">この最終金額を目標額にする</button>
