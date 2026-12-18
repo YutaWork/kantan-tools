@@ -179,7 +179,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ring);outline-offse
 .listrow{border-color:var(--line)}
 .delbtn{min-height:44px;border-radius:8px;background:var(--panel);color:var(--blue-dd);border:1px solid var(--blue);font-weight:700}
 img,svg,canvas,iframe{max-width:100%}
-.seg{display:grid;grid-template-columns:repeat(2,1fr)}
+.seg{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}
+#splitRatio{grid-template-columns:repeat(5,1fr)}
 .seg:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
 .seg:has(>button:nth-child(5):last-child),.seg:has(>button:nth-child(6):last-child),.seg:has(>button:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}
 .seg:has(>button:nth-child(7):last-child),.seg:has(>button:nth-child(8):last-child),.seg:has(>button:nth-child(11):last-child),.seg:has(>button:nth-child(12):last-child){grid-template-columns:repeat(4,1fr)}
