@@ -1,0 +1,23 @@
+このフォルダの libheif-bundle.js について
+About libheif-bundle.js in this folder
+
+- 部品名 / Component: libheif（HEIC/HEIF画像の読み取り部品）
+- 取り込んだ版 / Version: libheif-js 1.23.7（libheif-wasm/libheif-bundle.js、無改変）
+- 取得元 / Source:
+  - npm パッケージ「libheif-js」 https://www.npmjs.com/package/libheif-js
+  - libheif 本体 https://github.com/strukturag/libheif
+- ライセンス / License: GNU Lesser General Public License v3.0（LGPL-3.0）
+  全文は同じフォルダの LICENSE.txt にあります。
+  The full license text is in LICENSE.txt in this folder.
+- 置き方 / How it is used:
+  この部品は自前のコードとは混ぜず、差し替え可能な別ファイルのまま置いています。
+  Kantan Lab のページは、HEIC画像が選ばれたときにだけ、このファイルを後から
+  読み込んで使います（ページ表示時には読み込みません）。
+  This library is kept as a separate, replaceable file and is not combined
+  into Kantan Lab's own code. It is loaded on demand only when a HEIC image
+  is selected.
+- HEVC の特許について / Note on HEVC patents:
+  この部品のライセンスはソフトウェアの著作権に関するもので、HEVC の特許の
+  許諾を含むものではありません。
+  This license covers the software copyright only and does not grant any
+  HEVC patent license.
