@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://kantanlab.com/tools/listkanri/" />
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "3種類のリストは別々に保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。買い物リスト・チェックリスト・冷蔵庫の在庫はそれぞれ別の項目を持ち、切り替えて使えます。「済んだ項目を消す」と「全部消す」は、表示中の種類だけに働きます。"}}, {"@type": "Question", "name": "型を入れると、すでにある項目は消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "消えません。旅行・出張の荷造り、引っ越し作業、キャンプの持ち物の型は、チェックリストの末尾に8項目ずつ追加されます。同じ型を2回入れると項目も重なります。"}}, {"@type": "Question", "name": "冷蔵庫の在庫の期限はどう表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "期限の近い順に並び、項目の横に期限と「あと◯日」「今日まで」「過ぎています」のいずれかが出ます。期限は付けなくても追加できます。"}}, {"@type": "Question", "name": "別の端末でも同じリストを使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "自動では引き継がれません。「書き出す」で保存したファイルを別の端末で「読み込む」と使えますが、読み込むとその端末の今のリストはファイルの内容に置き換わります。"}}, {"@type": "Question", "name": "リストが消えてしまうことはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存先はこの端末のブラウザなので、ブラウザのデータを消すとリストも消えます。大事なリストは「書き出す」でファイルに控えてください。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。リストはこの端末のブラウザの中にだけ保存され、外部へ送信されません。書き出し・読み込み・コピーも端末の中で行われます。"}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "3種類のリストは別々に保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。買い物リスト・チェックリスト・冷蔵庫の在庫はそれぞれ別の項目を持ち、切り替えて使えます。「済んだ項目を消す」と「全部消す」は、表示中の種類だけに働きます。"}}, {"@type": "Question", "name": "型を入れると、すでにある項目は消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "消えません。旅行・出張の荷造り、引っ越し作業、キャンプの持ち物の型は、チェックリストの末尾に8項目ずつ追加されます。同じ型を2回入れると項目も重なります。"}}, {"@type": "Question", "name": "項目の順番は変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "買い物リストとチェックリストでは、項目の左端のつまみをつかんで上下に動かすと並び替えでき、その順番のまま保存されます。つまみにキーボードの焦点を当てて上下の矢印キーでも動かせます。冷蔵庫の在庫は期限の近い順に自動で並ぶため、並び替えはできません。"}}, {"@type": "Question", "name": "冷蔵庫の在庫の期限はどう表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "期限の近い順に並び、項目の横に期限と「あと◯日」「今日まで」「過ぎています」のいずれかが出ます。期限は付けなくても追加できます。"}}, {"@type": "Question", "name": "別の端末でも同じリストを使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "自動では引き継がれません。「書き出す」で保存したファイルを別の端末で「読み込む」と使えますが、読み込むとその端末の今のリストはファイルの内容に置き換わります。"}}, {"@type": "Question", "name": "リストが消えてしまうことはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "保存先はこの端末のブラウザなので、ブラウザのデータを消すとリストも消えます。大事なリストは「書き出す」でファイルに控えてください。"}}, {"@type": "Question", "name": "入力した内容が外部に送られることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。リストはこの端末のブラウザの中にだけ保存され、外部へ送信されません。書き出し・読み込み・コピーも端末の中で行われます。"}}]}
 </script>
 <style>
       :root {
@@ -560,6 +560,17 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style>
+/* 252番：リスト管理の並び替え（左端のつまみをつかんで動かす。指・マウス両対応のポインター操作） */
+.dragbtn{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink-2);cursor:grab;touch-action:none;padding:0}
+.dragbtn:active{cursor:grabbing}
+.dragbtn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.dragbtn svg{pointer-events:none;display:block}
+.listrow .grow{min-width:0;overflow-wrap:anywhere}
+.listrow.dragfloat{position:fixed;z-index:80;margin:0;background:var(--surface);border:1px solid var(--accent);border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.28);opacity:.97}
+.dragph{border:2px dashed var(--accent);border-radius:10px;background:var(--accent-soft);box-sizing:border-box}
+body.dragging-now,body.dragging-now *{user-select:none!important;-webkit-user-select:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -577,7 +588,7 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
     <ol class="steps">
       <li>「買い物リスト」「チェックリスト」「冷蔵庫の在庫」から使う種類を選びます。</li>
       <li>項目を入れて「追加する」を押します。チェックリストでは型を選んで一括で入れることもでき、冷蔵庫の在庫では期限も付けられます。</li>
-      <li>終わった項目にチェックを付けます。控えが要るときは「書き出す」でファイルに保存し、「コピー」で文章として貼ることもできます。</li>
+      <li>終わった項目にチェックを付けます。買い物リストとチェックリストでは、項目の左端のつまみをつかんで上下に動かすと並び替えでき、その順番のまま保存されます。控えが要るときは「書き出す」でファイルに保存し、「コピー」で文章として貼ることもできます。</li>
     </ol>
   </section>
 
@@ -588,6 +599,8 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
       <dd>はい。買い物リスト・チェックリスト・冷蔵庫の在庫はそれぞれ別の項目を持ち、切り替えて使えます。「済んだ項目を消す」と「全部消す」は、表示中の種類だけに働きます。</dd>
       <dt>型を入れると、すでにある項目は消えますか？</dt>
       <dd>消えません。旅行・出張の荷造り、引っ越し作業、キャンプの持ち物の型は、チェックリストの末尾に8項目ずつ追加されます。同じ型を2回入れると項目も重なります。</dd>
+      <dt>項目の順番は変えられますか？</dt>
+      <dd>買い物リストとチェックリストでは、項目の左端のつまみをつかんで上下に動かすと並び替えでき、その順番のまま保存されます。つまみにキーボードの焦点を当てて上下の矢印キーでも動かせます。冷蔵庫の在庫は期限の近い順に自動で並ぶため、並び替えはできません。</dd>
       <dt>冷蔵庫の在庫の期限はどう表示されますか？</dt>
       <dd>期限の近い順に並び、項目の横に期限と「あと◯日」「今日まで」「過ぎています」のいずれかが出ます。期限は付けなくても追加できます。</dd>
       <dt>別の端末でも同じリストを使えますか？</dt>
@@ -668,6 +681,88 @@ function renderListSaveState(){
   }
 }
 
+/* 252番：並び替え（買い物リスト・チェックリストのみ。冷蔵庫の在庫は期限順の自動並びのため対象外） */
+let dragCtx = null;
+function moveListItem(from, to){
+  const arr = listStore[listMode];
+  if(from === to || from < 0 || to < 0 || from >= arr.length || to >= arr.length) return false;
+  const it = arr.splice(from, 1)[0];
+  arr.splice(to, 0, it);
+  saveLists(); renderList();
+  return true;
+}
+function startListDrag(e, btn){
+  if(dragCtx) return;
+  if(e.pointerType === 'mouse' && e.button !== 0) return;
+  const row = btn.closest ? btn.closest('.listrow') : null;
+  if(!row || !row.parentNode) return;
+  const rows = Array.prototype.slice.call($('listOut').querySelectorAll('.listrow'));
+  if(rows.length < 2) return;
+  const from = rows.indexOf(row);
+  if(from < 0) return;
+  e.preventDefault();
+  const rect = row.getBoundingClientRect();
+  const ph = document.createElement('div');
+  ph.className = 'dragph';
+  ph.style.height = rect.height + 'px';
+  row.parentNode.insertBefore(ph, row);
+  dragCtx = { pid: e.pointerId, row: row, ph: ph, from: from, offY: e.clientY - rect.top, btn: btn };
+  row.classList.add('dragfloat');
+  row.style.top = rect.top + 'px';
+  row.style.left = rect.left + 'px';
+  row.style.width = rect.width + 'px';
+  document.body.classList.add('dragging-now');
+  try { btn.setPointerCapture(e.pointerId); } catch(err) {}
+  btn.addEventListener('pointermove', onListDragMove);
+  btn.addEventListener('pointerup', onListDragEnd);
+  btn.addEventListener('pointercancel', onListDragEnd);
+}
+function onListDragMove(e){
+  if(!dragCtx || e.pointerId !== dragCtx.pid) return;
+  const c = dragCtx;
+  const y = e.clientY;
+  c.row.style.top = (y - c.offY) + 'px';
+  const rows = Array.prototype.slice.call($('listOut').querySelectorAll('.listrow')).filter(function(r){ return r !== c.row; });
+  let before = null;
+  for(const r of rows){
+    const rc = r.getBoundingClientRect();
+    if(y < rc.top + rc.height / 2){ before = r; break; }
+  }
+  if(before) c.ph.parentNode.insertBefore(c.ph, before);
+  else c.ph.parentNode.appendChild(c.ph);
+  const edge = 72, step = 14;
+  if(y < edge) window.scrollBy(0, -step);
+  else if(y > window.innerHeight - edge) window.scrollBy(0, step);
+}
+function onListDragEnd(e){
+  if(!dragCtx || (e && e.pointerId !== dragCtx.pid)) return;
+  const c = dragCtx; dragCtx = null;
+  c.btn.removeEventListener('pointermove', onListDragMove);
+  c.btn.removeEventListener('pointerup', onListDragEnd);
+  c.btn.removeEventListener('pointercancel', onListDragEnd);
+  document.body.classList.remove('dragging-now');
+  /* placeholder より前にある他の行の数 = 移動先の位置 */
+  let to = 0;
+  const kids = Array.prototype.slice.call(c.ph.parentNode.children);
+  for(const k of kids){ if(k === c.ph) break; if(k.classList && k.classList.contains('listrow') && k !== c.row) to++; }
+  if(!moveListItem(c.from, to)) renderList();
+}
+function wireDragHandles(){
+  Array.prototype.forEach.call($('listOut').querySelectorAll('[data-ldrag]'), function(btn){
+    btn.addEventListener('pointerdown', function(e){ startListDrag(e, btn); });
+    btn.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      const i = parseInt(btn.getAttribute('data-ldrag'), 10);
+      const j = e.key === 'ArrowUp' ? i - 1 : i + 1;
+      if(moveListItem(i, j)){
+        const nb = $('listOut').querySelector('[data-ldrag="' + j + '"]');
+        if(nb) nb.focus();
+      }
+    });
+  });
+}
+
 function renderList(){
   const items = listStore[listMode];
   const today = new Date(); today.setHours(0,0,0,0);
@@ -682,7 +777,8 @@ function renderList(){
       const md = (d.getFullYear() !== today.getFullYear() ? d.getFullYear() + '/' : '') + (d.getMonth() + 1) + '/' + d.getDate();
       extra = '<span class="expiry' + (days < 0 ? ' expired' : '') + '" title="期限 ' + it.date + '">' + md + (days < 0 ? '・過ぎた' : days === 0 ? '・今日まで' : '・あと' + days + '日') + '</span>';
     }
-    html += '<div class="listrow' + (it.done ? ' done' : '') + '"><input type="checkbox" data-lidx="' + i + '"' + (it.done ? ' checked' : '') + '><span class="grow"><span class="itemname">' + escHtml(it.name) + '</span>' + extra + '</span><button class="delbtn" data-ldel="' + i + '">削除</button></div>';
+    const handle = listMode !== 'fridge' ? '<button type="button" class="dragbtn" data-ldrag="' + i + '" title="つかんで動かすと並び替えできます" aria-label="並び替えのつまみ。つかんで動かすか、上下の矢印キーで動かせます"><svg width="16" height="22" viewBox="0 0 16 22" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="4" r="1.8"/><circle cx="11.5" cy="4" r="1.8"/><circle cx="4.5" cy="11" r="1.8"/><circle cx="11.5" cy="11" r="1.8"/><circle cx="4.5" cy="18" r="1.8"/><circle cx="11.5" cy="18" r="1.8"/></svg></button>' : '';
+    html += '<div class="listrow' + (it.done ? ' done' : '') + '">' + handle + '<input type="checkbox" data-lidx="' + i + '"' + (it.done ? ' checked' : '') + '><span class="grow"><span class="itemname">' + escHtml(it.name) + '</span>' + extra + '</span><button class="delbtn" data-ldel="' + i + '">削除</button></div>';
   }
   $('listOut').innerHTML = html || '<p class="note">まだ項目がありません</p>';
   Array.prototype.forEach.call($('listOut').querySelectorAll('[data-lidx]'), function(cb){
@@ -691,8 +787,9 @@ function renderList(){
   Array.prototype.forEach.call($('listOut').querySelectorAll('[data-ldel]'), function(b){
     b.addEventListener('click', function(){ listStore[listMode].splice(parseInt(b.getAttribute('data-ldel'), 10), 1); saveLists(); renderList(); });
   });
+  wireDragHandles();
   const done = items.filter(x => x.done).length;
-  $('listNote').textContent = items.length + '件中 ' + done + '件が済みです';
+  $('listNote').textContent = items.length + '件中 ' + done + '件が済みです' + (listMode !== 'fridge' && items.length >= 2 ? '。左端のつまみをつかんで動かすと並び替えできます' : '');
 }
 segWire('listMode', 'data-mode', v => {
   listMode = v;
