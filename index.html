@@ -104,7 +104,11 @@ body{background:#0F172A}
 .kl-search::placeholder{color:#64748B}
 }
 
-.kl-pmanage{text-decoration:none;display:flex;align-items:center;justify-content:center}
+.kl-pmanage{text-decoration:none;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:transform .15s ease}
+.kl-ptools .kl-ptool:nth-child(n+3){display:none}
+.kl-prow.open .kl-ptools{flex-wrap:wrap}
+.kl-prow.open .kl-ptools .kl-ptool{display:flex;flex:1 1 40%}
+.kl-prow.open .kl-pmanage{transform:rotate(90deg)}
 .kl-ptool{text-decoration:none}
 .kl-foot a{color:inherit}
 /*kl-320fix*/@media(max-width:340px){.kl-genre{gap:6px;padding:10px 8px}.kl-gicon{flex-basis:26px;width:26px;height:26px}.kl-gname{font-size:12.5px}.kl-gex{font-size:10.5px}}
@@ -133,12 +137,12 @@ gtag('config','G-PSHHPD4M8Y');
     <div class="kl-prow" id="kl-favrow" hidden>
       <span class="kl-plabel">お気に入り</span>
       <span class="kl-ptools" id="kl-favs"></span>
-      <a class="kl-pmanage" href="app.html" aria-label="お気に入りを管理">›</a>
+      <button type="button" class="kl-pmanage" id="kl-favbtn" aria-label="お気に入りをすべて表示" aria-expanded="false" hidden>›</button>
     </div>
     <div class="kl-prow" id="kl-recrow" hidden>
       <span class="kl-plabel">最近使った</span>
       <span class="kl-ptools" id="kl-recs"></span>
-      <a class="kl-pmanage" href="app.html" aria-label="履歴を管理">›</a>
+      <button type="button" class="kl-pmanage" id="kl-recbtn" aria-label="最近使った道具をすべて表示" aria-expanded="false" hidden>›</button>
     </div>
   </div>
   <section class="kl-sec" id="kl-genre-sec">
@@ -210,7 +214,7 @@ var MAP={"pricetax": {"href": "tools/pricetax/", "short": "消費税", "svg": "<
 function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
 function fill(id,keys){
   var box=document.getElementById(id),shown=0;
-  keys.slice(0,2).forEach(function(k){
+  keys.forEach(function(k){
     var t=MAP[k];if(!t)return;
     var a=document.createElement('a');a.className='kl-ptool';a.href=t.href;
     a.innerHTML='<span class="kl-picon">'+t.svg+'</span><span class="kl-pname"></span>';
@@ -224,6 +228,18 @@ var r=fill('kl-recs',load('kantan-tools:v1:recent'));
 if(f)document.getElementById('kl-favrow').hidden=false;
 if(r)document.getElementById('kl-recrow').hidden=false;
 if(f||r)document.getElementById('kl-personal').hidden=false;
+function wire(btnId,rowId,count,label){
+  if(count<=2)return;
+  var b=document.getElementById(btnId),row=document.getElementById(rowId);
+  b.hidden=false;
+  b.addEventListener('click',function(){
+    var open=row.classList.toggle('open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+    b.setAttribute('aria-label',open?label+'を閉じる':label+'をすべて表示');
+  });
+}
+wire('kl-favbtn','kl-favrow',f,'お気に入り');
+wire('kl-recbtn','kl-recrow',r,'最近使った道具');
 document.querySelectorAll('.kl-row').forEach(function(a){
   a.addEventListener('click',function(){
     try{
