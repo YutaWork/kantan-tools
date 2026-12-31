@@ -558,13 +558,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › データ・開発 › 開発者ツール</nav>
 
 <section class="panel" aria-label="開発者ツール">
-<h1>開発者ツール</h1>
+<div class="favheadrow"><h1>開発者ツール</h1><button type="button" class="favstar" data-tool="devtools" aria-pressed="false" aria-label="開発者ツールをお気に入りに登録">☆</button></div>
 <p class="sub">正規表現・UUID・JWT・HTMLプレビュー・Favicon・UNIX時刻・URLパラメータ・サブネット・SQL整形の9作業を、ブラウザの中だけで処理します。</p>
 <p class="note">例：サブネットで192.168.1.10とCIDR 24を入れると、ネットワークアドレス192.168.1.0、使える範囲192.168.1.1〜192.168.1.254、ホスト数254と出ます。</p>
 <div class="seg grid3" id="devMode"><button data-mode="regex" class="active">正規表現</button><button data-mode="uuid">UUID生成</button><button data-mode="jwt">JWTデコード</button><button data-mode="htmlprev">HTMLプレビュー</button><button data-mode="favicon">Favicon作成</button><button data-mode="ts">時刻変換</button><button data-mode="urlprm">URLパラメータ</button><button data-mode="subnet">サブネット</button><button data-mode="sqlfmt">SQL整形</button></div><div id="devOptRegex"><div class="row"><div class="field"><label for="rePattern">正規表現</label><input type="text" id="rePattern" value="\d+"></div><div class="field"><label for="reFlags">オプション（g, i, m など）</label><input type="text" id="reFlags" value="g"></div></div><div class="field"><label for="reText">テストする文章</label><textarea class="ta" id="reText" rows="4">注文番号は12345で、金額は9800円です。</textarea></div><div class="btnrow"><button class="btn" id="reRun">テストする</button></div><p class="note" id="reNote"></p><div id="reOut" style="white-space:pre-wrap;word-break:break-all"></div></div><div id="devOptUuid" hidden><div class="row"><div class="field"><label for="uuidCount">作る個数</label><input type="number" id="uuidCount" value="5" min="1" max="100"></div></div><div class="btnrow"><button class="btn" id="uuidRun">生成する</button></div><div class="field"><label for="uuidOut">結果</label><textarea class="ta" id="uuidOut" rows="6" readonly></textarea></div><div class="btnrow"><button class="btn ghost" data-copy="uuidOut">結果をコピー</button></div><p class="note" id="uuidOutNote"></p></div><div id="devOptJwt" hidden><div class="field"><label for="jwtIn">JWT</label><textarea class="ta" id="jwtIn" rows="4">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</textarea></div><div class="btnrow"><button class="btn" id="jwtRun">内容を見る</button></div><div class="field"><label for="jwtOut">結果</label><textarea class="ta" id="jwtOut" rows="8" readonly></textarea></div><p class="note" id="jwtNote"></p></div><div id="devOptHtml" hidden><div class="field"><label for="hpIn">HTML</label><textarea class="ta" id="hpIn" rows="6"><h1 style="color:#2f6f5e">見出し</h1><p>段落の例です。</p></textarea></div><div class="btnrow"><button class="btn" id="hpRun">プレビューする</button></div><iframe id="hpFrame" sandbox="allow-scripts" style="width:100%;height:220px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe><p class="note">プレビューは隔離された枠の中で表示されます。このページ自体には影響しません。</p></div><div id="devOptFavicon" hidden><div class="row"><div class="field"><label for="fvText">文字（1〜2文字）</label><input type="text" id="fvText" value="か" maxlength="2"></div><div class="field"><label for="fvBg">背景の色</label><input type="color" id="fvBg" value="#2f6f5e"></div><div class="field"><label for="fvColor">文字の色</label><input type="color" id="fvColor" value="#ffffff"></div></div><div class="btnrow"><button class="btn" id="fvRun">作成する</button></div><p class="note" id="fvNote"></p><div id="fvPreview"></div><div class="btnrow" id="fvDlRow"></div></div>
@@ -785,6 +794,33 @@ $('sqlRun').addEventListener('click', function(){
   sql = sql.replace(/\s+(AND|OR)\s+/gi, '\n  $1 ');
   $('sqlOut').value = sql;
 });
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

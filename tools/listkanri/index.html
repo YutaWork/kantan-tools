@@ -571,13 +571,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .dragph{border:2px dashed var(--accent);border-radius:10px;background:var(--accent-soft);box-sizing:border-box}
 body.dragging-now,body.dragging-now *{user-select:none!important;-webkit-user-select:none!important}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 生活・健康 › リスト管理</nav>
 
 <section class="panel" aria-label="リスト管理">
-<h1>リスト管理</h1>
+<div class="favheadrow"><h1>リスト管理</h1><button type="button" class="favstar" data-tool="listkanri" aria-pressed="false" aria-label="リスト管理をお気に入りに登録">☆</button></div>
 <p class="sub">買い物・チェックリスト・冷蔵庫の在庫の3種類を使い分けられます。チェックリストには旅行・引っ越し・キャンプの型があり、冷蔵庫の在庫には期限を付けられます。</p>
 <p class="note">例：チェックリストで「旅行・出張の荷造り」の型を入れると、パスポート・運転免許証や着替えなど8項目が一括で追加されます。</p>
 <div class="seg grid3" id="listMode"><button data-mode="shop" class="active">買い物リスト</button><button data-mode="check">チェックリスト</button><button data-mode="fridge">冷蔵庫の在庫</button></div><div id="listTplRow" hidden><div class="row"><div class="field"><label for="tplSel">型を選んで一括で入れる</label><select id="tplSel"><option value="trip">旅行・出張の荷造り</option><option value="move">引っ越し作業</option><option value="camp">キャンプの持ち物</option></select></div></div><div class="btnrow"><button class="btn ghost" id="tplAdd">型を入れる</button></div></div><div class="row"><div class="field"><label for="listItem">項目</label><input type="text" id="listItem" placeholder="例：牛乳"></div><div class="field" id="listDateWrap" hidden><label for="listDate">期限（冷蔵庫の在庫用）</label><input type="date" id="listDate"></div></div><div class="listbtns"><button class="btn wide" id="listAdd">追加する</button><button class="btn ghost" id="listClearDone">済んだ項目を消す</button><button class="btn ghost" id="listClearAll">全部消す</button></div><p class="note" id="listNote"></p><div id="listOut"></div><p class="note" id="listSaveState" aria-live="polite"></p><div class="listbtns3"><button class="btn ghost" id="listExport">書き出す</button><button class="btn ghost" id="listImportBtn">読み込む</button><button class="btn ghost" id="listCopy">コピー</button></div><input type="file" id="listImport" accept="application/json,.json" hidden><p class="note">保存先はこの端末のブラウザです。ブラウザのデータを消すとリストも消えるため、大事なリストはファイルに書き出して控えてください。別の端末では、書き出したファイルを読み込むと使えます。</p>
@@ -855,6 +864,33 @@ $('listCopy').addEventListener('click', async () => {
   catch(e) { alert('コピーできませんでした。'); }
   setTimeout(renderListSaveState, 2500);
 });
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

@@ -223,13 +223,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 画像・デザイン › 色ツール</nav>
 
 <section class="panel" aria-label="色ツール">
-<h1>色ツール</h1>
+<div class="favheadrow"><h1>色ツール</h1><button type="button" class="favstar" data-tool="colortools" aria-pressed="false" aria-label="色ツールをお気に入りに登録">☆</button></div>
 <p class="sub">色番号を16進数・RGB・HSLで出し、類似色・補色・3色配色・濃淡の配色、文字と背景のコントラスト比の判定（AA・AAA）、画像の上位5色の取り出しができます。入力や画像は外部に送られません。</p>
 <p class="note">例：#2f6f5e は、赤47・緑111・青94に分けられます。</p>
 <h3>色番号の変換</h3><div class="row"><div class="field"><label>色を選ぶ</label><input type="color" id="ctPicker" value="#2f6f5e"></div><div class="field"><label>色番号（16進数）</label><input type="text" id="ctHex" value="#2f6f5e"></div></div><div class="statgrid" id="ctGrid"></div><h3 style="margin-top:20px">配色を作る</h3><div class="seg" id="palMode"><button data-mode="analog" class="active">類似色</button><button data-mode="comp">補色</button><button data-mode="triad">3色配色</button><button data-mode="mono">濃淡</button></div><div id="palOut"></div><h3 style="margin-top:20px">コントラスト判定</h3><div class="row"><div class="field"><label>文字の色</label><input type="color" id="ccText" value="#333333"></div><div class="field"><label>背景の色</label><input type="color" id="ccBg" value="#ffffff"></div></div><div class="statgrid" id="ccGrid"></div><p class="note">判定の目安：比率4.5以上で通常の文字でも読みやすい（AA）、7以上で最も厳しい基準（AAA）を満たします。</p>
@@ -415,6 +424,33 @@ $('ccGrid').innerHTML =
 $('ccText').addEventListener('input', renderContrast);
 $('ccBg').addEventListener('input', renderContrast);
 renderContrast();
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

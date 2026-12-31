@@ -208,13 +208,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 生活 › 世界時計</nav>
 
 <section class="panel" aria-label="世界時計">
-<h1>世界時計</h1>
+<div class="favheadrow"><h1>世界時計</h1><button type="button" class="favstar" data-tool="worldclock" aria-pressed="false" aria-label="世界時計をお気に入りに登録">☆</button></div>
 <p class="sub">東京・ロンドン・ニューヨーク・ロサンゼルス・ホノルル・シドニーの今の時刻と日付に加え、日本との時差の数字も並べて表示します。夏時間の切り替えにも対応し、1秒ごとに更新されます。</p>
 <p class="note">例：東京が12月3日15時のとき、ロンドンは同じ日の6時で、日本との時差は9時間です。</p>
 <div id="dtWorld"><div id="worldOut"></div><p class="note">あなたの端末の時刻をもとに、各都市の時刻を表示しています。時差は、あなたの端末の時刻をもとに、その場で計算しています。夏時間の切り替えにも対応しています。</p></div>
@@ -307,6 +316,33 @@ function renderWorld(){
 }
 renderWorld();
 setInterval(() => { if(!$('dtWorld').hidden) renderWorld(); }, 1000);
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

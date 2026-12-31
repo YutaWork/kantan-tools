@@ -558,13 +558,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › データ・開発 › ファイル確認</nav>
 
 <section class="panel" aria-label="ファイル確認">
-<h1>ファイル確認</h1>
+<div class="favheadrow"><h1>ファイル確認</h1><button type="button" class="favstar" data-tool="filecheck" aria-pressed="false" aria-label="ファイル確認をお気に入りに登録">☆</button></div>
 <p class="sub">ダウンロードしたファイルの名前・容量・種類・拡張子・更新日時と、配布元の値と見比べるためのSHA-256を調べます。SHA-256はコピーでき、ファイルは外部に送られません。</p>
 <p class="note">例：ファイルを選ぶと名前・容量・種類・拡張子・更新日時とSHA-256（64文字の16進数）が表示され、コピーできます。</p>
 <div class="field"><label for="fcFile">ファイルを選ぶ</label><input type="file" id="fcFile"></div><div class="statgrid" id="fcGrid"></div><p class="note" id="fcNote">ファイルを選ぶと、情報とSHA-256を表示します。</p><div class="hashbox" id="fcHash">（SHA-256は未計算）</div><div class="btnrow"><button class="btn ghost" id="fcCopy">SHA-256をコピー</button></div>
@@ -655,6 +664,33 @@ $('fcFile').addEventListener('change', async e => {
 });
 $('fcCopy').addEventListener('click', () => { copyText(fcHash, $('fcCopy')); });
 
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

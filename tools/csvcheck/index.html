@@ -216,13 +216,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › データ・開発 › CSV一括検査</nav>
 
 <section class="panel" aria-label="CSV一括検査">
-<h1>CSV一括検査</h1>
+<div class="favheadrow"><h1>CSV一括検査</h1><button type="button" class="favstar" data-tool="csvcheck" aria-pressed="false" aria-label="CSV一括検査をお気に入りに登録">☆</button></div>
 <p class="sub">CSVファイルを選ぶだけで、列のずれ・重複・空欄・文字化けの疑い・見出しの重複・引用符の閉じ忘れ・文字コードとBOMなどを検査し、行番号つきで知らせます。直したCSVやExcelへの書き出しもでき、ファイルは外部に送られません。</p>
 <p class="note">たとえば、3列の表で金額が「1,000」のようにカンマ入りだと、数値として読めない形として知らせます。</p>
 <div class="field" id="ccDrop" style="border:2px dashed var(--border,#ccc);border-radius:10px;padding:14px;"><label>CSVファイルを選ぶ（この枠にドラッグ＆ドロップもできます）</label><input type="file" id="ccFile" accept=".csv,.tsv,.txt"></div>
@@ -788,6 +797,33 @@ function csvcheckToXlsx(rows){
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
     el('ccNote').textContent = '直した内容をExcelのファイルとして書き出しました（' + fixed.rows.length.toLocaleString() + '行）。すべての文字は文字のままです。元のファイルは変更していません。';
   });
+})();
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
 })();
 </script>
 <script>

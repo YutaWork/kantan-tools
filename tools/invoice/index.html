@@ -210,13 +210,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 仕事 › 請求書・見積書</nav>
 
 <section class="panel" aria-label="請求書・見積書">
-<h1>請求書・見積書の作成</h1>
+<div class="favheadrow"><h1>請求書・見積書の作成</h1><button type="button" class="favstar" data-tool="invoice" aria-pressed="false" aria-label="請求書・見積書の作成をお気に入りに登録">☆</button></div>
 <p class="sub">品名・数量・単価を入れると、消費税と合計を計算し、請求書・見積書を印刷できる形で作ります。税率は10%と8%（軽減税率）から選べます。入力した内容は外部に送られません。</p>
 <p class="note">例：単価10,000円の品目を2個入れると、小計20,000円、消費税（10%）2,000円、合計22,000円です。</p>
 <div class="seg" id="invKind"><button data-mode="seikyu" class="active">請求書</button><button data-mode="mitsumori">見積書</button></div>
@@ -381,6 +390,33 @@ segWire('invKind', 'data-mode', function(v){ invKindState = v; invRun(); });
 for(var ii = 1; ii <= 5; ii++){ ['invName', 'invQty', 'invPrice'].forEach(function(pre){ $(pre + ii).addEventListener('input', invRun); }); }
 $('invPrint').addEventListener('click', function(){ window.print(); });
 invRun();
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

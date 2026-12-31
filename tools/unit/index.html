@@ -205,13 +205,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 計算・変換 › 単位変換</nav>
 
   <section class="panel" aria-label="単位変換">
-            <h1>単位変換</h1>
+            <div class="favheadrow"><h1>単位変換</h1><button type="button" class="favstar" data-tool="unit" aria-pressed="false" aria-label="単位変換をお気に入りに登録">☆</button></div>
             <p class="sub">インチ・フィート・ポンド・坪・畳・尺・升・貫などの尺貫法にも対応し、長さ・重さ・温度・面積・速さ・データ量・体積を相互に変換します。数値を入れるだけで即座に計算します。</p>
 <p class="note">例：1km＝1,000m、30℃＝86°F、1升＝約1.804リットル、1坪＝約3.306平方メートルに変換できます。</p>
             <p class="note" style="margin:10px 0 0">よく使う換算：</p><div id="unitPresets" aria-label="よく使う換算" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px"><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="length" data-preset-from="inch" data-preset-to="cm">インチ → cm</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="weight" data-preset-from="lb" data-preset-to="kg">ポンド → kg</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="area" data-preset-from="tsubo" data-preset-to="m2">坪 → 平方メートル</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="temp" data-preset-from="f" data-preset-to="c">華氏 → 摂氏</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="volume" data-preset-from="go" data-preset-to="ml">合 → mL</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="length" data-preset-from="shaku" data-preset-to="cm">尺 → cm</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="area" data-preset-from="jo" data-preset-to="m2">畳 → 平方メートル</button><button type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;min-height:36px" data-preset-cat="length" data-preset-from="mile" data-preset-to="km">マイル → km</button></div>
@@ -516,6 +525,33 @@ function $(id) { return document.getElementById(id); }
         });
       });
     })();
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

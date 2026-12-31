@@ -216,13 +216,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 文章・テキスト › テキスト整理</nav>
 
 <section class="panel" aria-label="テキスト整理">
-<h1>テキスト整理</h1>
+<div class="favheadrow"><h1>テキスト整理</h1><button type="button" class="favstar" data-tool="textseiri" aria-pressed="false" aria-label="テキスト整理をお気に入りに登録">☆</button></div>
 <p class="sub">文章の整理作業をまとめた道具です。空白・空行・改行の整理、重なった行の削除、行の並べ替え、行番号付け、文字列の置換（正規表現も使えます）ができます。文章は外部に送られず、この端末の中だけで処理されます。</p>
 <div class="seg grid2" id="seiriMode"><button data-mode="clean" class="active">空白・改行の整理</button><button data-mode="dedupe">重複行の削除</button><button data-mode="sort">行の並べ替え</button><button data-mode="linenum">行番号付け</button><button data-mode="replace">文字列の置換</button></div><p class="note" id="seiriExample">例：コピーした文章の余分な空白や空行を整えます。</p><div id="seiriOptClean"><label class="chk"><input type="checkbox" id="cleanSpace" checked> 連続する空白を1つにする</label><label class="chk"><input type="checkbox" id="cleanTrim" checked> 行の先頭と末尾の空白を取り除く</label><label class="chk"><input type="checkbox" id="cleanEmpty" checked> 空行を取り除く</label><label class="chk"><input type="checkbox" id="cleanJoin"> 改行をすべて取り除く</label></div><div id="seiriOptSort" hidden><div class="seg" id="sortMode"><button data-mode="asc" class="active">昇順</button><button data-mode="desc">降順</button></div><label class="chk"><input type="checkbox" id="sortNum"> 数値として並べる</label></div><div id="seiriOptLine" hidden><div class="row"><div class="field"><label>開始番号</label><input type="number" id="lnStart" value="1"></div><div class="field"><label>区切り文字</label><input type="text" id="lnSep" value=". "></div></div></div><div id="seiriOptRep" hidden><div class="row"><div class="field"><label>探す文字列</label><input type="text" id="repFrom" value="猫"></div><div class="field"><label>置き換える文字列</label><input type="text" id="repTo" value="犬"></div></div><label class="chk"><input type="checkbox" id="repCase"> 大文字・小文字を区別しない（英字）</label><label class="chk"><input type="checkbox" id="repRegex"> 正規表現を使う</label></div><div class="field"><label>文章</label><textarea class="ta" id="seiriIn" rows="6">猫が好きです。
   空白の  ある行です。
@@ -379,6 +388,33 @@ $('seiriRun').addEventListener('click', () => {
     } catch(e){ setOut('seiriOut', src, '正規表現に誤りがあります'); }
   }
 });
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

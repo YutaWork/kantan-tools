@@ -214,13 +214,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 生活・健康 › 健康計算</nav>
 
 <section class="panel" aria-label="健康計算">
-<h1>健康計算</h1>
+<div class="favheadrow"><h1>健康計算</h1><button type="button" class="favstar" data-tool="health" aria-pressed="false" aria-label="健康計算をお気に入りに登録">☆</button></div>
 <p class="sub">BMIと適正体重（低体重・普通体重・肥満の判定つき）、基礎代謝とふだんの活動量から1日の消費カロリー、起きる時刻から90分周期で寝る時刻の目安（睡眠サイクル）を計算します。医療の判断には使えません。</p>
 <p class="note">例：身長170cm・体重65kgなら、BMIは22.5で「普通体重」、適正体重は63.6kgです。</p>
 <div class="seg grid2 grid2-sm" id="heMode"><button data-mode="bmi" class="active">BMI・適正体重</button><button data-mode="bmr">基礎代謝・消費カロリー</button><button data-mode="sleep">睡眠サイクル</button></div><div id="heCalc"><div class="row"><div class="field"><label>身長（cm）</label><input type="number" id="heHeight" value="170" step="0.1"></div><div class="field"><label>体重（kg）</label><input type="number" id="heWeight" value="65" step="0.1"></div></div><div id="heBmrFields" hidden><div class="row"><div class="field"><label>年齢</label><input type="number" id="heAge" value="35"></div><div class="field"><label>性別</label><select id="heSex"><option value="m">男性</option><option value="f">女性</option></select></div></div><div class="field"><label>ふだんの活動量</label><select id="heAct"><option value="1.2">ほぼ運動しない</option><option value="1.375">軽い運動（週1〜3日）</option><option value="1.55" selected>中くらいの運動（週3〜5日）</option><option value="1.725">激しい運動（週6〜7日）</option></select></div></div><div class="btnrow"><button class="btn" id="heRun">計算する</button></div><div class="statgrid"><div class="stat"><span class="k" id="heK1">BMI</span><span class="v" id="heV1">-</span></div><div class="stat"><span class="k" id="heK2">判定・適正体重</span><span class="v" id="heV2" style="font-size:1rem">-</span></div></div><p class="note" id="heFormula"></p><p class="note" id="heNote"></p><div class="tblwrap" id="heActList"></div><div class="btnrow"><button class="btn ghost sm" id="heCopyBtn" type="button">結果をコピーする</button></div><p class="note">コピーされる文には、身長・体重・年齢・性別は含めません。BMIと判定・適正体重、または基礎代謝・消費カロリーと活動量、目安であることだけをコピーします。</p></div>
@@ -394,6 +403,33 @@ $('heCopyBtn').addEventListener('click', function(){ copyText(heCopyText, this);
 $('heRun').addEventListener('click', heCalc);
 ['heHeight', 'heWeight', 'heAge', 'heSex', 'heAct'].forEach(id => { $(id).addEventListener('input', heCalc); $(id).addEventListener('change', heCalc); });
 heCalc();
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

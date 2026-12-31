@@ -216,13 +216,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 画像・デザイン › 画像からPDF作成</nav>
 
 <section class="panel" aria-label="画像からPDF作成">
-<h1>画像からPDF作成</h1>
+<div class="favheadrow"><h1>画像からPDF作成</h1><button type="button" class="favstar" data-tool="imgpdf" aria-pressed="false" aria-label="画像からPDF作成をお気に入りに登録">☆</button></div>
 <p class="sub">写真やスキャンした書類・レシートなどの画像を、A4縦のPDFに1枚ずつまとめて保存します。JPG・PNG・WebP・HEIC（iPhoneの写真）などの画像に対応し、選んだ順にページが並びます。画像は外部に送られず、この端末の中だけで処理されます。</p>
 <div class="field"><label>画像を選ぶ（複数選択できます）</label><input type="file" id="ipFile" accept="image/*,.heic,.heif" multiple></div><div class="btnrow"><button class="btn" id="ipRun">PDFを作る</button></div><p class="note" id="ipNote"></p><div class="btnrow" id="ipDlRow"></div>
 </section>
@@ -359,6 +368,33 @@ $('ipRun').addEventListener('click', async () => {
   dlLink('ipDlRow', pdf, 'images.pdf', 'PDFをダウンロード（' + pages.length + 'ページ）');
   $('ipNote').textContent = pages.length + '枚の画像からPDFを作りました（容量 ' + fmtBytes(pdf.size) + '）' + (failed.length ? '。読み取れなかった画像：' + failed.join('、') : '');
 });
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */

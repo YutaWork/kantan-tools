@@ -216,13 +216,22 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 .navbtn{background:var(--panel)}
 .navbtn:hover{background:var(--sel)}
 </style>
+<style id="kl254-style">
+.favheadrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 6px}
+.favheadrow h1{flex:1 1 auto;min-width:0;margin:0!important}
+.favstar{flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.favstar:hover{background:var(--surface);color:var(--ink)}
+.favstar:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.favstar[aria-pressed="true"]{color:#e8a33d}
+@media (max-width:480px){.favheadrow{gap:8px}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="crumb"><a href="../../">Kantan Lab</a> › 画像・デザイン › 画像加工</nav>
 
 <section class="panel" aria-label="画像加工">
-<h1>画像加工</h1>
+<div class="favheadrow"><h1>画像加工</h1><button type="button" class="favstar" data-tool="imageconv" aria-pressed="false" aria-label="画像加工をお気に入りに登録">☆</button></div>
 <p class="sub">写真の大きさや容量、形式（JPEG・PNG・WebP）の変換と、必要な部分の切り抜きができます。モザイク、証明写真（35×45ミリ）の作成、記録情報（撮影場所など）の確認、複数の画像の連結もできます。画像は外部に送られません。iPhoneの写真（HEIC）も選べます。</p>
 <div class="field"><label>画像を選ぶ</label><input type="file" id="icFile" accept="image/*,.heic,.heif"></div><p class="note" id="icSize"></p><div class="seg grid2" id="icMode"><button data-mode="conv" class="active">変換・圧縮</button><button data-mode="crop">切り抜き</button><button data-mode="mosaic">モザイク</button><button data-mode="photo">証明写真</button><button data-mode="exif">記録情報</button><button data-mode="join">連結</button></div><div id="icOptConv"><div class="row"><div class="field"><label>最大の幅（ピクセル、空欄は原寸）</label><input type="number" id="icWidth" placeholder="例：1200"></div><div class="field"><label>画質（JPEG・WebPのみ、10〜100）</label><input type="number" id="icQuality" value="85" min="10" max="100"></div></div><div class="seg grid3" id="icFmt"><button data-mode="jpeg" class="active">JPEG</button><button data-mode="png">PNG</button><button data-mode="webp">WebP</button></div></div><div id="icOptCrop" hidden><div class="row"><div class="field"><label>左からの位置</label><input type="number" id="crX" value="0"></div><div class="field"><label>上からの位置</label><input type="number" id="crY" value="0"></div></div><div class="row"><div class="field"><label>幅</label><input type="number" id="crW" value="300"></div><div class="field"><label>高さ</label><input type="number" id="crH" value="300"></div></div></div><div id="icOptMosaic" hidden><div class="row"><div class="field"><label>モザイクの粗さ（ピクセル）</label><input type="number" id="mzBlock" value="14" min="2" max="100"></div><div class="field"><label>範囲（空欄なら全体）左・上・幅・高さ</label><div style="display:flex;gap:6px"><input type="number" id="mzX" placeholder="左"><input type="number" id="mzY" placeholder="上"><input type="number" id="mzW" placeholder="幅"><input type="number" id="mzH" placeholder="高さ"></div></div></div><p class="note">顔や車のナンバーなど、見せたくない部分にモザイクをかけます。</p></div>
 <div id="icOptPhoto" hidden><p class="note">証明写真の大きさ（35×45ミリ、413×531ピクセル）に、中央で切り抜いて保存します。顔が中央に来る写真を使ってください。</p></div>
@@ -482,6 +491,33 @@ $('icFile').addEventListener('change', async e => {
   } catch(err){ $('exOut').innerHTML = '<p class="note">記録情報を読み取れませんでした</p>'; }
 });
 
+</script>
+<script>
+/* お気に入り登録（トップと同じ保存先） */
+(function(){
+  var KEY='kantan-tools:v1:favorites';
+  var star=document.querySelector('.favstar[data-tool]');
+  if(!star)return;
+  var key=star.getAttribute('data-tool');
+  var h1=document.querySelector('h1');
+  var name=h1?h1.textContent.trim():key;
+  function load(){
+    try{var f=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(f)?f.filter(function(x){return typeof x==='string'}):[]}catch(e){return[]}
+  }
+  function render(){
+    var on=load().indexOf(key)>=0;
+    star.textContent=on?'★':'☆';
+    star.setAttribute('aria-pressed',on?'true':'false');
+    star.setAttribute('aria-label',name+(on?'をお気に入りから外す':'をお気に入りに登録'));
+  }
+  star.addEventListener('click',function(){
+    var f=load();var i=f.indexOf(key);
+    if(i>=0)f.splice(i,1);else f.push(key);
+    try{localStorage.setItem(KEY,JSON.stringify(f))}catch(e){}
+    render();
+  });
+  render();
+})();
 </script>
 <script>
 /* 最近使った道具への記録（トップのお気に入り・履歴と同じ保存先） */
