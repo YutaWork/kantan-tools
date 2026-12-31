@@ -4,20 +4,97 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>電卓・分数計算｜約分と帯分数の表示つき無料ツール - Kantan Lab</title>
-<meta name="description" content="ボタン式の電卓で四則演算ができ、分数の足し算・引き算・掛け算・割り算も計算できます。答えは約分して帯分数で表示し、小数も一緒に出ます。登録不要・無料です。" />
+<meta name="description" content="分数キー「a/b」で分数や帯分数をそのまま計算できます。関数や括弧も使え、掛け算・割り算を足し算・引き算より先に計算します。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Kantan Lab" />
 <meta property="og:title" content="電卓・分数計算｜約分と帯分数の表示つき無料ツール - Kantan Lab" />
-<meta property="og:description" content="ボタン式の電卓で四則演算ができ、分数の足し算・引き算・掛け算・割り算も計算できます。答えは約分して帯分数で表示し、小数も一緒に出ます。登録不要・無料です。" />
+<meta property="og:description" content="分数キー「a/b」で分数や帯分数をそのまま計算できます。関数や括弧も使え、掛け算・割り算を足し算・引き算より先に計算します。" />
 <meta property="og:url" content="https://kantanlab.com/tools/calc/" />
 <meta property="og:locale" content="ja_JP" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="電卓・分数計算｜約分と帯分数の表示つき無料ツール - Kantan Lab" />
-<meta name="twitter:description" content="ボタン式の電卓で四則演算ができ、分数の足し算・引き算・掛け算・割り算も計算できます。答えは約分して帯分数で表示し、小数も一緒に出ます。登録不要・無料です。" />
+<meta name="twitter:description" content="分数キー「a/b」で分数や帯分数をそのまま計算できます。関数や括弧も使え、掛け算・割り算を足し算・引き算より先に計算します。" />
 <link rel="canonical" href="https://kantanlab.com/tools/calc/" />
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "分数の計算はどうしていますか？", "acceptedAnswer": {"@type": "Answer", "text": "分子と分母を入れて、足す・引く・掛ける・割るを選ぶと自動で計算します。答えは約分し、1より大きい場合は帯分数（整数と分数）の形で表示します。たとえば1/2＋1/3は5/6、3/2＋1/2は2と表示されます。小数での値も一緒に出ます。"}}, {"@type": "Question", "name": "約分とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "分子と分母を、両方を割り切れる同じ数で割って、できるだけ小さい分数にすることです。たとえば2/4は分子と分母を2で割って1/2になります。この道具の答えは自動で約分されます。"}}, {"@type": "Question", "name": "帯分数とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "整数の部分と分数の部分を並べた形です。たとえば7/3は「2 と 1/3」と表示されます。分子が分母より大きい分数（仮分数）を、この形に直して表示しています。"}}, {"@type": "Question", "name": "電卓の答えを分数で見るには？", "acceptedAnswer": {"@type": "Answer", "text": "表示中の数の下にある「答えを分数で見る」ボタンを押すと、約分した分数（帯分数）と小数を一緒に表示します。割り切れない小数のように分数で言い切れない場合は、近似の分数であることを添えて表示します。「答えを分数の計算へ送る」を押すと、その分数を下の分数の計算の「分数1」に入れられます。分数の計算の結果は「結果を電卓へ送る」で電卓へ戻せます。"}}, {"@type": "Question", "name": "電卓の計算の順序はどうなっていますか？", "acceptedAnswer": {"@type": "Answer", "text": "ボタンを押した順に計算します。たとえば2＋3×4と押すと、先に2＋3＝5を計算してから5×4＝20になります。掛け算を先に計算したい場合は、3×4＝12を先に出してから2を足してください。括弧の入力には対応していません。"}}, {"@type": "Question", "name": "パーセント（％）のボタンは何をしますか？", "acceptedAnswer": {"@type": "Answer", "text": "表示中の数を100で割ります。たとえば50のあとに％を押すと0.5になります。200の10％を求めたいときは、200×10％＝と押すと20になります。"}}, {"@type": "Question", "name": "0で割るとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "電卓では「エラー」と表示され、Cを押すと最初に戻ります。分数の計算では、分母に0を入れると入力を確認する案内が出て、0の分数で割ろうとすると「0では割れません」と表示されます。入力した内容はお使いの端末の中だけで使われ、外部に送られません。"}}]}
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "分数や帯分数はどう入力しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1/3は「1 → a/b → 3」、帯分数の2 と 1/3は「2 → a/b → 1 → a/b → 3」と押します。分母の後はそのまま演算子か＝を押せます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どの順序で計算しますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "以前のように押した順には計算しません。括弧の中、関数、累乗、掛け算・割り算、足し算・引き算の順です。2＋3×4は14、(2＋3)×4は20です。累乗が続くときは右から計算します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "関数や括弧はどこにありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「関数」を押すとキーが開き、もう一度押すと閉じます。角度は最初は度（DEG）です。DEGを押すと弧度（RAD）に切り替わります。logは常用対数、lnは自然対数です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "小数と分数を混ぜて計算できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "入力した小数は正確な分数として扱うので、0.1＋1/5は3/10です。正確に求められる平方根を除く関数の結果やπ、e、小数部分のある指数を使うと、その後は小数で計算します。約分後の分子か分母の絶対値が10の18乗を超える場合も同様です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "約分とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "分子と分母を、両方を割り切れる同じ数で割って、できるだけ小さい分数にすることです。たとえば2/4は分子と分母を2で割って1/2になります。この道具の答えは自動で約分されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "帯分数とは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "整数の部分と分数の部分を並べた形です。たとえば7/3は「2 と 1/3」と表示されます。分子が分母より大きい分数（仮分数）を、この形に直して表示しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "％ボタンは何をしますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "表示中の数を100で割ります。たとえば200の10％は「200 × 10 % ＝」で20になります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "0で割るとどうなりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0で割ったり、分母を0にして確定したりすると「エラー」と表示されます。Cを押すと最初に戻り、入力を再開できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "入力した内容は外部に送られますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "入力した内容はお使いの端末の中だけで計算に使われ、外部には送られません。"
+      }
+    }
+  ]
+}
 </script>
 <style>
 :root{--bg:#F5F7FA;--surface:#ffffff;--ink:#0F172A;--ink-2:#475569;--line:#E2E8F0;--accent:#1D4ED8;--accent-soft:#DBEAFE;--accent-strong:#1E3A8A;--surface-2:#EFF6FF;--danger:#bc3f33;--ring:rgba(29,78,216,.35);--shadow:0 1px 3px rgba(20,40,30,.08)}
@@ -96,8 +173,14 @@ table.datatbl th{background:var(--surface-2)}
 .calcgrid button { min-height: 52px; font-size: 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .calcgrid button.op { background: var(--surface-2); font-weight: 700; }
 .calcgrid button.eq { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.fracblock { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
-.fracblock h2 { margin-top: 0; }
+.calcdisp { overflow-wrap: anywhere; }
+.calcdisp .supp { min-height: 1.6em; color: var(--ink-2); font-size: 13px; }
+.calcgrid button { min-width: 0; padding: 2px; touch-action: manipulation; }
+.calcgrid .wide { grid-column: span 2; }
+.calcgrid button[aria-expanded="true"] { background: var(--sel); color: var(--blue-dd); border-color: var(--accent); }
+#calcFunctions { margin-top: 8px; grid-template-columns: repeat(5,minmax(0,1fr)); }
+#calcFunctions[hidden] { display: none; }
+#calcFunctions button { font-size: 15px; min-height: 44px; }
 /*133番：大きな金額でも結果の数字が枠からはみ出さない*/.stat{min-width:0}.stat .sval,.stat .svalue{overflow-wrap:anywhere}@media(max-width:640px){.pt-main{grid-template-columns:1fr}}
       /* レイアウト均等化（2026-12-14 全ページ点検）: タブは均等な格子にそろえる */
       .seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
@@ -233,53 +316,54 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
 
 <section class="panel" aria-label="電卓・分数計算">
 <div class="favheadrow"><h1>電卓・分数計算</h1><button type="button" class="favstar" data-tool="calc" aria-pressed="false" aria-label="電卓・分数計算をお気に入りに登録">☆</button></div>
-<p class="sub">ふつうの四則演算ができる電卓です。分数の計算もでき、答えは約分して帯分数で表示し、小数も一緒に出ます。</p>
-<p class="note">例：1/3＋1/6＝1/2（分数の計算もできます）。</p>
-<div class="calcdisp">
-              <div class="expr mono" id="calcExpr"></div>
-              <div class="val mono" id="calcDisp">0</div>
-            </div>
-            <div class="calcgrid" id="calcGrid">
-              <button data-k="C" class="op">C</button>
-              <button data-k="bs" class="op">⌫</button>
-              <button data-k="%" class="op">%</button>
-              <button data-k="/" class="op">÷</button>
-              <button data-k="7">7</button>
-              <button data-k="8">8</button>
-              <button data-k="9">9</button>
-              <button data-k="*" class="op">×</button>
-              <button data-k="4">4</button>
-              <button data-k="5">5</button>
-              <button data-k="6">6</button>
-              <button data-k="-" class="op">−</button>
-              <button data-k="1">1</button>
-              <button data-k="2">2</button>
-              <button data-k="3">3</button>
-              <button data-k="+" class="op">＋</button>
-              <button data-k="pm" class="op">±</button>
-              <button data-k="0">0</button>
-              <button data-k=".">.</button>
-              <button data-k="=" class="eq">＝</button>
-            </div>
-          
-<p class="note">使い方：数字と記号のボタンを押して計算します。計算は押した順に行われます（掛け算・割り算を先に計算する順序にはなりません）。「答えを分数で見る」を押すと、表示中の数を分数（帯分数）でも確認できます。「答えを分数の計算へ送る」を押すと、その数を下の分数の計算の「分数1」に入れられます。</p>
-<div class="btnrow">
-  <button class="btn ghost sm" id="calcFracBtn" type="button">答えを分数で見る</button>
-  <button class="btn ghost sm" id="calcToFrBtn" type="button">答えを分数の計算へ送る</button>
+<p class="sub">分数キー「a/b」で分数や帯分数をそのまま計算できます。関数や括弧も使え、掛け算・割り算を足し算・引き算より先に計算します。</p>
+<p class="note">例　1/3＋1/6＝1/2、2＋3×4＝14、sin(30)＝0.5（DEG）</p>
+<div class="calcdisp" aria-live="polite">
+  <div class="expr mono" id="calcExpr"></div>
+  <div class="val mono" id="calcDisp">0</div>
+  <div class="supp mono" id="calcSupplement"></div>
 </div>
-<p class="note" id="calcFracOut" hidden>分数では：<strong id="calcFracVal">-</strong></p>
-<div class="fracblock">
-<h2>分数の計算</h2>
-<div class="row3">
-<label class="field">分数1（分子／分母）<span style="display:flex;gap:6px;align-items:center"><input type="number" id="frN1" value="1"><span>／</span><input type="number" id="frD1" value="2"></span></label>
-<label class="field">計算<select id="frOp"><option value="add" selected>足す</option><option value="sub">引く</option><option value="mul">掛ける</option><option value="div">割る</option></select></label>
-<label class="field">分数2（分子／分母）<span style="display:flex;gap:6px;align-items:center"><input type="number" id="frN2" value="1"><span>／</span><input type="number" id="frD2" value="3"></span></label>
-</div>
-<p class="note">結果：<strong id="frOut">-</strong></p>
-<div class="btnrow">
-  <button class="btn ghost sm" id="frToCalcBtn" type="button">結果を電卓へ送る</button>
-</div>
-<p class="note" id="frSendNote" hidden></p>
+<div id="calculator">
+  <div class="calcgrid" id="calcGrid">
+    <button data-k="C" class="op">C</button>
+    <button data-k="bs" class="op">⌫</button>
+    <button data-k="%" class="op">%</button>
+    <button data-k="/" class="op">÷</button>
+    <button data-k="7">7</button>
+    <button data-k="8">8</button>
+    <button data-k="9">9</button>
+    <button data-k="*" class="op">×</button>
+    <button data-k="4">4</button>
+    <button data-k="5">5</button>
+    <button data-k="6">6</button>
+    <button data-k="-" class="op">−</button>
+    <button data-k="1">1</button>
+    <button data-k="2">2</button>
+    <button data-k="3">3</button>
+    <button data-k="+" class="op">＋</button>
+    <button data-k="pm" class="op">±</button>
+    <button data-k="0">0</button>
+    <button data-k=".">.</button>
+    <button data-k="frac" class="op">a/b</button>
+    <button data-k="functions" class="op wide" aria-expanded="false" aria-controls="calcFunctions">関数</button>
+    <button data-k="=" class="eq wide">＝</button>
+  </div>
+  <div class="calcgrid" id="calcFunctions" hidden>
+    <button data-k="sin" class="op">sin</button>
+    <button data-k="cos" class="op">cos</button>
+    <button data-k="tan" class="op">tan</button>
+    <button data-k="log" class="op">log</button>
+    <button data-k="ln" class="op">ln</button>
+    <button data-k="√" class="op">√</button>
+    <button data-k="x²" class="op">x²</button>
+    <button data-k="^" class="op">x^y</button>
+    <button data-k="π" class="op">π</button>
+    <button data-k="e" class="op">e</button>
+    <button data-k="(" class="op">(</button>
+    <button data-k=")" class="op">)</button>
+    <button data-k="1/x" class="op">1/x</button>
+    <button data-k="angle" class="op wide" id="calcAngle">DEG</button>
+  </div>
 </div>
 </section>
 
@@ -295,38 +379,42 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
       <tr><td>1/8</td><td>0.125</td><td>3/8</td><td>0.375</td></tr>
       <tr><td>1/10</td><td>0.1</td><td>9/10</td><td>0.9</td></tr>
     </table></div>
-    <p class="note">たとえば1/2＋1/3は、通分すると3/6＋2/6＝5/6です。上の分数の計算に分子1・分母2と分子1・分母3を入れて「足す」を選ぶと同じ結果になります。</p>
+    <p class="note">1/2＋1/3を通分すると3/6＋2/6＝5/6です。電卓で「1 → a/b → 2 → ＋ → 1 → a/b → 3 → ＝」と押して確認できます。</p>
   </section>
 
   <section class="panel" aria-label="使い方">
     <h2>使い方</h2>
     <ol class="steps">
-      <li>電卓は数字と記号（＋・−・×・÷）のボタンを押して計算し、最後に＝を押します。計算は押した順に行われます。</li>
-      <li>分数の計算は、2つの分数の分子と分母を入れ、足す・引く・掛ける・割るを選ぶと、結果が自動で出ます。答えは約分され、1より大きい場合は帯分数で表示されます。</li>
-      <li>電卓と分数の計算は行き来できます。電卓の「答えを分数で見る」で表示中の数を分数でも確認でき、「答えを分数の計算へ送る」で分数の計算の「分数1」に入れられます。分数の計算の「結果を電卓へ送る」を押すと、結果が電卓へ戻り、続きの計算ができます。</li>
-      <li>電卓のCは最初に戻すボタン、⌫は1文字消すボタン、±は符号を変えるボタン、％は表示中の数を100で割るボタンです。</li>
+      <li>数字と演算子を入力し、＝で式をまとめて計算します。以前の押した順の計算から、掛け算・割り算を先に行う方式に変わりました。先に足すには (2＋3)×4 のように括弧で囲みます。</li>
+      <li>1/3は「1 → a/b → 3」、2 と 1/3は「2 → a/b → 1 → a/b → 3」です。帯分数の分母の後にもう一度a/bを押すと数が確定します。</li>
+      <li>「関数」で関数と括弧のキーを開きます。度（DEG）から弧度（RAD）に変えるにはDEGを押します。sinや√は数の前に、x²や1/xは数の後に押します。閉じ忘れた括弧は＝で閉じます。</li>
+      <li>⌫で入力を消し、±で符号を変え、％で表示中の数を100で割ります。0で割るなどして「エラー」が出たらCでやり直します。</li>
+      <li>答えの下で小数や近似の分数を確認できます。＝の後に演算子を押すと答えから続けられ、数字を押すと新しい計算が始まります。</li>
     </ol>
-    <h3>入力例</h3>
-    <p class="note">分数1に3/4、分数2に2/3を入れて「掛ける」を選ぶと、答えは1/2（小数では約0.5）です。電卓で200×10％＝と押すと20になります。</p>
+    <p class="note">入力した小数は正確な分数として計算します。正確に求められる平方根を除く関数の答えやπなどを使うと小数で計算します。入力内容は端末内だけで使われ、外部には送られません。</p>
   </section>
 
   <section class="panel" aria-label="よくある質問">
     <h2>よくある質問</h2>
     <dl class="faq">
-      <dt>分数の計算はどうしていますか？</dt>
-      <dd>分子と分母を入れて、足す・引く・掛ける・割るを選ぶと自動で計算します。答えは約分し、1より大きい場合は帯分数（整数と分数）の形で表示します。たとえば1/2＋1/3は5/6、3/2＋1/2は2と表示されます。小数での値も一緒に出ます。</dd>
+      <dt>分数や帯分数はどう入力しますか？</dt>
+      <dd>1/3は「1 → a/b → 3」、帯分数の2 と 1/3は「2 → a/b → 1 → a/b → 3」と押します。分母の後はそのまま演算子か＝を押せます。</dd>
+      <dt>どの順序で計算しますか？</dt>
+      <dd>以前のように押した順には計算しません。括弧の中、関数、累乗、掛け算・割り算、足し算・引き算の順です。2＋3×4は14、(2＋3)×4は20です。累乗が続くときは右から計算します。</dd>
+      <dt>関数や括弧はどこにありますか？</dt>
+      <dd>「関数」を押すとキーが開き、もう一度押すと閉じます。角度は最初は度（DEG）です。DEGを押すと弧度（RAD）に切り替わります。logは常用対数、lnは自然対数です。</dd>
+      <dt>小数と分数を混ぜて計算できますか？</dt>
+      <dd>入力した小数は正確な分数として扱うので、0.1＋1/5は3/10です。正確に求められる平方根を除く関数の結果やπ、e、小数部分のある指数を使うと、その後は小数で計算します。約分後の分子か分母の絶対値が10の18乗を超える場合も同様です。</dd>
       <dt>約分とは何ですか？</dt>
       <dd>分子と分母を、両方を割り切れる同じ数で割って、できるだけ小さい分数にすることです。たとえば2/4は分子と分母を2で割って1/2になります。この道具の答えは自動で約分されます。</dd>
       <dt>帯分数とは何ですか？</dt>
       <dd>整数の部分と分数の部分を並べた形です。たとえば7/3は「2 と 1/3」と表示されます。分子が分母より大きい分数（仮分数）を、この形に直して表示しています。</dd>
-      <dt>電卓の答えを分数で見るには？</dt>
-      <dd>表示中の数の下にある「答えを分数で見る」ボタンを押すと、約分した分数（帯分数）と小数を一緒に表示します。割り切れない小数のように分数で言い切れない場合は、近似の分数であることを添えて表示します。「答えを分数の計算へ送る」を押すと、その分数を下の分数の計算の「分数1」に入れられます。分数の計算の結果は「結果を電卓へ送る」で電卓へ戻せます。</dd>
-      <dt>電卓の計算の順序はどうなっていますか？</dt>
-      <dd>ボタンを押した順に計算します。たとえば2＋3×4と押すと、先に2＋3＝5を計算してから5×4＝20になります。掛け算を先に計算したい場合は、3×4＝12を先に出してから2を足してください。括弧の入力には対応していません。</dd>
-      <dt>パーセント（％）のボタンは何をしますか？</dt>
-      <dd>表示中の数を100で割ります。たとえば50のあとに％を押すと0.5になります。200の10％を求めたいときは、200×10％＝と押すと20になります。</dd>
+      <dt>％ボタンは何をしますか？</dt>
+      <dd>表示中の数を100で割ります。たとえば200の10％は「200 × 10 % ＝」で20になります。</dd>
       <dt>0で割るとどうなりますか？</dt>
-      <dd>電卓では「エラー」と表示され、Cを押すと最初に戻ります。分数の計算では、分母に0を入れると入力を確認する案内が出て、0の分数で割ろうとすると「0では割れません」と表示されます。入力した内容はお使いの端末の中だけで使われ、外部に送られません。</dd>
+      <dd>0で割ったり、分母を0にして確定したりすると「エラー」と表示されます。Cを押すと最初に戻り、入力を再開できます。</dd>
+      <dt>入力した内容は外部に送られますか？</dt>
+      <dd>入力した内容はお使いの端末の中だけで計算に使われ、外部には送られません。</dd>
     </dl>
   </section>
 
@@ -345,161 +433,278 @@ table.data td,table.data th,.datatbl td,.datatbl th{white-space:normal!important
   <footer>© 2026 Kantan Lab ・ <a href="../../terms.html">利用条件・免責事項</a> ・ <a href="../../privacy.html">プライバシーポリシー</a></footer>
 </div>
 <script>
-function $(id) { return document.getElementById(id); }
-/* ---------- 電卓（トップページと同じ計算） ---------- */
-var calcCur = '0', calcAcc = null, calcOp = null, calcFresh = true;
-    function calcFmt(x) {
-      if (typeof x === 'number') {
-        if (!isFinite(x)) return 'エラー';
-        x = parseFloat(x.toPrecision(10));
-        return x.toLocaleString('ja-JP', { maximumFractionDigits: 8 });
-      }
-      return x;
-    }
-    function calcShow(expr) {
-      $('calcDisp').textContent = calcFmt(calcCur === 'エラー' ? 'エラー' : parseFloat(calcCur));
-      if (typeof expr === 'string') $('calcExpr').textContent = expr;
-    }
-    function calcApply(a, b, op) {
-      if (op === '+') return a + b;
-      if (op === '-') return a - b;
-      if (op === '*') return a * b;
-      if (op === '/') return b === 0 ? NaN : a / b;
-      return b;
-    }
-    function calcKey(k) {
-      if (k === 'C') { calcCur = '0'; calcAcc = null; calcOp = null; calcFresh = true; calcShow(''); return; }
-      if (calcCur === 'エラー' && k !== 'C') return;
-      if (/^[0-9]$/.test(k)) {
-        if (calcFresh || calcCur === '0') { calcCur = k; calcFresh = false; }
-        else if (calcCur.replace('-', '').replace('.', '').length < 12) calcCur += k;
-        calcShow();
-      } else if (k === '.') {
-        if (calcFresh) { calcCur = '0.'; calcFresh = false; }
-        else if (calcCur.indexOf('.') < 0) calcCur += '.';
-        calcShow();
-      } else if (k === 'bs') {
-        if (!calcFresh) { calcCur = calcCur.length > 1 ? calcCur.slice(0, -1) : '0'; if (calcCur === '-') calcCur = '0'; }
-        calcShow();
-      } else if (k === 'pm') {
-        if (calcCur !== '0') calcCur = calcCur.charAt(0) === '-' ? calcCur.slice(1) : '-' + calcCur;
-        calcShow();
-      } else if (k === '%') {
-        calcCur = String(parseFloat(calcCur) / 100);
-        calcShow();
-      } else if (k === '+' || k === '-' || k === '*' || k === '/') {
-        var v = parseFloat(calcCur);
-        if (calcAcc !== null && calcOp && !calcFresh) {
-          calcAcc = calcApply(calcAcc, v, calcOp);
-          if (!isFinite(calcAcc)) { calcCur = 'エラー'; calcShow(''); return; }
-        } else { calcAcc = v; }
-        calcOp = k; calcFresh = true;
-        var sym = { '+': '＋', '-': '−', '*': '×', '/': '÷' }[k];
-        calcCur = String(calcAcc);
-        calcShow(calcFmt(calcAcc) + ' ' + sym);
-      } else if (k === '=') {
-        if (calcAcc !== null && calcOp) {
-          var res = calcApply(calcAcc, parseFloat(calcCur), calcOp);
-          if (!isFinite(res)) { calcCur = 'エラー'; calcAcc = null; calcOp = null; calcShow(''); return; }
-          calcCur = String(res); calcAcc = null; calcOp = null; calcFresh = true;
-          calcShow('');
-        }
-      }
-    }
-    Array.prototype.forEach.call(document.querySelectorAll('#calcGrid button'), function(b){
-      b.addEventListener('click', function(){ calcKey(b.getAttribute('data-k')); });
-    });
-    calcShow('');
-/* ---------- 分数の計算（トップページと同じ計算） ---------- */
-function frGcd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t = a % b; a = b; b = t; } return a || 1; }
-function frFmt(n, d){
-  if(d < 0){ n = -n; d = -d; }
-  var g = frGcd(n, d); n /= g; d /= g;
-  if(d === 1) return String(n);
-  var sign = n < 0 ? '-' : ''; var an = Math.abs(n);
-  if(an > d){ var w = Math.floor(an / d); return sign + w + ' と ' + (an - w * d) + '/' + d; }
-  return sign + an + '/' + d;
-}
-var frLastN = null, frLastD = null;
-function frRun(){
-  var n1 = parseInt($('frN1').value, 10), d1 = parseInt($('frD1').value, 10);
-  var n2 = parseInt($('frN2').value, 10), d2 = parseInt($('frD2').value, 10);
-  var op = $('frOp').value;
-  if([n1, d1, n2, d2].some(isNaN) || d1 === 0 || d2 === 0){ frLastN = null; frLastD = null; $('frOut').textContent = '入力を確認してください（分母は0以外）'; return; }
-  var n, d;
-  if(op === 'add'){ n = n1 * d2 + n2 * d1; d = d1 * d2; }
-  else if(op === 'sub'){ n = n1 * d2 - n2 * d1; d = d1 * d2; }
-  else if(op === 'mul'){ n = n1 * n2; d = d1 * d2; }
-  else { if(n2 === 0){ frLastN = null; frLastD = null; $('frOut').textContent = '0では割れません'; return; } n = n1 * d2; d = d1 * n2; }
-  frLastN = n; frLastD = d;
-  var dec = (n / d);
-  $('frOut').textContent = frFmt(n, d) + '（小数では約 ' + (Math.round(dec * 10000) / 10000) + '）';
-}
-['frN1', 'frD1', 'frN2', 'frD2', 'frOp'].forEach(function(id){ $(id).addEventListener('input', frRun); $(id).addEventListener('change', frRun); });
-frRun();
-/* ---------- 電卓と分数の計算のつながり（255番・案B） ---------- */
-function decToFrac(x){
-  if(typeof x !== 'number' || !isFinite(x)) return null;
-  if(x === 0) return { n: 0, d: 1, exact: true };
-  var sign = x < 0 ? -1 : 1, ax = Math.abs(x);
-  var tol = 1e-9 * Math.max(1, ax);
-  var n0 = 0, n1 = 1, d0 = 1, d1 = 0, b = ax;
-  var best = { n: 0, d: 1, exact: false }, bestErr = ax;
-  for(var i = 0; i < 64; i++){
-    var a = Math.floor(b);
-    var n2 = a * n1 + n0, d2 = a * d1 + d0;
-    if(d2 > 1000000){
-      // 分母の上限を超えた分数は、まだ良い分数が見つかっていないとき（小さい数で最初に出る分数など）だけ使う
-      var e0 = Math.abs(ax - n2 / d2);
-      if(e0 < bestErr && bestErr === ax) best = { n: sign * n2, d: d2, exact: e0 <= tol };
-      break;
-    }
-    n0 = n1; n1 = n2; d0 = d1; d1 = d2;
-    var err = Math.abs(ax - n1 / d1);
-    if(err < bestErr){ bestErr = err; best = { n: sign * n1, d: d1, exact: err <= tol }; }
-    if(err <= tol) return best;
-    var r = b - a;
-    if(r < 1e-12) break;
-    b = 1 / r;
+(() => {
+  const byId = id => document.getElementById(id);
+  const limit = 10n ** 18n;
+  const abs = n => n < 0n ? -n : n;
+  const numeric = v => typeof v === 'number' ? v : Number(v.n) / Number(v.d);
+  function finite(x) {
+    if (!Number.isFinite(x)) throw new RangeError();
+    return x;
   }
-  return best;
-}
-function calcFracShow(){
-  var out = $('calcFracOut'), val = $('calcFracVal');
-  out.hidden = false;
-  if(calcCur === 'エラー'){ val.textContent = 'エラー中は分数で見られません。Cを押してから計算してください。'; return; }
-  var x = parseFloat(calcCur);
-  var f = decToFrac(x);
-  if(!f){ val.textContent = '分数で見られる数ではありません。'; return; }
-  var dec = Math.round(x * 10000) / 10000;
-  var txt = frFmt(f.n, f.d) + '（小数では約 ' + dec + '）';
-  if(!f.exact) txt += ' ※割り切れないため、近似の分数です';
-  val.textContent = txt;
-}
-function calcToFr(){
-  var out = $('calcFracOut'), val = $('calcFracVal');
-  out.hidden = false;
-  if(calcCur === 'エラー'){ val.textContent = 'エラー中は送れません。Cを押してから計算してください。'; return; }
-  var x = parseFloat(calcCur);
-  var f = decToFrac(x);
-  if(!f){ val.textContent = '送れる数ではありません。'; return; }
-  $('frN1').value = f.n; $('frD1').value = f.d;
-  frRun();
-  val.textContent = '分数の計算の「分数1」へ ' + frFmt(f.n, f.d) + ' を入れました。' + (f.exact ? '' : ' ※割り切れないため、近似の分数です');
-}
-function frToCalc(){
-  var note = $('frSendNote');
-  note.hidden = false;
-  if(frLastN === null || frLastD === null){ note.textContent = '送れる結果がありません。分数の入力を確認してください。'; return; }
-  var v = frLastN / frLastD;
-  calcCur = String(v); calcAcc = null; calcOp = null; calcFresh = true;
-  calcShow('');
-  note.textContent = '電卓へ ' + frFmt(frLastN, frLastD) + '（小数では約 ' + (Math.round(v * 10000) / 10000) + '）を送りました。電卓で続きの計算ができます。';
-  try{ $('calcDisp').scrollIntoView({ block: 'center' }); }catch(e){}
-}
-$('calcFracBtn').addEventListener('click', calcFracShow);
-$('calcToFrBtn').addEventListener('click', calcToFr);
-$('frToCalcBtn').addEventListener('click', frToCalc);
+
+  function rational(n, d = 1n) {
+    if (!d) throw new RangeError();
+    if (d < 0n) { n = -n; d = -d; }
+    let a = abs(n), b = d;
+    while (b) [a, b] = [b, a % b];
+    n /= a;
+    d /= a;
+    return abs(n) > limit || d > limit ? finite(Number(n) / Number(d)) : {n, d};
+  }
+
+  function binary(op, a, b) {
+    if (typeof a !== 'number' && typeof b !== 'number') {
+      switch (op) {
+        case '+': return rational(a.n*b.d + b.n*a.d, a.d*b.d);
+        case '-': return rational(a.n*b.d - b.n*a.d, a.d*b.d);
+        case '*': return rational(a.n*b.n, a.d*b.d);
+        case '/': return rational(a.n*b.d, a.d*b.n);
+        case '^':
+          if (b.d === 1n) {
+            const k = abs(b.n);
+            // 2^60 exceeds the rational limit. Avoid building large powers.
+            if (k <= 59n || (abs(a.n) <= 1n && a.d === 1n)) {
+              return b.n < 0n ? rational(a.d ** k, a.n ** k) : rational(a.n ** k, a.d ** k);
+            }
+          }
+      }
+    }
+    const x = numeric(a), y = numeric(b);
+    switch (op) {
+      case '+': return finite(x + y);
+      case '-': return finite(x - y);
+      case '*': return finite(x * y);
+      case '/': return finite(x / y);
+      case '^': return finite(x ** y);
+    }
+    throw new SyntaxError();
+  }
+
+  let degrees = true;
+  function applyFunction(name, value) {
+    const x = numeric(value);
+    if (name === '√') {
+      if (typeof value !== 'number' && value.n >= 0n) {
+        // Verify both candidates exactly, even near the rational size limit.
+        const root = n => BigInt(Math.round(Math.sqrt(Number(n))));
+        const n = root(value.n), d = root(value.d);
+        if (n*n === value.n && d*d === value.d) return rational(n, d);
+      }
+      return finite(Math.sqrt(x));
+    }
+    if (name === 'log') return finite(Math.log10(x));
+    if (name === 'ln') return finite(Math.log(x));
+    if (degrees && name === 'tan' && Math.abs(x % 180) === 90) throw new RangeError();
+    return finite(Math[name](degrees ? x % 360 * Math.PI / 180 : x));
+  }
+
+  const priority = {'+':1, '-':1, '*':2, '/':2, '^':3};
+  const symbols = {'+':'＋', '-':'−', '*':'×', '/':'÷'};
+  const functions = ['sin','cos','tan','log','ln','√'];
+  const opens = t => t === '(' || functions.includes(t);
+  const isValue = t => typeof t === 'object';
+  let tokens = [], entry = null, answer = null, error = false;
+  const last = () => tokens.at(-1);
+  const complete = () => isValue(last()) || last() === ')';
+  const depth = () => tokens.reduce((n,t) => n + (opens(t) ? 1 : t === ')' ? -1 : 0), 0);
+
+  function evaluate(list) {
+    let index = 0;
+    function expression(min) {
+      const t = list[index++];
+      let value;
+      if (isValue(t)) value = t.value;
+      else if (opens(t)) {
+        value = expression(1);
+        if (list[index++] !== ')') throw new SyntaxError();
+        if (t !== '(') value = applyFunction(t, value);
+      } else throw new SyntaxError();
+
+      while (priority[list[index]] >= min) {
+        const op = list[index++];
+        const right = expression(priority[op] + (op === '^' ? 0 : 1));
+        value = binary(op, value, right);
+      }
+      return value;
+    }
+    const result = expression(1);
+    if (index !== list.length) throw new SyntaxError();
+    return result;
+  }
+
+  function decimal(x) {
+    return Number(x.toPrecision(10)).toLocaleString('ja-JP', {maximumFractionDigits:8});
+  }
+  function format(v) {
+    if (typeof v === 'number') return decimal(v);
+    if (v.d === 1n) return v.n.toLocaleString('ja-JP');
+    const n = abs(v.n), whole = n / v.d;
+    return (v.n < 0n ? '−' : '') + (whole ? whole + ' と ' : '') + (n % v.d) + '/' + v.d;
+  }
+  function supplement(v) {
+    if (v == null) return '';
+    if (typeof v !== 'number') return v.d === 1n ? '' : '小数では 約' + decimal(numeric(v));
+    if (Number.isInteger(v)) return '';
+    // Continued fraction convergents. Only simple, readable fractions are shown:
+    // denominator at most 100 and error at most 1e-6, otherwise no supplement.
+    const x = Math.abs(v);
+    let r = x, p = 0, q = 1, n = 1, d = 0;
+    for (let i = 0; i < 64; i++) {
+      const a = Math.floor(r);
+      [p,n] = [n,a*n+p];
+      [q,d] = [d,a*d+q];
+      if (d > 100 || !Number.isSafeInteger(n)) break;
+      if (Math.abs(n/d-x) <= 1e-6) {
+        return d === 1 ? '' : '分数では 約 ' + (v < 0 ? -n : n) + '/' + d + '（近似）';
+      }
+      r = 1 / (r-a);
+    }
+    return '';
+  }
+
+  function entryText() {
+    const {parts:[whole,n,d], part, negative} = entry;
+    const sign = negative ? '−' : '';
+    if (!part) return sign + whole;
+    if (part === 1) return sign + (whole || '□') + '/' + (n || '□');
+    return sign + (whole ? whole + ' と ' : '') + (n || '0') + '/' + (d || '□');
+  }
+  function entryValue() {
+    const {parts:[whole,n,d], part, negative} = entry;
+    const sign = negative ? -1n : 1n;
+    if (part === 1) return rational(sign * BigInt(whole), BigInt(n || '1'));
+    if (part === 2) return rational(sign * (BigInt(whole)*BigInt(d) + BigInt(n)), BigInt(d));
+    const [integer, fraction = ''] = whole.split('.');
+    return rational(sign * BigInt(integer + fraction), 10n ** BigInt(fraction.length));
+  }
+  function commit() {
+    if (!entry) return;
+    tokens.push({value:entryValue(), text:entryText()});
+    entry = null;
+  }
+  function tokenText(t) {
+    if (isValue(t)) return t.text;
+    if (functions.includes(t)) return t + '(';
+    return symbols[t] || t;
+  }
+  function render() {
+    byId('calcExpr').textContent = tokens.map(tokenText).join('') + (entry ? entryText() : '') + (answer !== null ? '＝' : '');
+    let value = answer ?? last()?.value;
+    if (entry) value = entry.part && !Number(entry.parts[entry.part]) ? null : entryValue();
+    byId('calcDisp').textContent = error ? 'エラー' : entry ? entryText() : value == null ? '0' : format(value);
+    byId('calcSupplement').textContent = error ? '' : supplement(value);
+  }
+
+  function reset() {
+    tokens = [];
+    entry = answer = null;
+    error = false;
+  }
+  function edit(key) {
+    if (key === 'bs') {
+      if (!entry) { tokens.pop(); return; }
+      const parts = entry.parts;
+      while (entry.part && !parts[entry.part]) entry.part--;
+      parts[entry.part] = parts[entry.part].slice(0,-1);
+      if (!entry.part && !parts[0]) {
+        entry = null;
+        tokens.pop();
+      }
+      return;
+    }
+    if (complete()) return;
+    entry ??= {parts:['','',''], part:0, negative:false};
+    const {parts, part} = entry;
+    if (key === 'pm') entry.negative = !entry.negative;
+    else if (key === 'frac') {
+      if (parts[0].includes('.')) return;
+      if (part === 2) commit();
+      else entry.part++;
+    } else if (key === '.') {
+      if (!part && !parts[0].includes('.')) parts[0] = (parts[0] || '0') + '.';
+    } else if (parts[part].replace('.','').length < (part ? 9 : 12)) {
+      parts[part] += key;
+    }
+  }
+
+  function postfix(key) {
+    commit();
+    if (!complete()) return;
+    let start = tokens.length - 1;
+    if (last() === ')') {
+      let level = 1;
+      while (level && start > 0) {
+        const t = tokens[--start];
+        if (opens(t)) level--;
+        if (t === ')') level++;
+      }
+    }
+    const operand = tokens.slice(start);
+    const v = evaluate(operand);
+    const text = operand.map(tokenText).join('');
+    let value, label;
+    switch (key) {
+      case 'x²': value = binary('*',v,v); label = '(' + text + ')²'; break;
+      case '1/x': value = binary('/',rational(1n),v); label = '1/(' + text + ')'; break;
+      case '%': value = binary('/',v,rational(100n)); label = text + '%'; break;
+      case 'pm': value = binary('*',v,rational(-1n)); label = '−(' + text + ')'; break;
+    }
+    tokens.splice(start,operand.length,{value,text:label});
+  }
+
+  function press(key, button) {
+    if (key === 'C') return reset();
+    if (error) return;
+    if (key === 'functions') {
+      const grid = byId('calcFunctions');
+      grid.hidden = !grid.hidden;
+      button.setAttribute('aria-expanded',String(!grid.hidden));
+      return;
+    }
+    if (key === 'angle') {
+      degrees = !degrees;
+      button.textContent = degrees ? 'DEG' : 'RAD';
+      return;
+    }
+    const unary = ['x²','1/x','%','pm'].includes(key);
+    if (answer !== null) {
+      if (key === '=') return;
+      tokens = priority[key] || unary ? [{value:answer,text:format(answer)}] : [];
+      answer = null;
+    }
+    if (unary && (key !== 'pm' || complete())) return postfix(key);
+    if (key === 'bs' || key === 'pm' || key === 'frac' || /^[0-9.]$/.test(key)) return edit(key);
+    if (opens(key) || key === 'π' || key === 'e') {
+      if (entry || complete()) return;
+      tokens.push(opens(key) ? key : {text:key,value:key === 'π' ? Math.PI : Math.E});
+      return;
+    }
+    commit();
+    if (priority[key]) {
+      if (priority[last()]) tokens.pop();
+      if (complete()) tokens.push(key);
+    } else if (key === ')') {
+      if (complete() && depth()) tokens.push(key);
+    } else if (key === '=' && tokens.length) {
+      for (let n = depth(); n > 0; n--) tokens.push(')');
+      answer = evaluate(tokens);
+    }
+  }
+
+  byId('calculator').addEventListener('click', event => {
+    const button = event.target.closest('button[data-k]');
+    if (!button || (error && button.dataset.k !== 'C')) return;
+    try {
+      press(button.dataset.k, button);
+      render();
+    } catch {
+      error = true;
+      byId('calcDisp').textContent = 'エラー';
+      byId('calcSupplement').textContent = '';
+    }
+  });
+})();
 </script>
 <script>
 /* お気に入り登録（トップと同じ保存先） */
