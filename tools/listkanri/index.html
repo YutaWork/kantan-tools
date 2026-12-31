@@ -580,6 +580,12 @@ body.dragging-now,body.dragging-now *{user-select:none!important;-webkit-user-se
 .favstar[aria-pressed="true"]{color:#e8a33d}
 @media (max-width:480px){.favheadrow{gap:8px}}
 </style>
+<style id="kl257-style">
+/* 257番：リスト管理だけの試作（案1）。文章の置き場所（HTMLの順序）は変えず、見た目だけ道具本体を題名の直下へ並べ替える。導入文と「例」の補足は道具の下へ回す */
+section.panel[aria-label="リスト管理"]{display:flex;flex-direction:column}
+section.panel[aria-label="リスト管理"]>p.sub{order:30;margin:20px 0 0}
+section.panel[aria-label="リスト管理"]>p.sub+p.note{order:31;margin-top:8px}
+</style>
 </head>
 <body>
 <div class="wrap">
